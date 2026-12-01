@@ -60,8 +60,22 @@ class State:
         self.stationary_window=StationaryScanWindow();self.stationary_localization=None
         self.relative_target_binding=None
         self.cabinet_face=None
+        self.cabinet_leg=0
+        self.cabinet_front_prior=None
+        self.lidar_dock=None
         self.review_cabinet=False
-        self.cabinet_review=None
+        self.cabinet_review=None;self.reviewed_plan=None;self.cabinet_plan_wait=None
+
+    def begin_cabinet_leg(self, leg, front_prior):
+        """Called under the state lock after park. Sensor streams keep their original clocks."""
+        self.cabinet_leg = leg
+        self.cabinet_front_prior = front_prior
+        self.front_goal_selected = self.review_cabinet = False
+        self.cabinet_face = self.cabinet_review = self.reviewed_plan = self.cabinet_plan_wait = None
+        self.corridor_observation = self.stationary_localization = None
+        self.navigation_update = self.navigation_revision = None
+        self.nav2_feedback = {}
+        self.path = []
 
     def bind_relative_target(self,delta,now):
         """Freeze an approved body-relative correction after posture preparation.
@@ -104,9 +118,10 @@ class State:
                 self.trial.required_map_revision=update['revision'];self.path=[]
 
     def sensors_ready(self,now):
-        return (self.pose is not None and self.scan_error is None and self.depth_error is None
-                and 0<=now-self.pose_stamp<=.5 and 0<=now-self.scan_stamp<=.35
-                and 0<=now-self.depth_stamp<=.8)
+        laser_ready = (self.pose is not None and self.scan_error is None
+                       and 0<=now-self.pose_stamp<=.5 and 0<=now-self.scan_stamp<=.35)
+        return laser_ready and (getattr(self.trial,'lidar_navigation',False)
+                                or (self.depth_error is None and 0<=now-self.depth_stamp<=.8))
 
     def motion_sensors_ready(self,now):
         return self.sensors_ready(now) and (not self.async_corridor or self.corridor_hits() is not None)
@@ -181,7 +196,8 @@ class State:
             execute=(self.trial.state=='RUNNING' or planning_while_stopped) and not getattr(self.trial,'fine_alignment',False),
             motion_active=self.trial.state=='RUNNING',
             fine_twist=list(getattr(self.trial,'fine_twist',(0.,0.,0.))),
-            wheel=self.wheel_observation,navigation_revision=self.navigation_revision,review_cabinet=self.review_cabinet)
+            wheel=self.wheel_observation,navigation_revision=self.navigation_revision,review_cabinet=self.review_cabinet,
+            cabinet_leg=self.cabinet_leg, cabinet_front_prior=self.cabinet_front_prior)
 
     def collision_twist(self):
         if getattr(self.trial,'fine_alignment',False):
@@ -213,26 +229,50 @@ class State:
                 dx,dy=goal[0]-pose[0],goal[1]-pose[1]
                 c,s=math.cos(pose[2]),math.sin(pose[2])
                 local_goal=(c*dx+s*dy,-s*dx+c*dy)
-            path=(self.trial.sweep(twist) if command_only else self.trial.obstacle_sweep(twist,local_goal=local_goal))
+            # Nav2 handles distant obstacles. For lidar docking, independently
+            # guard one second of the actual bounded command and the body margin.
+            path=(self.trial.sweep(twist) if command_only or self.trial.lidar_navigation
+                  else self.trial.obstacle_sweep(twist,local_goal=local_goal))
             footprints=body.get('component_footprints', [body['footprint_xy_m']])
-            def hits(points, heights=None):
+            def hits(points, heights=None, *, laser=False):
                 points=np.asarray(points,dtype=float)
                 if not points.size:
                     return []
                 bands = heights if heights is not None else [None]*len(footprints)
-                for poly, band in zip(footprints, bands, strict=True):
+                collect = laser and 'laser_footprints_xy_m' in body
+                all_returns = set()
+                for i,(poly, band) in enumerate(zip(footprints, bands, strict=True)):
                     observed = points
+                    if laser and self.lidar_dock is not None:
+                        dock = self.lidar_dock
+                        from tools.run.cabinet_path_review import rotation
+                        world = points[:,:2] @ rotation(pose[2]).T + pose[:2]
+                        if body['component_z_base_m'][i][0] > dock.support_z + body['clearance_m']:
+                            rel = world-dock.point
+                            along = rel @ dock.side
+                            lo,hi = dock.face['lateral_m']
+                            on_face = (abs(rel @ dock.normal) <= .025) & (lo <= along) & (along <= hi)
+                            observed = points[~on_face]
                     if band is not None:
                         # A retained 2 cm voxel represents its whole vertical
                         # interval. Include the body's existing clearance too.
                         allowance = body['clearance_m'] + NAV_DEPTH_VOXEL_M/2
                         observed = points[(points[:,2] >= band[0]-allowance)
                                           & (points[:,2] <= band[1]+allowance)]
+                    mask = body['laser_outline_xy_m'] if collect else body.get('self_mask_xy_m')
                     found=swept_path_obstacle(observed,path,footprint=poly,margin=body['clearance_m'],
-                                              return_hits=True,self_mask=body.get('self_mask_xy_m'))
+                                              return_hits=True,self_mask=mask,all_hits=collect)
                     if found:
+                        if collect:
+                            all_returns.update(map(tuple,found))
+                            continue
                         return found
-                return []
+                return [list(p) for p in sorted(all_returns)]
+            if self.trial.lidar_navigation:
+                out = dict(lidar=hits(scan_points,laser=True))
+                if self.lidar_dock is not None:
+                    out['saved_map'] = not self.lidar_dock.sweep_free(pose,self.trial.sweep(twist))
+                return out
             return dict(lidar=hits(scan_points),depth=hits(depth_points,body.get('component_z_base_m')))
         if isinstance(self.trial,TurnDriveTrial):
             a=pose[2];c,s=math.cos(a),math.sin(a)
@@ -272,8 +312,10 @@ class State:
                     now-self.pose_stamp>.5 or now-self.scan_stamp>.35 else
                     '최근 위치 유지 · 라이다 재대조 중' if self.scan_warning else '라이다 위치 수신 중'),
                 scan_warning=self.scan_warning,
-                depth=self.depth_error or ('깊이 영상 수신 중' if now-self.depth_stamp<=.8 else '깊이 영상 갱신 대기'),
-                scan_age=round(now-self.scan_stamp,2),localization_age=round(now-self.pose_stamp,2),depth_age=round(now-self.depth_stamp,2),
+                depth=('최종 주차 후 카메라 시작' if getattr(self.trial,'lidar_navigation',False) else
+                       self.depth_error or ('깊이 영상 수신 중' if now-self.depth_stamp<=.8 else '깊이 영상 갱신 대기')),
+                scan_age=round(now-self.scan_stamp,2),localization_age=round(now-self.pose_stamp,2),
+                depth_age=None if getattr(self.trial,'lidar_navigation',False) else round(now-self.depth_stamp,2),
                 corridor_clear=clear,obstacle_evidence=hits,boot=self.boot,lift_mm=self.lift,
                 obstacles_base=(self.scan_points+ [p[:2] for p in self.depth_points[::max(1,len(self.depth_points)//300)]]) if sensors else [],
                 depth_floor=self.depth_floor,
@@ -344,7 +386,8 @@ def sensor_worker(state,args):
     def scan(m):
         stamp=m.header.stamp.sec+m.header.stamp.nanosec/1e9-offset
         latest[0]=dict(observed_s=stamp,angle_min=m.angle_min,angle_increment=m.angle_increment,
-                       time_increment=m.time_increment,scan_time=m.scan_time,ranges=list(m.ranges))
+                       time_increment=m.time_increment,scan_time=m.scan_time,ranges=list(m.ranges),
+                       range_min=max(.12,float(m.range_min)) if getattr(args,'cabinet_front_prior',None) else .25)
     node.create_subscription(LaserScan,'/lds_commissioning/scan',scan,qos_profile_sensor_data)
     driver=None;camera=None;last=-1.;camera_to_base=None;ground=None;nav2=None
     depth_thread=None;furniture_thread=None;furniture_queue=queue.Queue(maxsize=1)
@@ -438,8 +481,9 @@ def sensor_worker(state,args):
             if store:store.close()
     from tools.run.cabinet_path_review import CabinetReview
     cabinet_review = CabinetReview() if getattr(args, 'cabinet_route', None) else None
+    archived_area = state.trial.area
     def depth_worker():
-        nonlocal camera_to_base,ground
+        nonlocal camera_to_base,ground,cabinet_review
         last_furniture=-math.inf
         while not state.closed.is_set():
             began=time.monotonic()
@@ -468,8 +512,25 @@ def sensor_worker(state,args):
                 with state.lock:
                     state.depth_points=points.tolist();state.depth_stamp=stamp;state.depth_error=None
                     state.depth_floor=floor
-                if cabinet_review and state.nav2_control.get('review_cabinet') and state.cabinet_review is None:
-                    cabinet_review.observe(state, args, saved, depth, stamp, intr, camera_to_base)
+                if cabinet_review:
+                    # Only the depth thread writes reviews. Finish any in-flight work
+                    # for the old leg before acknowledging the new one to the owner.
+                    with state.lock:
+                        control = state.nav2_control
+                        leg = control.get('cabinet_leg', 0)
+                        if leg != state.cabinet_leg:
+                            if control.get('execute') or control.get('motion_active') or state.nav2_feedback.get('executing'):
+                                continue
+                            cabinet_review = CabinetReview()
+                            state.begin_cabinet_leg(leg, control['cabinet_front_prior'])
+                            state.apply_navigation_update(dict(revision=f'cabinet-park-{leg}', area=archived_area,
+                                map=dict(origin=saved['origin'], resolution=saved['resolution']), fused=grid))
+                            state.record.write('cabinet_sensors_continued', leg=leg, depth_stamp=stamp)
+                if cabinet_review and state.nav2_control.get('review_cabinet'):
+                    if state.cabinet_review is None:
+                        cabinet_review.observe(state, args, saved, depth, stamp, intr, camera_to_base)
+                    elif not state.nav2_control.get('execute'):
+                        cabinet_review.verify_plan(state, depth, stamp, intr, camera_to_base)
                 if getattr(args,'furniture_reference',None) and stamp-last_furniture>=1.:
                     try:
                         furniture_queue.put_nowait((record,images[0].copy(),camera.native_depth_images[record['capture_id']].copy(),metadata))
@@ -480,12 +541,23 @@ def sensor_worker(state,args):
             state.closed.wait(max(0.,.15-(time.monotonic()-began)))
     try:
         driver=subprocess.Popen([str(args.driver),'--ros-args','-r','__ns:=/lds_commissioning','-p','port:='+args.lidar_port,'-p','frame_id:=lidar_a'],stdout=args.driver_log,stderr=subprocess.STDOUT)
-        from home_robot_tasks.camera_evidence import load_capture_profile
-        profile,reference=load_capture_profile(ROOT,getattr(args,'camera_mode','wide'))
-        state.record.write('camera_profile',mode=getattr(args,'camera_mode','wide'),profiles=reference['profiles'],
-            camera_device=reference['camera_device'])
-        camera=Capture(profile,reference_evidence=reference,retain_frame=True,retain_native_depth=True);camera.__enter__()
-        depth_thread=threading.Thread(target=depth_worker,daemon=True);depth_thread.start()
+        if not getattr(args, 'lidar_navigation', False):
+            from home_robot_tasks.camera_evidence import load_capture_profile
+            profile,reference=load_capture_profile(ROOT,getattr(args,'camera_mode','wide'))
+            state.record.write('camera_profile',mode=getattr(args,'camera_mode','wide'),profiles=reference['profiles'],
+                camera_device=reference['camera_device'])
+            camera=Capture(profile,reference_evidence=reference,retain_frame=True,retain_native_depth=True);camera.__enter__()
+            depth_thread=threading.Thread(target=depth_worker,daemon=True);depth_thread.start()
+        elif getattr(args, 'staged_approach', False) or getattr(args, 'follow_cabinet_face', False):
+            from tools.run.cabinet_lidar import review_worker
+            def review_lidar():
+                try:
+                    review_worker(state,args,saved)
+                except Exception as exc:
+                    state.record.write('cabinet_lidar_error', error=str(exc))
+                    with state.lock:
+                        state.cabinet_review = dict(goal=None,rejected={'라이다 주행 지도':str(exc)})
+            depth_thread=threading.Thread(target=review_lidar,daemon=True);depth_thread.start()
         if getattr(args,'furniture_reference',None):
             furniture_thread=threading.Thread(target=furniture_worker,daemon=True);furniture_thread.start()
         if getattr(args,'nav2',False):nav2=Nav2SensorBridge(node,state,args,ROOT)
@@ -503,7 +575,8 @@ def sensor_worker(state,args):
                     for i in review['masked_ray_indices']:s['ranges'][i]=math.nan
                     if nav2:nav2.publish_scan(s)
                     points=scan_points(s,mount,None)
-                    state.observe_scan(points,last)
+                    near_points = scan_points(s,mount,None,minimum_range=s['range_min']) if s['range_min'] != .25 else points
+                    state.observe_scan(near_points,last)
                     registration_scan,registration_seed=state.stationary_window.prepare(s,seed,state.wheel_observation,
                         execute=state.nav2_control.get('motion_active',state.nav2_control.get('execute',False)),now=now)
                     registration_points=scan_points(registration_scan,mount,None)
@@ -516,7 +589,9 @@ def sensor_worker(state,args):
                     with state.lock:
                         if getattr(args,'cabinet_front_prior',None) and state.pose_stamp==last:
                             from tools.run.cabinet_navigation import cabinet_front
-                            face = cabinet_front(points, state.pose, *args.cabinet_front_prior)
+                            prior = state.cabinet_front_prior or args.cabinet_front_prior
+                            face = cabinet_front(near_points, state.pose, *prior,
+                                                 lidar_xy=mount[:2,2], range_min=s['range_min'])
                             state.cabinet_face = dict(stamp=last, face=face) if face else None
                         if state.pose_stamp==last:
                             # Masked rays and the accepted capture-time pose,
@@ -550,20 +625,24 @@ def sensor_worker(state,args):
         node.destroy_node();rclpy.shutdown()
 
 
-_SENSOR_FIELDS=('pose','pose_stamp','scan_points','scan_stamp','scan_error','scan_warning','depth_points','depth_stamp','depth_error','depth_floor','nav2_feedback','furniture','navigation_update','stationary_localization','cabinet_face','cabinet_review')
+_SENSOR_FIELDS=('pose','pose_stamp','scan_points','scan_stamp','scan_error','scan_warning','depth_points','depth_stamp','depth_error','depth_floor','nav2_feedback','furniture','navigation_update','stationary_localization','cabinet_face','cabinet_review','reviewed_plan','cabinet_plan_wait')
 
 def make_trial(args,geometry,area,body):
     if getattr(args,'nav2',False):
         profile=json.loads((ROOT/'config/home_assistant/s4_base.command-candidate.json').read_text())
         policy=json.loads((ROOT/'config/home_assistant/s4_unified.policy.json').read_text())
-        return Nav2Trial(geometry,area,patterns=PATTERNS,navigation_body=body,command_profile=profile,
+        trial = Nav2Trial(geometry,area,patterns=PATTERNS,navigation_body=body,command_profile=profile,
                          controller_maximum_raw=policy['maximum_wheel_speed_raw'],
                          distance=getattr(args,'nav2_distance',.4),target_pose=(getattr(args,'nav2_goal',None)
                              if getattr(args,'fine_relative_goal',None) is None else args.initial_pose),
-                         manipulation_alignment=getattr(args,'manipulation_alignment',False),fine_alignment=getattr(args,'fine_alignment',False))
+                         manipulation_alignment=getattr(args,'manipulation_alignment',False),fine_alignment=getattr(args,'fine_alignment',False),
+                         lidar_navigation=getattr(args,'lidar_navigation',False))
+        if getattr(args, 'arrival_xy', None) is not None:
+            trial.arrival_xy = min(trial.arrival_xy, args.arrival_xy)
+        return trial
     return TurnDriveTrial(geometry,area,patterns=PATTERNS,navigation_body=body) if args.turn_drive else NearGoal(geometry,area,forward_pattern=PATTERNS['forward'][1],navigation_body=body)
 
-def checked_wheel_proposal(corridor, nav, now):
+def checked_wheel_proposal(corridor, nav, now, *, lidar_navigation=False):
     """Bind the proposed twist to its checked sweep and the original source clocks."""
     if not corridor or not nav.get('executing') or not nav.get('ready') or nav.get('wait_reason') or nav.get('error') or nav.get('result'):
         return None
@@ -571,14 +650,20 @@ def checked_wheel_proposal(corridor, nav, now):
     if (corridor['goal'] != nav.get('goal') or twist != corridor['nav_twist']
             or not twist or not any(twist) or any(corridor['hits'].values())):
         return None
-    sources = ((corridor['scan_stamp'], .35), (corridor['pose_stamp'], .5),
-               (corridor['depth_stamp'], .8), (nav['odom_s'], .5), (nav['depth_s'], .8),
-               (nav['observed_s'], .5), (nav['command_s'], .25))
+    sources = [(corridor['scan_stamp'], .35), (corridor['pose_stamp'], .5), (nav['odom_s'], .5),
+               (nav['observed_s'], .5), (nav['command_s'], .25)]
+    if lidar_navigation:
+        if str(nav.get('map_revision')).startswith('lidar-dock-') and (
+                'saved_map' not in corridor['hits'] or corridor.get('geometry_revision') != nav['map_revision']):
+            return None
+        sources.append((nav.get('scan_s', -1), .35))
+    else:
+        sources.extend(((corridor['depth_stamp'], .8), (nav['depth_s'], .8)))
     if not all(0 <= now - stamp < lifetime for stamp, lifetime in sources):
         return None
     return dict(twist=list(twist), command_s=nav['command_s'], sequence=nav['sequence'],
-                depth_stamp=corridor['depth_stamp'], scan_stamp=corridor['scan_stamp'],
-                goal=list(nav['goal']), map_revision=nav.get('map_revision'),
+                depth_stamp=None if lidar_navigation else corridor['depth_stamp'], scan_stamp=corridor['scan_stamp'],
+                goal=list(nav['goal']), map_revision=nav.get('map_revision'), nav_path=nav.get('path'),
                 valid_until_s=min(stamp + lifetime for stamp, lifetime in sources))
 
 
@@ -596,6 +681,10 @@ def sensor_process_main(options,outbox,goals,closed):
     area=dict(np.load(args.area))
     trial=make_trial(args,geometry,area,body)
     local=State(trial,record);local.closed=closed;local.navigation_required=bool(getattr(args,'furniture_navigation',None))
+    lidar_review = None
+    if getattr(args, 'lidar_navigation', False) and 'laser_footprints_xy_m' in body:
+        from tools.run.cabinet_lidar import LidarObstacleReview
+        lidar_review = LidarObstacleReview(body)
     def publish():
         goal=None;last_key=None;cached=None;navigation_ack=None
         while not closed.is_set():
@@ -610,10 +699,14 @@ def sensor_process_main(options,outbox,goals,closed):
             except queue.Empty:pass
             with local.lock:
                 sample={k:getattr(local,k) for k in _SENSOR_FIELDS}
+                sample['cabinet_leg'] = local.cabinet_leg
+                geometry_revision = local.navigation_revision
                 twist=local.collision_twist()
+                registered = local.scan_history[-1] if local.scan_history else None
+                dock = local.lidar_dock
             if sample['navigation_update'] is not None and sample['navigation_update']['revision']==navigation_ack:
                 sample['navigation_update']=None
-            key=(None if goal is None else tuple(goal),sample['pose_stamp'],sample['scan_stamp'],sample['depth_stamp'],
+            key=(sample['cabinet_leg'],geometry_revision,None if goal is None else tuple(goal),sample['pose_stamp'],sample['scan_stamp'],sample['depth_stamp'],registered['observed_s'] if registered else None,
                  tuple(twist))
             if key!=last_key:
                 cached=None
@@ -621,16 +714,27 @@ def sensor_process_main(options,outbox,goals,closed):
                     at=time.monotonic()
                     try:
                         hits=local.compute_corridor_hits(sample['pose'],goal,sample['scan_points'],sample['depth_points'],nav_twist=twist)
+                        decision = None
+                        if lidar_review is not None:
+                            if registered is None or registered['observed_s'] != sample['scan_stamp'] or sample['pose_stamp'] != sample['scan_stamp']:
+                                # Wait for the same scan and pose. A missing registration cannot clear a contact.
+                                if hits['lidar'] or lidar_review.contacts:
+                                    hits['scan_registration'] = True
+                                    decision = 'recheck'
+                            else:
+                                hits['lidar'],decision = lidar_review.evaluate(sample['pose'],trial.sweep(twist),
+                                    registered,hits['lidar'],dock)
                         preview_only = False
-                        if (getattr(args, 'station_navigation', False) and trial.manipulation_alignment
+                        if (lidar_review is None and getattr(args, 'station_navigation', False) and trial.manipulation_alignment
                                 and not trial.fine_alignment and body.get('mode') == 'measured_upper_travel'
-                                and hits['lidar'] and not hits['depth']):
+                                and hits['lidar'] and not hits.get('depth') and not hits.get('saved_map')):
                             near = local.compute_corridor_hits(sample['pose'],goal,sample['scan_points'],[],
                                                                nav_twist=twist,command_only=True)
                             preview_only = not near['lidar']
-                        cached=dict(goal=goal,hits=hits,lidar_preview_only=preview_only,pose_stamp=sample['pose_stamp'],
+                        cached=dict(goal=goal,hits=hits,lidar_preview_only=preview_only,
+                            lidar_review=None if hits.get('saved_map') else decision,pose_stamp=sample['pose_stamp'],
                             scan_stamp=sample['scan_stamp'],depth_stamp=sample['depth_stamp'],
-                            nav_twist=twist,
+                            nav_twist=twist,geometry_revision=geometry_revision,
                             calculation_ms=(time.monotonic()-at)*1000)
                     except Exception as e:record.write('corridor_error',error=str(e))
                 last_key=key
@@ -639,7 +743,8 @@ def sensor_process_main(options,outbox,goals,closed):
                 # The parent only consumes the result; large point lists delayed both
                 # the motion loop and the next obstacle report on the Jetson.
                 sample['scan_points'] = sample['depth_points'] = []
-                proposal = checked_wheel_proposal(cached, sample['nav2_feedback'], time.monotonic())
+                proposal = checked_wheel_proposal(cached, sample['nav2_feedback'], time.monotonic(),
+                                                  lidar_navigation=getattr(args, 'lidar_navigation', False))
                 sample['corridor_observation'] = dict(cached, proposal=proposal) if cached else None
             else:
                 sample['corridor_observation'] = cached
@@ -669,6 +774,7 @@ def sensor_bridge_worker(state,args):
     process.start()
     try:
         sent_goal=None
+        next_monitor = 0.
         while not state.closed.is_set():
             with state.lock:
                 goal=state.trial.goal
@@ -680,6 +786,8 @@ def sensor_bridge_worker(state,args):
                 if not process.is_alive():raise RuntimeError('센서 관측 프로세스 종료: '+str(process.exitcode))
                 continue
             with state.lock:
+                if sample.get('cabinet_leg', 0) != state.cabinet_leg:
+                    continue
                 for key in (*_SENSOR_FIELDS,'corridor_observation'):
                     if key!='navigation_update':setattr(state,key,sample[key])
                 state.apply_navigation_update(sample.get('navigation_update'))
@@ -688,9 +796,10 @@ def sensor_bridge_worker(state,args):
                     if (corridor and corridor['goal'] == list(state.trial.goal or ())
                             and any(corridor['hits'].values())):
                         state.trial.observe_obstacle(time.monotonic(), corridor['scan_stamp'],
-                                                     preview_only=corridor.get('lidar_preview_only', False))
+                            preview_only=corridor.get('lidar_preview_only', False), lidar_review=corridor.get('lidar_review'))
                         state.record.write('obstacle_observed', hits=corridor['hits'],
                                            lidar_preview_only=corridor.get('lidar_preview_only', False),
+                                           lidar_review=corridor.get('lidar_review'),
                                            pose=sample['pose'], goal=corridor['goal'], nav_twist=corridor['nav_twist'],
                                            scan_stamp=corridor['scan_stamp'], depth_stamp=corridor['depth_stamp'])
                 if isinstance(state.trial,Nav2Trial):
@@ -705,6 +814,20 @@ def sensor_bridge_worker(state,args):
                         else:state.path=state.trial.plan(state.pose)
                         state.error=None
                     except ValueError as e:state.error=str(e)
+            monitor = getattr(state, 'navigation_observer', None)
+            if monitor and time.monotonic() >= next_monitor:
+                next_monitor = time.monotonic() + .25
+                with state.lock:
+                    current_goal = list(state.trial.goal or ())
+                    nav = state.nav2_feedback
+                    current_path = nav.get('path') if nav.get('goal') == current_goal and nav.get('map_revision') == state.trial.required_map_revision else None
+                    phase = getattr(state.trial,'phase',None) if state.trial.state == 'WAITING_SENSOR' else None
+                    wait = {'LIDAR_RECHECK':'라이다 근접 반사 재확인 · 바퀴 정지',
+                            'NAV2_REPLAN':'Nav2 새 경로와 바퀴 명령 확인 중 · 바퀴 정지'}.get(phase)
+                    update = dict(pose=state.pose, pose_stamp=state.pose_stamp, goal=current_goal,
+                                  path=current_path or [], face=state.cabinet_face,
+                                  motion=state.trial.state, waiting=wait or nav.get('wait_reason') or state.cabinet_plan_wait or state.error)
+                monitor(update)
     finally:
         isolated = getattr(args, 'station_navigation', False)
         closed.set();process.join(timeout=25 if isolated else 7)

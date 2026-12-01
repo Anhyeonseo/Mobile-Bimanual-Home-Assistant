@@ -70,6 +70,10 @@ async function poll(){await vm.runInContext('poll()',context)}
   await $('form').onsubmit({preventDefault(){}});
   assert.equal(posts.at(-1).body.operation,'top-align-pick');
   assert.equal(posts.at(-1).body.supported_empty_top,true);
+  $('operation').value='cabinet-align'; $('operation').onchange();
+  $('supportedBottom').checked=true; $('supportedBottom').onchange();
+  await $('form').onsubmit({preventDefault(){}});
+  assert.deepEqual(posts.at(-1).body,{text:'리모컨 집기',operation:'cabinet-align',supported_empty_bottom:false,supported_empty_top:true,supported_startup_release:true});
   $('operation').value='top-inspect'; $('operation').onchange();
   await $('form').onsubmit({preventDefault(){}});
   assert.equal(posts.at(-1).body.supported_empty_top,false);

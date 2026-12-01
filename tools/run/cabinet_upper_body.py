@@ -140,6 +140,14 @@ def build(root, archive, output, raw, height, calibration_id):
         boxes.append((xy, low[2], high[2]))
         if raised:
             parts.append(boxes[-1])
+    mount = json.loads((config/'lidar_mount.review.json').read_text())
+    laser_height = mount['base_from_lidar_translation_m'][2] - profile['ground_z_m']
+    lower, upper = laser_height-margin, laser_height+margin
+    laser_parts = slab_footprints(surfaces, lower, upper)
+    laser_parts += [xy for xy, bottom, end in boxes if lower <= end and upper >= bottom]
+    laser_parts = [xy for xy in laser_parts if len(xy) >= 3 and np.linalg.matrix_rank(xy-xy[0]) == 2]
+    if not laser_parts:
+        raise ValueError('라이다 높이에서 차체 단면을 구하지 못했습니다.')
     footprints = [fixed_xy, *(xy for xy, _, _ in parts)]
     polygon = hull(np.vstack(footprints))
     top = max(fixed['height_above_floor_m'], *(hi for _, _, hi in parts))
@@ -150,6 +158,8 @@ def build(root, archive, output, raw, height, calibration_id):
     bands_base = [[fixed['minimum_m'][2]+floor_z, fixed['maximum_m'][2]+floor_z],
                   *[[float(lo+floor_z), float(hi+floor_z)] for _, lo, hi in parts]]
     body = dict(mode='measured_upper_travel', footprint_xy_m=polygon.tolist(), clearance_m=margin,
+                laser_footprints_xy_m=[xy.tolist() for xy in laser_parts],
+                laser_outline_xy_m=hull(np.vstack(laser_parts)).tolist(),
                 base_footprint_xy_m=hull(chassis[:,:2]).tolist(),
                 self_mask_xy_m=fixed_xy.tolist(), height_above_floor_m=top,
                 component_footprints=[xy.tolist() for xy in footprints], component_z_base_m=bands_base,

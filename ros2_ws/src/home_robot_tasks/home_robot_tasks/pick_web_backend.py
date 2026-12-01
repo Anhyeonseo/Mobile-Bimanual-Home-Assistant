@@ -5,7 +5,7 @@ from pathlib import Path
 from hashlib import sha256
 
 from .pick_backend import PipelineBackend
-from .pick_service import Context, PlanningRejected, Rejected
+from .pick_service import CABINET_OPERATIONS, Context, PlanningRejected, Rejected
 
 
 class WebPickBackend(PipelineBackend):
@@ -91,7 +91,9 @@ class WebPickBackend(PipelineBackend):
                 raise Rejected('팔 자세 유지 중에는 베이스를 움직이지 않습니다. 다음 시험 준비나 초기화 후 다시 요청하세요.')
             if not self.options.get('top_baseline') or not Path(self.options['top_baseline']).is_file():
                 raise Rejected('이 로봇의 제어기 보정 기준 파일을 열 수 없습니다.')
-        elif operation == 'cabinet-pick':
+        elif operation in CABINET_OPERATIONS:
+            if operation == 'cabinet-align' and not supported_empty_top:
+                raise Rejected('수납장 정렬 시험은 리프트 최상단에서 시작합니다.')
             if supported_empty_bottom == supported_empty_top or self.hardware is not None:
                 raise Rejected('빈 양팔을 접고 현재 리프트 끝 위치를 확인한 뒤 새 세션으로 시작하세요.')
             if supported_empty_top and not Path(self.options.get('top_baseline') or '').is_file():
@@ -136,13 +138,18 @@ class WebPickBackend(PipelineBackend):
         return dict(snapshot=str(folder), camera_mode=mode)
 
     def navigate_cabinet(self, ctx, request):
-        from tools.run.cabinet_navigation import load_route, drive_to_view, prepare_upper_route, bind_upper_start, navigate_upper_front
-        args, trial = load_route(request['initial_pose'], ctx.folder/'navigation')
+        from tools.run.cabinet_navigation import localize_start, load_route, drive_to_view, measure_upper_travel, prepare_upper_route, bind_upper_start, navigate_upper_front
+        top = request['supported_empty_top']
+        body = measure_upper_travel(ctx, self.options['serial_port']) if top else None
+        pose = localize_start(ctx, ctx.folder/'navigation'/body['saved_depth_scene'] if top else None)
+        with ctx.station.lock:
+            ctx.station.data['current']['initial_pose'] = pose
+        ctx.note('라이다 출발 위치 확인', initial_pose=pose)
+        args, trial = load_route(pose, ctx.folder/'navigation')
         if not args.driver.is_file() or not Path(args.lidar_port).exists():
             raise Rejected('수납장 주행용 LDS-01 장치와 드라이버를 확인해 주세요.')
-        top = request['supported_empty_top']
         if top:
-            args, trial = prepare_upper_route(ctx, self.options['serial_port'], args, trial)
+            args, trial = prepare_upper_route(args, trial, body)
         options = dict(self.options, execute=True, supported_empty_top=top, supported_empty_bottom=not top,
                        baseline=self.options['top_baseline' if top else 'baseline'],
                        map_navigation=True, camera_mode='near', rise_after_observation=not top,
@@ -175,7 +182,7 @@ class WebPickBackend(PipelineBackend):
         if self.worker is None:
             self._prepare_worker(ctx)
         operation = request['operation']
-        if operation == 'cabinet-pick':
+        if operation in CABINET_OPERATIONS:
             if self.hardware is None or not self.hardware.guard.supported_top:
                 raise Rejected('수납장 주행 후 상단 도착 관측이 필요합니다.')
             return self._capture_held(ctx, dict(request, camera_mode='near'))
@@ -212,7 +219,7 @@ class WebPickBackend(PipelineBackend):
     def detect(self, ctx, value):
         if value['operation'] in ('top-inspect', 'top-align') or value.get('preview_only'):
             return self._detect_camera(ctx, value)
-        if (value['operation'] == 'cabinet-pick' and value.get('supported_empty_top')
+        if (value['operation'] in CABINET_OPERATIONS and value.get('supported_empty_top')
                 and not value.get('after_pick_alignment')):
             return self._find_on_cabinet(ctx, value)
         return super().detect(ctx, value)
@@ -230,7 +237,10 @@ class WebPickBackend(PipelineBackend):
                                     'target detection failed: requested description did not match'):
                     raise
                 for goal in views:
-                    shift = reviewed_view_shift(trial, pose, goal)
+                    if getattr(args,'lidar_navigation',False):
+                        shift = ctx.wait(self.hardware.jobs.submit(reviewed_view_shift,trial,pose,goal))
+                    else:
+                        shift = reviewed_view_shift(trial, pose, goal)
                     if shift:
                         break
                 else:
@@ -400,15 +410,28 @@ class WebPickBackend(PipelineBackend):
         request = {key: value[key] for key in (
             'id','text','target','prompt','location','operation','supported_empty_top',
             'supported_empty_bottom','supported_startup_release') if key in value}
-        if request.get('operation') == 'cabinet-pick':
+        if request.get('operation') in CABINET_OPERATIONS:
             request['after_pick_alignment'] = True
         observed = self.capture(retry, request)
         detected = self.detect(retry, observed)
         candidates = self.candidates(retry, detected)
         return retry, candidates
 
+    def align_cabinet(self, ctx, value):
+        from tools.run.cabinet_navigation import cabinet_gap, cabinet_gap_reached, parking_gap_target
+
+        planned = self._plan_cabinet_pick(ctx, value)
+        args, trial, pose = self.cabinet_navigation
+        face, body = args.observed_cabinet_face, trial.navigation_body
+        if not cabinet_gap_reached(pose, face, body, parking_gap_target(args)):
+            raise Rejected('최종 정차 위치에서 베이스 앞끝 기준 수납장 간격을 확인하지 못했습니다.')
+        gap = cabinet_gap(pose, face, body)
+        return dict(status='ALIGNED', physical_success=False, parked_pose=pose, cabinet_gap_m=gap,
+                    snapshot=planned['snapshot'], bundle=planned['bundle'],
+                    reason=f'베이스 앞끝과 수납장 사이 {gap*100:.1f} cm · 정차 후 촬영한 물체로 파지 경로 확인')
+
     def _plan_cabinet_pick(self, ctx, value):
-        from tools.run.cabinet_navigation import CONFIG, cabinet_gap_reached, drive_to_pick_pose, placement_candidates
+        from tools.run.cabinet_navigation import CONFIG, cabinet_gap_reached, drive_to_pick_pose, parking_gap_target, placement_candidates
         reference = json.loads((CONFIG/'cabinet_navigation.json').read_text())['pick_reference_xy_m']
         visited = []
         while True:
@@ -431,8 +454,12 @@ class WebPickBackend(PipelineBackend):
             face_yaw = args.observed_cabinet_face['yaw']
             if original is not None and not original['compare_lateral'] and math.dist(target[:2], reference) <= trial.arrival_xy:
                 return original
-            positions = [p for p in placement_candidates(trial, pose, target, reference, face_yaw)
-                         if cabinet_gap_reached(p['goal'], args.observed_cabinet_face, trial.navigation_body)
+            if getattr(args,'lidar_navigation',False):
+                candidates = ctx.wait(self.hardware.jobs.submit(placement_candidates,trial,pose,target,reference,face_yaw))
+            else:
+                candidates = placement_candidates(trial, pose, target, reference, face_yaw)
+            positions = [p for p in candidates
+                         if cabinet_gap_reached(p['goal'], args.observed_cabinet_face, trial.navigation_body, parking_gap_target(args))
                          and all(math.dist(old[:2], p['goal'][:2]) > .03 for old in visited)]
             ctx.progress('지우개와 실측 파지 위치의 앞뒤·좌우 오차가 작은 정차점부터 검사')
             folder = ctx.folder/'alignment-review'
@@ -448,7 +475,7 @@ class WebPickBackend(PipelineBackend):
                 raise Rejected('현재 촬영에 연결된 정차 후보가 아닙니다.')
             with ctx.station.lock:
                 ctx.station.data['current']['reposition'] = dict(plan=selected, recovery=recovery)
-            ctx.progress('라이다·깊이로 수납장 여유 확인하며 파지 위치로 주행')
+            ctx.progress('라이다로 수납장 간격을 확인하며 파지 위치로 주행')
             motion = drive_to_pick_pose(ctx, self.hardware, self.cabinet_navigation, selected)
             visited.append(pose)
             self.cabinet_navigation = (args, trial, motion['pose'])

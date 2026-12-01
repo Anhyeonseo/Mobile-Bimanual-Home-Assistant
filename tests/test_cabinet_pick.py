@@ -1,5 +1,6 @@
 from contextlib import nullcontext
 import json
+import math
 from threading import Event
 from types import SimpleNamespace
 from unittest.mock import MagicMock
@@ -22,6 +23,7 @@ def test_only_confirmed_park_hands_back_live_owner(monkeypatch, tmp_path, park_f
         return (0, 0, 0, 0)
     trial.command.side_effect = command
     state = MagicMock(closed=Event(), pose=[1., 0., 0.], lock=nullcontext())
+    state.review_cabinet = False
     state.snapshot.return_value = {'ready': True}
     monkeypatch.setattr(navigation, 'State', lambda *_: state)
     monkeypatch.setattr(navigation, 'sensor_bridge_worker', lambda state, _: state.closed.wait(5))
@@ -91,7 +93,7 @@ def test_station_binds_pick_to_navigation_completion(tmp_path, nav_succeeds, upp
     args = dict(operation='cabinet-pick', supported_empty_bottom=not upper, supported_empty_top=upper)
     with pytest.raises(Rejected):
         station.submit('흰 지우개', initial_pose=[float('nan'),0,0], **args)
-    request_id = station.submit('흰 지우개', initial_pose=[0,0,0], **args)
+    request_id = station.submit('흰 지우개', **args)
     station._run_request(station.pending)
     report = json.loads((tmp_path/request_id/'result.json').read_text())
     assert [stage['id'] for stage in report['stages']] == [
@@ -103,6 +105,37 @@ def test_station_binds_pick_to_navigation_completion(tmp_path, nav_succeeds, upp
     else:
         assert calls == ['navigate_cabinet']
         assert report['result']['status'] == 'FAILED'
+
+
+@pytest.mark.parametrize('failure_at', [None, 'navigate_cabinet', 'detect', 'align_cabinet'])
+def test_station_cabinet_alignment_ends_before_grasp(tmp_path, failure_at):
+    backend = WebPickBackend({'mode':'station', 'top_baseline':__file__})
+    station = PickStation(backend, tmp_path)
+    station.data['accepting'] = True
+    with pytest.raises(Rejected):
+        station.submit('흰 지우개', operation='cabinet-align', supported_empty_bottom=True, initial_pose=[0,0,0])
+    steps = ('navigate_cabinet','capture','detect','candidates','align_cabinet')
+    seen = []
+    def step(name):
+        def run(ctx, request):
+            seen.append(name)
+            if name == failure_at:
+                raise Rejected(name)
+            if name == 'align_cabinet':
+                return dict(status='ALIGNED', physical_success=False, reason='parked')
+            return request
+        return run
+    for name in steps:
+        setattr(backend, name, step(name))
+    backend.ready = lambda: (True, '')
+    backend.execute = MagicMock()
+    identifier = station.submit('흰 지우개', operation='cabinet-align', supported_empty_top=True)
+    station._run_request(station.pending)
+    report = json.loads((tmp_path/identifier/'result.json').read_text())
+    assert seen == list(steps[:steps.index(failure_at)+1] if failure_at else steps)
+    assert report['result']['status'] == ('FAILED' if failure_at else 'ALIGNED')
+    assert [s['id'] for s in report['stages']] == ['NAVIGATING','CAPTURING','DETECTING','GENERATING_GRASPS','ALIGNING']
+    backend.execute.assert_not_called()
 
 
 def test_upper_capture_comes_from_current_hardware(tmp_path):
@@ -232,6 +265,14 @@ def test_lidar_cabinet_front_uses_finite_surface_and_mapped_lateral_anchor():
     assert navigation.cabinet_front(points[:20], [0,0,0], [.55,.18], 0.) is None
     assert navigation.cabinet_front(points[:, ::-1], [0,0,0], [0,.52], 0.) is None
     assert navigation.cabinet_front(np.vstack((points, points+[.09,0])), [0,0,0], [.55,.08], 0.) is None
+    split = np.insert(points, 32, [.42, .015], axis=0)
+    assert navigation.cabinet_front(split,[0,0,0],[.52,0],0.)['yaw'] == pytest.approx(0., abs=.01)
+    # At 11 cm from the laser, minimum range can split the face into two
+    # supported flanks. A second noncoplanar surface still cannot join it.
+    flank = np.linspace(.055,.27,24)
+    nearby = np.column_stack((np.full(48,.26),np.r_[-flank[::-1],flank]))
+    face = navigation.cabinet_front(nearby,[0,0,0],[.26,0],0.,lidar_xy=[.15,0],range_min=.12)
+    assert face['point'] == pytest.approx([.26,0.])
 
 
 def test_front_view_is_map_clear_and_not_a_grasp_pose():
@@ -246,8 +287,9 @@ def test_front_view_is_map_clear_and_not_a_grasp_pose():
     assert not list(navigation.front_view_goals(trial, pose, face, dict(view_xy_yaw=[.09,0.,0.],table_height_m=.8)))
 
 
+@pytest.mark.parametrize('operation', ['cabinet-pick', 'cabinet-align'])
 @pytest.mark.parametrize('rejections', [0, 1, 2, 3])
-def test_cabinet_requires_executable_plan_from_latest_park(tmp_path, monkeypatch, rejections):
+def test_cabinet_requires_executable_plan_from_latest_park(tmp_path, monkeypatch, rejections, operation):
     from home_robot_tasks.pick_service import PlanningRejected
     backend = WebPickBackend({'mode':'station'})
     args, trial = SimpleNamespace(observed_cabinet_face={'yaw':1.5707963267948966, 'point':[0.,.30]}), SimpleNamespace(arrival_xy=.03,navigation_body={'footprint_xy_m':[[0.,.25]]})
@@ -255,7 +297,7 @@ def test_cabinet_requires_executable_plan_from_latest_park(tmp_path, monkeypatch
     ctx = MagicMock(folder=tmp_path)
     ctx.station.data = {'current': {}}
     def observation(i):
-        return dict(operation='cabinet-pick', supported_empty_top=True, prompt='eraser',
+        return dict(operation=operation, supported_empty_top=True, prompt='eraser',
                     snapshot=f'capture-{i}', camera_mode='near', prepared=f'prepared-{i}')
     records = []
     def plan(ctx, value):
@@ -280,12 +322,17 @@ def test_cabinet_requires_executable_plan_from_latest_park(tmp_path, monkeypatch
     monkeypatch.setattr(navigation, 'drive_to_pick_pose', lambda ctx,hw,nav,selected:
                         dict(parked=True, pose=[nav[2][0]+.09,0.,0.]))
     monkeypatch.setattr(backend, '_observe_after_park', lambda ctx,value: (ctx,observation(len(records))))
+    run = backend.align_cabinet if operation == 'cabinet-align' else backend.plan_with_reposition
     if rejections < 3:
-        result = backend.plan_with_reposition(ctx, observation(0))
+        result = run(ctx, observation(0))
+        if operation == 'cabinet-align':
+            assert result['status'] == 'ALIGNED' and result['physical_success'] is False
+            assert result['snapshot'] == records[-1]
+            assert result['cabinet_gap_m'] == pytest.approx(.05)
         assert result['bundle'] == f'checked-capture-{rejections}'
     else:
         with pytest.raises(PlanningRejected):
-            backend.plan_with_reposition(ctx, observation(0))
+            run(ctx, observation(0))
     assert positions == pytest.approx([0.,.09][:min(rejections,2)])
 
 
@@ -416,3 +463,116 @@ def test_cabinet_gap_uses_base_front_with_protruding_folded_arm():
     assert navigation.cabinet_gap_reached((0.,0.,0.),face,body)
     del body['base_footprint_xy_m']
     assert navigation.cabinet_gap((0.,0.,0.),face,body)==pytest.approx(.055)
+
+
+def test_intermediate_park_triggers_new_front_measurement(monkeypatch, tmp_path):
+    route = json.loads((navigation.CONFIG/'cabinet_navigation.json').read_text())
+    origin = route['view_xy_yaw']
+    args = SimpleNamespace(initial_pose=origin, output=tmp_path)
+    calls = []
+    monkeypatch.setattr(navigation, 'make_trial', lambda *a: SimpleNamespace(arrival_xy=.03))
+    state = MagicMock()
+    workers = (state, object(), object())
+    session = MagicMock(return_value=nullcontext(workers))
+    monkeypatch.setattr(navigation, 'navigation_workers', session)
+    def park(ctx, hardware, options, trial, *live):
+        assert live == workers
+        calls.append(options.initial_pose)
+        final_face = {'yaw':0., 'point':[origin[0]+.30+.06,0.]}
+        if len(calls) == 1:
+            options.waypoint_gap = .20
+            options.approach_prior_face = final_face
+        else:
+            options.observed_cabinet_face = final_face
+        return [options.initial_pose[0]+.15,*origin[1:]]
+    monkeypatch.setattr(navigation, 'drive_navigation_leg', park)
+    pose = navigation.navigate_upper_front(MagicMock(), None, args, SimpleNamespace(area={}, navigation_body=dict(base_footprint_xy_m=[[0.,0.]])))
+    assert len(calls) == 2
+    session.assert_called_once()
+    state.begin_cabinet_leg.assert_called_once()
+    assert calls[1][0] == pytest.approx(origin[0]+.15)
+    assert pose[0] == pytest.approx(origin[0]+.30)
+
+
+@pytest.mark.parametrize('persistent', [False, True])
+def test_sweep_replan_uses_actual_park_and_does_not_count_as_arrival(monkeypatch, tmp_path, persistent):
+    route = json.loads((navigation.CONFIG/'cabinet_navigation.json').read_text())
+    origin = route['view_xy_yaw']
+    args = SimpleNamespace(initial_pose=origin, output=tmp_path)
+    calls = []
+    monkeypatch.setattr(navigation, 'make_trial', lambda *a: SimpleNamespace())
+    monkeypatch.setattr(navigation, 'navigation_workers', lambda *_: nullcontext((MagicMock(), None, None)))
+    def drive(ctx, hardware, options, trial, *workers):
+        calls.append(options.initial_pose)
+        options.replan_from_park = len(calls) == 1 or persistent
+        final_face = dict(yaw=0., point=[origin[0]+.02+.2*math.cos(origin[2])+.06,0.])
+        if options.replan_from_park:
+            options.approach_prior_face = final_face
+        else:
+            options.observed_cabinet_face = final_face
+        return [options.initial_pose[0]+.01,*origin[1:]]
+    monkeypatch.setattr(navigation, 'drive_navigation_leg', drive)
+    body = dict(base_footprint_xy_m=[[.2,0.]])
+    kwargs = (MagicMock(), None, args, SimpleNamespace(area={}, navigation_body=body))
+    if persistent:
+        with pytest.raises(ValueError, match='같은 구간'):
+            navigation.navigate_upper_front(*kwargs)
+    else:
+        assert navigation.navigate_upper_front(*kwargs)[0] == pytest.approx(origin[0]+.02)
+    assert len(calls) == 2 and calls[1][0] == pytest.approx(origin[0]+.01)
+
+
+def test_controller_stays_serviced_while_geometry_and_logs_close(monkeypatch, tmp_path):
+    from home_robot_tasks.pick_service import Context
+    closing, serviced = Event(), Event()
+    ticks = []
+    def shutdown(*, wait, cancel_futures):
+        assert wait and cancel_futures
+        closing.set()
+        assert serviced.wait(2), 'geometry join blocked the hardware owner'
+    def tick():
+        if closing.is_set():
+            ticks.append(True)
+            if len(ticks) == 3:
+                serviced.set()
+    monkeypatch.setattr(navigation, 'ProcessPoolExecutor', lambda **_: SimpleNamespace(shutdown=shutdown))
+    monkeypatch.setattr(navigation, 'sensor_bridge_worker', lambda state, _: state.closed.wait(2))
+    station = SimpleNamespace(shutdown=Event(), cancelled=Event(), backend=SimpleNamespace(tick=tick))
+    hw = MagicMock(stopped=False)
+    with navigation.navigation_workers(Context(station), hw, SimpleNamespace(output=tmp_path), MagicMock()):
+        pass
+    assert serviced.is_set()
+    hw.abort.assert_not_called()
+
+
+def test_delayed_sample_from_previous_cabinet_leg_cannot_restore_old_clearance(monkeypatch):
+    from tools.run import navigation_trial_web as web
+    trial = SimpleNamespace(goal=[1,0,0], state='SUCCEEDED', fine_alignment=False)
+    state = web.State(trial, None)
+    state.cabinet_review = state.reviewed_plan = {'goal':trial.goal}
+    state.corridor_observation = {'hits':{'lidar':0}}
+    state.pose = [0.,0.,0.]
+    state.scan_stamp = 2.
+    with state.lock:
+        state.begin_cabinet_leg(1, [[1,0],0])
+    assert state.pose == [0.,0.,0.] and state.scan_stamp == 2.
+    assert state.cabinet_review is state.reviewed_plan is state.corridor_observation is None
+    control = state.sensor_control()
+    assert control['cabinet_leg'] == 1 and not control['execute']
+    new = {k:getattr(state,k) for k in web._SENSOR_FIELDS}
+    new.update(cabinet_leg=1, scan_stamp=3., corridor_observation=None)
+    stale = dict(new, cabinet_leg=0, scan_stamp=2., reviewed_plan={'goal':trial.goal})
+    queue = MagicMock()
+    samples = iter((new, stale))
+    def events(timeout):
+        sample = next(samples)
+        if sample is stale:
+            state.closed.set()
+        return sample
+    queue.get.side_effect = events
+    context = MagicMock()
+    context.Queue.side_effect = (queue, MagicMock())
+    context.Process.return_value.is_alive.return_value = False
+    monkeypatch.setattr(web.multiprocessing, 'get_context', lambda *_:context)
+    web.sensor_bridge_worker(state, SimpleNamespace())
+    assert state.scan_stamp == 3. and state.reviewed_plan is None

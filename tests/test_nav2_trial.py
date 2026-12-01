@@ -363,6 +363,9 @@ def test_alignment_changes_goal_tolerance_and_planned_speed_floor_only():
     c=aligned['/s4_nav2_trial/controller_server']['ros__parameters']
     assert c['goal_checker']['xy_goal_tolerance']==.025
     assert c['goal_checker']['yaw_goal_tolerance']==.07
+    tighter=nav2_trial_config(template,ROOT,map_target=True,manipulation_alignment=True,arrival_xy=.02)
+    close=tighter['/s4_nav2_trial/controller_server']['ros__parameters']
+    assert close['FollowPath']['xy_goal_tolerance']==close['goal_checker']['xy_goal_tolerance']==.02
     c['goal_checker'].update(xy_goal_tolerance=.1,yaw_goal_tolerance=.17)
     assert c['FollowPath']['min_speed_xy']==.0045
     assert c['FollowPath']['min_speed_theta']==.025
@@ -646,6 +649,256 @@ def test_upper_parking_screens_to_goal_plus_tolerance_and_keeps_detour_preview()
     assert state.compute_corridor_hits(origin, goal, beyond, [], twist)['lidar']
 
 
+def test_cabinet_drive_uses_the_laser_clock_and_the_checked_saved_scene():
+    from navigation_trial_web import State, checked_wheel_proposal
+
+    t = trial()
+    t.lidar_navigation = True
+    revision = t.required_map_revision = 'lidar-dock-1-10'
+    state = State(t, None)
+    state.pose, state.pose_stamp, state.scan_stamp, state.scan_error = [0,0,0], 10., 10., None
+    assert state.sensors_ready(10.1)
+    assert not state.sensors_ready(10.36)
+    nav = feedback(t, 10., depth_s=-1., scan_s=10., sequence=4, map_revision=revision)
+    clear = dict(goal=list(t.goal), nav_twist=nav['twist'], pose_stamp=10., scan_stamp=10.,
+                 depth_stamp=-1., hits={'lidar': [], 'saved_map': False}, geometry_revision=revision)
+    def checked(corridor, source):
+        return checked_wheel_proposal(corridor, source, 10.1, lidar_navigation=True)
+    approved = checked(clear, nav)
+    assert approved and approved['depth_stamp'] is None and approved['valid_until_s'] == 10.25
+    assert checked_wheel_proposal(clear,nav,10.1) is None
+    assert checked(clear, dict(nav, scan_s=9.7)) is None
+    assert checked(dict(clear, geometry_revision='old'), nav) is None
+    for hits in ({'lidar':[]}, {'lidar':[[.25,0]],'saved_map':False}, {'lidar':[],'saved_map':True}):
+        assert checked(dict(clear,hits=hits),nav) is None
+
+
+def test_lidar_costmaps_keep_live_laser_and_saved_height_critic_without_depth_camera(tmp_path):
+    import yaml
+    template = yaml.safe_load((ROOT/'config/nav2.alohamini.candidate.yaml').read_text())
+    cfg = nav2_trial_config(template, ROOT, lidar_navigation=True, saved_scene=tmp_path/'saved.scene')
+    for name in ('local_costmap','global_costmap'):
+        params = cfg[f'/s4_nav2_trial/{name}/{name}']['ros__parameters']
+        assert 'depth_layer' not in params and 'depth_layer' not in params['plugins']
+        assert 'obstacle_layer' in params['plugins']
+    assert 'saved_centres' in params['plugins']
+    dwb = cfg['/s4_nav2_trial/controller_server']['ros__parameters']['FollowPath']
+    assert 'SavedDepth' in dwb['critics'] and 'ObstacleFootprint' in dwb['critics']
+
+
+def test_lidar_tracking_replans_from_two_distinct_displaced_fixes():
+    from home_robot_tasks.nav2_trial import Nav2SensorBridge
+    bridge = Nav2SensorBridge.__new__(Nav2SensorBridge)
+    bridge.global_grid_geometry = {'resolution':.05}
+    bridge.path = [[0,0,0],[1,0,0]]
+    assert not bridge.lidar_replan_needed((.2,.025,0),1.)
+    assert not bridge.lidar_replan_needed((.2,.08,0),2.)
+    assert not bridge.lidar_replan_needed((.2,.08,0),2.)
+    assert bridge.lidar_replan_needed((.22,.075,0),3.)
+    assert not bridge.lidar_replan_needed((.22,.012,0),4.)
+
+
+def contact_review():
+    from tools.run.cabinet_lidar import LidarObstacleReview
+    def rect(x,y):
+        return [[-x,-y],[x,-y],[x,y],[-x,y]]
+    low, upper = rect(.10,.08),rect(.10,.12)
+    return LidarObstacleReview(dict(clearance_m=.03,component_footprints=[low,upper],
+        component_z_base_m=[[0.,.30],[.7,.9]],laser_footprints_xy_m=[low]))
+
+
+def beam_sample(stamp, readings):
+    ranges = [None]*360
+    for ray,distance in readings.items():
+        ranges[ray] = distance
+    return dict(observed_s=stamp,lidar_xy_yaw=[0,0,0],angle_min=0.,
+                angle_increment=math.tau/360,range_min=.05,ranges=ranges)
+
+
+def test_thin_obstacle_is_held_on_one_ray_and_only_finite_clearance_removes_it():
+    review = contact_review()
+    pose, path, hit = [0,0,0],[[0,0,0],[.015,0,0]],[[.12,0]]
+    def step(stamp,readings,hits):
+        return review.evaluate(pose,path,beam_sample(stamp,readings),hits)[1]
+    assert step(1.,{0:.12},hit) == 'recheck'
+    assert step(1.,{0:.12},hit) == 'recheck'       # repeat IPC, identical scan
+    assert step(2.,{},[]) == 'recheck'             # missing is not free
+    assert step(3.,{0:.12},hit) == 'confirmed'     # thin obstacle on one beam
+    assert step(4.,{0:.11},[]) == 'confirmed'      # a nearer return cannot clear it
+    assert step(5.,{0:.6},[]) is None
+    assert not review.contacts
+
+
+def test_already_close_side_return_allows_checked_motion_away_after_another_scan():
+    review = contact_review()
+    pose, start = [0,0,0], [0,0,0]
+    pt = [[0,.14]]
+    assert review.evaluate(pose,[start],beam_sample(1.,{90:.14}),pt)[1] == 'recheck'
+    assert review.evaluate(pose,[start,[0,-.01,0]],beam_sample(2.,{}),[])[1] is None
+    assert review.contacts                     # the unchecked bearing remains remembered
+    assert review.evaluate(pose,[start,[0,.01,0]],beam_sample(3.,{90:.14}),pt)[1] == 'confirmed'
+
+
+def test_adjacent_measured_returns_confirm_even_on_first_scan():
+    review = contact_review()
+    sweep = [[0,0,0],[.01,0,0]]
+    assert review.evaluate([0,0,0],sweep,beam_sample(1.,{0:.12,1:.121}),[[.12,0]])[1] == 'confirmed'
+
+
+def test_cabinet_single_echo_pauses_wheels_without_latching_or_reusing_a_proposal():
+    from navigation_trial_web import checked_wheel_proposal
+    t=trial()
+    t.lidar_navigation=True
+    pose=(0,0,0)
+    t.start(10,pose,operator_confirmed=True)
+    t.nav=feedback(t,10.1,scan_s=10.08)
+    assert not any(t.command(10.1,pose,10.1,sensors_fresh=True,corridor_clear=False,scan_stamp=10.08,lidar_review='recheck'))
+    assert t.state=='WAITING_SENSOR' and not t.resume_required
+    for at,stamp,command,allowed in [(10.15,10.08,10.14,False),(10.2,10.18,10.09,False),(10.25,10.23,10.24,True)]:
+        t.nav=feedback(t,at,scan_s=stamp,depth_s=-1.,command_s=command,sequence=8)
+        twist=t.nav['twist']
+        corridor=dict(goal=list(t.goal),nav_twist=twist,hits={'lidar':[]},scan_stamp=stamp,pose_stamp=stamp)
+        proposal=checked_wheel_proposal(corridor,t.nav,at,lidar_navigation=True)
+        assert any(t.command(at,pose,stamp,sensors_fresh=True,corridor_clear=True,scan_stamp=stamp,
+                             checked_twist=twist,checked_proposal=proposal)) == allowed
+    t.observe_obstacle(10.3,10.3,lidar_review='confirmed')
+    assert t.resume_required and t.state=='WAITING_OBSTACLE'
+
+
+def test_cabinet_follow_replan_keeps_wheels_stopped_until_a_fresh_checked_new_action():
+    from navigation_trial_web import State, checked_wheel_proposal
+    t=trial();t.lidar_navigation=True
+    pose=(0,0,0);t.start(10,pose,operator_confirmed=True)
+    state=State(t,None)
+    revision=t.required_map_revision='lidar-dock-0-test'
+    def step(at, stamp, seq, *, ready=True, wait=None):
+        t.nav=feedback(t,at,scan_s=stamp,odom_s=stamp,sequence=seq,map_revision=revision,
+                       ready=ready,executing=ready,wait_reason=wait)
+        twist=t.nav['twist']
+        clear=dict(goal=list(t.goal),nav_twist=twist,scan_stamp=stamp,pose_stamp=stamp,
+                   hits={'lidar':[],'saved_map':False},geometry_revision=revision)
+        proof=checked_wheel_proposal(clear,t.nav,at,lidar_navigation=True)
+        return t.command(at,pose,stamp,scan_stamp=stamp,sensors_fresh=0<=at-stamp<=.35,
+                         corridor_clear=True,checked_twist=twist,checked_proposal=proof)
+    assert not any(step(10.1,10.08,4,ready=False,wait='Nav2 경로 재계산 대기'))
+    assert state.sensor_control()['execute'] and not t.resume_required
+    assert not any(step(12.5,12.13,4,ready=False))
+    assert not any(step(12.8,12.75,4))
+    assert not any(step(13.1,12.73,5))
+    assert t.state=='WAITING_SENSOR' and not t.resume_required
+    assert any(step(13.3,13.25,5)) and t.state=='RUNNING'
+    t.observe_obstacle(13.4,13.39,lidar_review='confirmed')
+    assert t.collision_hold and t.resume_required and not state.sensor_control()['execute']
+
+
+@pytest.mark.parametrize('blocked', [True,False])
+def test_cabinet_parks_at_nearest_clear_gap_across_the_face(tmp_path,blocked):
+    from types import SimpleNamespace
+    from tools.run.cabinet_lidar import LidarDock
+    from tools.run.cabinet_navigation import cabinet_gap, cabinet_gap_reached, parking_gap_target
+    grid=np.zeros((30,30),int)
+    square=[[-.03,-.03],[.03,-.03],[.03,.03],[-.03,.03]]
+    body=dict(clearance_m=.03,base_footprint_xy_m=square,footprint_xy_m=square,
+              component_footprints=[square],component_z_base_m=[[0.,.12]])
+    face=dict(point=[.8,.7],yaw=0.,lateral_m=[-.15,.15])
+    if blocked:
+        grid[6:22,13]=100  # A second obstacle across the full frontage at x=.65.
+        grid[6:22,14:17]=100
+    scene=tmp_path/'saved.scene';scene.write_text('cabinet-depth-v1 .05 .03 0\n')
+    start=[.45,.70,0.]
+    dock=LidarDock(dict(data=grid,origin=[0.,0.],resolution=.05,width=30,height=30),
+                   body,scene,start,face,.8)
+    t=SimpleNamespace(maximum_turn=.5,arrival_yaw=.07,distance=.65,area={'feasible_by_yaw':np.ones((72,1,1))})
+    goals=list(dock.parking_goals(t,start))
+    gaps=[cabinet_gap(q,face,body) for q in goals]
+    assert gaps and all(dock.free(q) for q in goals)
+    assert np.all(np.diff(gaps)>=-1e-9) and max(gaps)<=cabinet_gap(start,face,body)+1e-9
+    target=parking_gap_target(SimpleNamespace(lidar_navigation=True,park_gap_target_m=gaps[0]))
+    assert cabinet_gap_reached(goals[0],face,body,target)
+    assert not cabinet_gap_reached(start,face,body,target)
+    assert not cabinet_gap_reached(goals[0],face,body,None)
+    if blocked:
+        assert gaps[0]>.12
+    else:
+        assert .03-1e-9<=gaps[0]<.05
+
+
+def test_lidar_dock_uses_finite_front_and_height_matched_original_voxels(tmp_path):
+    from tools.run.cabinet_lidar import LidarDock
+
+    grid = np.zeros((20,20),int)
+    grid[5:16,10] = 100
+    grid[3,5] = -1
+    grid[16,7] = 100
+    saved = dict(data=grid,origin=[0.,0.],resolution=.05,width=20,height=20)
+    square = [[-.04,-.04],[.04,-.04],[.04,.04],[-.04,.04]]
+    body = dict(clearance_m=.015,footprint_xy_m=square,component_footprints=[square],
+                component_z_base_m=[[0.,.12]])
+    scene = tmp_path/'saved.scene'
+    scene.write_text('cabinet-depth-v1 .05 .015 1\n18 1 1\n4 -.02 -.02 .02 -.02 .02 .02 -.02 .02\n6 6\n')
+    dock = LidarDock(saved,body,scene,[.25,.45,0],dict(point=[.52,.5],yaw=0.,lateral_m=[-.22,.22]),.8)
+    assert dock.free([.42,.45,0])
+    assert not dock.free([.49,.45,0])       # physical front
+    assert not dock.free([.325,.325,0])     # original height-matched return
+    assert not dock.free([.275,.175,0])     # unknown map cell
+    assert not dock.free([.375,.825,0])     # separate obstacle
+    assert not dock.sweep_free([.25,.325,0],[(0,0,0),(.15,0,0)])
+    start=[.20,.325,0.];goal=[.42,.325,0.]
+    assert dock.free(start) and dock.free(goal)
+    assert not dock.path_free(start,[start,goal],goal)
+    detour=[start,[.20,.55,0.],[.42,.55,0.],goal]
+    assert dock.path_free(start,detour,goal)
+    assert not dock.path_free(start,detour,[.42,.38,0.])
+
+
+def test_station_tries_closer_nav2_goals_until_a_whole_route_is_clear(monkeypatch,tmp_path):
+    from types import SimpleNamespace as NS
+    from threading import RLock
+    from unittest.mock import Mock
+    from tools.run import cabinet_lidar, cabinet_path_review
+    goals=[[.48,0.,0.],[.44,0.,0.],[.40,0.,0.]]
+    face=dict(point=[.60,0.],yaw=0.,lateral_m=[-.20,.20])
+    area=dict(feasible_by_yaw=np.ones((4,1,1)))
+    body=dict(saved_depth_scene='saved.scene',ground_z_m=0.,base_footprint_xy_m=[[.06,0.]])
+    seen=[]
+    def check(start,path,goal):
+        seen.append(goal)
+        return goal==goals[2]
+    dock=NS(parking_goals=lambda *_:goals,planning_area=lambda *_:area,
+            planner_grid=np.zeros((1,1)),path_free=check,free=lambda _:True)
+    monkeypatch.setattr(cabinet_lidar,'LidarDock',lambda *_:dock)
+    monkeypatch.setattr(cabinet_path_review,'intermediate_goals',lambda *_:[])
+    state=NS(trial=NS(area=area,navigation_body=body,arrival_yaw=.1),closed=Mock(),lock=RLock(),cabinet_leg=0,
+             nav2_control=dict(review_cabinet=True),nav2_feedback={},cabinet_review=None,
+             pose=[0.,0.,0.],record=Mock(),sensors_ready=lambda _:True)
+    revision=[]
+    state.apply_navigation_update=lambda update:revision.append(update['revision'])
+    scans=iter(range(12))
+    def tick(_):
+        next(scans)
+        stamp=time.monotonic()-.1
+        state.pose_stamp=state.scan_stamp=stamp
+        state.stationary_localization=dict(ready=True,observed_s=stamp)
+        state.cabinet_face=dict(stamp=stamp,face=face)
+        if not state.cabinet_review:
+            return False
+        report=state.cabinet_review
+        if report.get('checked_path'):
+            return True
+        goal=report['goal']
+        assert goal is not None
+        state.nav2_feedback=dict(map_revision=revision[-1],goal=goal,ready=goal!=goals[0],
+                                 rejected_goal=goal if goal==goals[0] else None,path=[state.pose,goal])
+        return False
+    state.closed.wait.side_effect=tick
+    cabinet_lidar.review_worker(state,NS(area=tmp_path/'area',cabinet_route={'table_height_m':.8}),
+                                dict(origin=[0.,0.],resolution=.05))
+    report=state.cabinet_review
+    assert seen==goals[1:] and report['final_goal']==goals[2] and report['role']=='final'
+    assert report['goal_gap_m']==pytest.approx(.14) and report['checked_path']==[state.pose,goals[2]]
+    assert report['rejected']=={'Nav2 경로 없음':1,'경로와 저장 장애물 겹침':1}
+
+
 @pytest.mark.parametrize('code,stale,rejected', [(208,False,True),(206,False,True),(205,False,False),
                                                  (207,False,False),(208,True,False)])
 def test_parked_candidate_rejection_belongs_to_requested_goal(code, stale, rejected):
@@ -729,3 +982,38 @@ def test_extended_lidar_hold_requires_new_clear_scan_and_command():
     t.observe_obstacle(11,11,preview_only=True)
     t.observe_obstacle(13,13,preview_only=True)
     assert t.resume_required and t.state=='WAITING_OBSTACLE'
+
+
+def test_missing_lifecycle_ack_requires_matching_state_on_same_server(monkeypatch):
+    import sys
+    from concurrent.futures import Future
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+    from home_robot_tasks.nav2_trial import Nav2SensorBridge
+    msg = SimpleNamespace(State=SimpleNamespace(PRIMARY_STATE_INACTIVE=2, PRIMARY_STATE_ACTIVE=3),
+                          Transition=SimpleNamespace(TRANSITION_CONFIGURE=1, TRANSITION_ACTIVATE=3))
+    srv = SimpleNamespace(ChangeState=SimpleNamespace(Request=lambda: SimpleNamespace(transition=SimpleNamespace())),
+                          GetState=SimpleNamespace(Request=lambda: SimpleNamespace()))
+    monkeypatch.setitem(sys.modules, 'lifecycle_msgs.msg', msg)
+    monkeypatch.setitem(sys.modules, 'lifecycle_msgs.srv', srv)
+    bridge = Nav2SensorBridge.__new__(Nav2SensorBridge)
+    bridge.activated = False
+    bridge.life_index = 0
+    bridge.life_started = time.monotonic()
+    bridge.lifecycle = bridge.life_future = bridge.state_client = bridge.state_query = None
+    bridge.namespace = '/demo'
+    bridge.node = Mock()
+    change, probe = Mock(), Mock()
+    change.call_async.return_value = Future()
+    probe.call_async.side_effect = [Future(), Future()]
+    bridge.node.create_client.side_effect = [change, probe]
+    bridge.activate()
+    for state in (1, 2):
+        bridge.probe_at = 0
+        bridge.activate()
+        bridge.state_query.set_result(SimpleNamespace(current_state=SimpleNamespace(id=state)))
+        bridge.activate()
+        assert bridge.life_index == (1 if state == 2 else 0)
+    assert change.call_async.call_count == 1 and not bridge.activated
+    assert [call.args[1] for call in bridge.node.create_client.call_args_list] == [
+        '/demo/planner_server/change_state', '/demo/planner_server/get_state']

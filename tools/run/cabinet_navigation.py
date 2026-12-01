@@ -8,6 +8,7 @@ import sys
 import os
 import subprocess
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -26,6 +27,9 @@ ARCHIVE = Path('/home/hyper/robot/shared/diagnostics')
 DRIVER = Path('/home/hyper/robot/shared/runtime/s4-lidar-timing/install/hls_lfcd_lds_driver/lib/hls_lfcd_lds_driver/hlds_laser_publisher')
 
 
+LDS_PORT = '/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0'
+
+
 def recorded_file(route, role, archive):
     source = route['files'][role]
     path = archive / source['path']
@@ -38,7 +42,34 @@ def map_preview():
     route = json.loads((CONFIG / 'cabinet_navigation.json').read_text())
     saved = json.loads(recorded_file(route, 'map', ARCHIVE).read_text())
     return dict(grid={k:saved[k] for k in ('width','height','resolution','origin','data')},
-                view=route['view_xy_yaw'])
+                view=route['view_xy_yaw'], cabinet=route['support_anchor_xy_m'])
+
+
+def localize_start(ctx, upper_scene=None):
+    import signal
+    route = json.loads((CONFIG/'cabinet_navigation.json').read_text())
+    folder = ctx.folder/'navigation'
+    folder.mkdir(parents=True, exist_ok=True)
+    result = folder/'global-localization.json'
+    ctx.progress('라이다 스캔으로 저장 지도에서 출발 위치·방향 추정 중')
+    env = dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
+    env['PYTHONPATH'] = os.pathsep.join([str(ROOT), str(ROOT/'ros2_ws/src/home_robot_tasks'), env.get('PYTHONPATH','')])
+    cmd = [sys.executable, '-m', 'tools.run.cabinet_localization',
+           recorded_file(route, 'map', ARCHIVE), recorded_file(route, 'visibility', ARCHIVE),
+           DRIVER, LDS_PORT, result.resolve()]
+    if upper_scene is not None:
+        cmd.append(upper_scene)
+    with (folder/'global-localization.log').open('w') as log, subprocess.Popen(
+            cmd, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True) as process:
+        try:
+            while process.poll() is None:
+                ctx.pause(.05)
+        finally:
+            if process.poll() is None:
+                os.killpg(process.pid, signal.SIGTERM)
+        if process.wait() or not result.exists():
+            raise ValueError('라이다 출발 위치를 확정하지 못했습니다. '+str(log.name))
+    return json.loads(result.read_text())['initial_pose']
 
 
 def load_route(seed, output, archive=ARCHIVE):
@@ -46,7 +77,7 @@ def load_route(seed, output, archive=ARCHIVE):
     route = json.loads((CONFIG / 'cabinet_navigation.json').read_text())
     files = {role: recorded_file(route, role, archive) for role in ('map', 'visibility', 'area')}
     args = SimpleNamespace(**files, initial_pose=seed, output=output, driver=DRIVER,
-        lidar_port='/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0',
+        lidar_port=LDS_PORT,
         station_navigation=True, nav2=True, nav2_distance=1.2, nav2_goal=route['view_xy_yaw'], camera_mode='wide',
         manipulation_alignment=False, fine_alignment=False, furniture_navigation=None)
     with np.load(args.area, allow_pickle=False) as saved:
@@ -59,8 +90,8 @@ def load_route(seed, output, archive=ARCHIVE):
     return args, trial
 
 
-def cabinet_front(points, pose, anchor, view_yaw):
-    """Match contiguous installed-LDS returns near the mapped cabinet landmark."""
+def cabinet_front(points, pose, anchor, view_yaw, *, lidar_xy=None, range_min=.25):
+    """Fit the observed cabinet plane, including collinear fragments of the same face."""
     c, s = math.cos(pose[2]), math.sin(pose[2])
     points = np.asarray(points, dtype=float)
     if points.ndim != 2 or points.shape[1] != 2 or len(points) < 10:
@@ -72,7 +103,7 @@ def cabinet_front(points, pose, anchor, view_yaw):
     anchor = np.asarray(anchor, dtype=float)
     relative = world - anchor
     indices = np.flatnonzero((abs(relative @ direction) <= .14) & (abs(relative @ tangent) <= .40))
-    matches = []
+    groups = []
     for run in np.split(indices, np.flatnonzero((np.diff(indices) != 1) |
                         (np.linalg.norm(np.diff(world[indices], axis=0), axis=1) > .055)) + 1):
         if len(run) < 10:
@@ -91,12 +122,39 @@ def cabinet_front(points, pose, anchor, view_yaw):
         normal = axes[1] if axes[1] @ direction > 0 else -axes[1]
         side = np.array([-normal[1], normal[0]])
         lateral = (cloud-anchor) @ side
-        offset = float((center-anchor) @ normal)
         residual = np.abs((cloud-center) @ normal)
         if (normal @ direction < math.cos(math.radians(25)) or np.max(residual) > .025
-                or np.ptp(lateral) < .20 or lateral.min() > .05 or lateral.max() < -.05
+                or np.ptp(lateral) < .055
                 or np.dot(center-pose[:2], normal) <= 0):
             continue
+        # One ray on a drawer edge can split a flat face. Near the cabinet
+        # the LDS minimum range also leaves a geometrically bounded gap.
+        max_gap = .055
+        if lidar_xy is not None:
+            sensor = np.asarray(lidar_xy) @ np.array([[c,s],[-s,c]]) + pose[:2]
+            perpendicular = abs((center-sensor) @ normal)
+            max_gap += 2 * math.sqrt(max(0.,range_min**2 - perpendicular**2))
+        for group in groups:
+            previous = np.vstack(group)
+            previous_lateral = (previous-anchor) @ side
+            gap = max(lateral.min()-previous_lateral.max(), previous_lateral.min()-lateral.max())
+            if gap <= max_gap and np.max(np.abs((previous-center) @ normal)) <= .015:
+                group.append(cloud)
+                break
+        else:
+            groups.append([cloud])
+    matches = []
+    for group in groups:
+        cloud = np.vstack(group)
+        center = cloud.mean(axis=0)
+        _, _, axes = np.linalg.svd(cloud-center, full_matrices=False)
+        normal = axes[1] if axes[1] @ direction > 0 else -axes[1]
+        side = np.array([-normal[1], normal[0]])
+        lateral = (cloud-anchor) @ side
+        if (sum(np.ptp(part @ side) for part in group) < .20 or lateral.min() > .05 or lateral.max() < -.05
+                or np.max(np.abs((cloud-center) @ normal)) > .025):
+            continue
+        offset = float((center-anchor) @ normal)
         matches.append(dict(lateral_m=[float(lateral.min()), float(lateral.max())], point=(anchor+offset*normal).tolist(), yaw=math.atan2(normal[1], normal[0]),
                             span_m=float(np.ptp(lateral)), rays=len(cloud)))
     return matches[0] if len(matches) == 1 else None
@@ -124,13 +182,26 @@ def cabinet_gap(pose, face, body):
     return float((np.asarray(face['point'])-pose[:2]) @ normal - support.max())
 
 
-def cabinet_gap_reached(pose, face, body):
-    return abs(cabinet_gap(pose, face, body)-CABINET_PARK_GAP_M) <= CABINET_GAP_TOLERANCE_M + 1e-9
+def cabinet_gap_reached(pose, face, body, target_gap_m=CABINET_PARK_GAP_M):
+    if target_gap_m is None or not math.isfinite(target_gap_m):
+        return False
+    gap = cabinet_gap(pose, face, body)
+    return (gap + 1e-9 >= body.get('clearance_m', 0.)
+            and abs(gap-target_gap_m) <= CABINET_GAP_TOLERANCE_M + 1e-9)
 
 
-def front_view_goals(trial, pose, face, route, *, geometric_only=False):
+def parking_gap_target(args):
+    if getattr(args, 'lidar_navigation', False):
+        return getattr(args, 'park_gap_target_m', None)
+    return CABINET_PARK_GAP_M
+
+
+def front_view_goals(trial, pose, face, route, *, geometric_only=False, lidar_dock=None):
     """Park where the near camera can see the top before choosing a pick pose."""
     from home_robot_tasks.camera_evidence import load_capture_profile
+    if lidar_dock is not None:
+        yield from lidar_dock.parking_goals(trial, pose)
+        return
     profile, metadata = load_capture_profile(ROOT, 'near')
     tf = np.asarray(profile['base_from_optical'])
     intr = metadata['sdk_calibration']['color_intrinsics']
@@ -142,8 +213,8 @@ def front_view_goals(trial, pose, face, route, *, geometric_only=False):
     resolution = float(trial.area['resolution_m'])
     # Use the observed cabinet frontage to frame a patch just inside its edge.
     patch_offsets = np.array([-resolution, 0., resolution])
-    z = route['table_height_m'] + profile['ground_z_m']
     body = trial.navigation_body
+    z = route['table_height_m'] + profile['ground_z_m']
     outline = np.asarray(body['padded_outline_xy_m'])
     # The solid cabinet face ends at the tabletop. Keep lower components and
     # their clearance in this plane check; the map and live sweep still check
@@ -160,7 +231,9 @@ def front_view_goals(trial, pose, face, route, *, geometric_only=False):
         angle = goal[2]
         rot = np.array([[math.cos(angle), -math.sin(angle)], [math.sin(angle), math.cos(angle)]])
         if (not low <= (xy-point) @ side <= high or not cabinet_gap_reached(goal, face, trial.navigation_body)
-                or distance <= max(outline @ (rot.T @ normal)) or (not geometric_only and not trial.map_free(goal))):
+                or distance <= max(outline @ (rot.T @ normal))):
+            return False
+        if not geometric_only and not trial.map_free(goal):
             return False
         # A side slot observes the real top directly ahead of it. The
         # historical landmark names the cabinet, not the eraser position.
@@ -181,6 +254,7 @@ def front_view_goals(trial, pose, face, route, *, geometric_only=False):
     lateral = np.clip((np.asarray(pose[:2])-point) @ side, low, high)
     options = []
     headings = [yaw]
+    offsets = (0., step, -step, CABINET_GAP_TOLERANCE_M, -CABINET_GAP_TOLERANCE_M)
     if abs(math.remainder(yaw-pose[2], math.tau)) <= trial.arrival_yaw:
         if can_observe(pose):
             yield list(pose)
@@ -188,7 +262,7 @@ def front_view_goals(trial, pose, face, route, *, geometric_only=False):
     for heading in set(headings):
         relative = yaw-heading
         preferred = max(hull @ [math.cos(relative), math.sin(relative)]) + CABINET_PARK_GAP_M
-        for offset_m in (0., step, -step, CABINET_GAP_TOLERANCE_M, -CABINET_GAP_TOLERANCE_M):
+        for offset_m in offsets:
             for offset in np.unique(np.r_[lateral, 0., np.arange(low,high+step/2,step)]):
                 xy = point - (preferred+offset_m)*normal + offset*side
                 travel = math.dist(pose[:2], xy)
@@ -239,25 +313,109 @@ def navigate_upper_front(ctx, hardware, args, trial):
     options.cabinet_front_prior = [route['support_anchor_xy_m'], route['view_xy_yaw'][2]]
     options.nav2_distance = .65
     geometry = json.loads((CONFIG/'s4_base.nominal.json').read_text())
-    ctx.progress('라이다로 수납장 앞면 확인 · 베이스 앞끝에서 6cm 정차')
-    for attempt in range(2):
-        options.allow_gap_correction = attempt == 0
-        options.correct_park_gap = False
-        align = make_trial(options, geometry, trial.area, trial.navigation_body)
-        align.arrival_xy = min(align.arrival_xy, CABINET_GAP_TOLERANCE_M)
-        pose = drive_to_view(ctx, hardware, options, align)
-        if not options.correct_park_gap:
-            args.observed_cabinet_face = options.observed_cabinet_face
-            return pose
-        options.initial_pose = options.nav2_goal = pose
-        options.output = args.output/'cabinet-gap-correction'
-        options.output.mkdir()
-        ctx.progress('정차 후 측정한 수납장 간격으로 접근 위치 보정')
-    raise RuntimeError('베이스 앞끝 기준 수납장 6cm 정차 확인 실패')
+    ctx.progress('라이다로 수납장 앞면 확인 · 가장 가까운 정차점 탐색')
+    options.staged_approach = True
+    options.arrival_xy = CABINET_GAP_TOLERANCE_M
+    align = make_trial(options, geometry, trial.area, trial.navigation_body)
+    with navigation_workers(ctx, hardware, options, align) as workers:
+        corrected = False
+        previous_replan_pose = None
+        for leg in range(1 + math.ceil(options.nav2_distance/.05) + 1):
+            options.waypoint_gap = None
+            options.park_gap_target_m = None
+            options.allow_gap_correction = not corrected
+            options.correct_park_gap = False
+            options.replan_from_park = False
+            options.approach_prior_face = None
+            if leg:
+                align = make_trial(options, geometry, trial.area, trial.navigation_body)
+                state, _, _ = workers
+                with state.lock:
+                    state.trial = align
+                    state.begin_cabinet_leg(leg, options.cabinet_front_prior)
+                    state.record.write('cabinet_leg_started', leg=leg, pose=options.initial_pose)
+            pose = drive_navigation_leg(ctx, hardware, options, align, *workers)
+            if options.replan_from_park or options.waypoint_gap is not None:
+                prior = options.approach_prior_face
+                if options.replan_from_park:
+                    gap = cabinet_gap(pose, prior, trial.navigation_body)
+                    if (previous_replan_pose is not None and
+                            cabinet_gap(previous_replan_pose, prior, trial.navigation_body)-gap < CABINET_GAP_TOLERANCE_M):
+                        raise ValueError('재계획 후에도 같은 구간을 통과할 바퀴 명령을 확인하지 못했습니다.')
+                    previous_replan_pose = pose
+                options.initial_pose = options.nav2_goal = pose
+                options.cabinet_front_prior = [prior['point'], prior['yaw']]
+                options.leg_label = f'cabinet-waypoint-{leg+1}'
+                ctx.progress('경유 정차 확인 · 수납장 앞 최종 정차점까지 경로 재계획')
+                continue
+            if not options.correct_park_gap:
+                args.observed_cabinet_face = options.observed_cabinet_face
+                gap = cabinet_gap(pose, args.observed_cabinet_face, trial.navigation_body)
+                args.park_gap_target_m = parking_gap_target(options)
+                if not cabinet_gap_reached(pose, args.observed_cabinet_face, trial.navigation_body, args.park_gap_target_m):
+                    raise ValueError('물체 촬영 전 최종 정차 간격을 확인하지 못했습니다.')
+                if getattr(args, 'lidar_navigation', False):
+                    from tools.run.cabinet_lidar import load_dock
+                    args.cabinet_route = route
+                    trial.area = align.area
+                    trial.cabinet_dock = ctx.wait(hardware.jobs.submit(load_dock,args,pose,args.observed_cabinet_face))
+                ctx.progress(f'수납장 앞 최종 정차 확인 · 베이스 앞끝 {100*gap:.1f}cm · 물체 탐색 시작')
+                return pose
+            options.initial_pose = options.nav2_goal = pose
+            corrected = True
+            options.leg_label = 'cabinet-gap-correction'
+            options.cabinet_front_prior = [options.observed_cabinet_face['point'], options.observed_cabinet_face['yaw']]
+            ctx.progress('정차 후 측정한 수납장 간격으로 접근 위치 보정')
+    raise RuntimeError('수납장 앞 최종 정차 간격 확인 실패')
+
+
+@contextmanager
+def navigation_workers(ctx, hardware, args, trial):
+    """Keep localization, Nav2 and the geometry worker alive across parked approach legs."""
+    record = SessionRecord(args.output)
+    state = State(trial, record)
+    state.record = record
+    state.async_corridor = state.controller_ready = True
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        geometry = ProcessPoolExecutor(max_workers=1, mp_context=multiprocessing.get_context('spawn'))
+        bridge = pool.submit(sensor_bridge_worker, state, args)
+        def close_workers():
+            # Queued behind the sensor bridge. Process join and log fsync can each block.
+            try:
+                bridge.result()
+            finally:
+                try:
+                    geometry.shutdown(wait=True, cancel_futures=True)
+                finally:
+                    record.close()
+        try:
+            yield state, bridge, geometry
+        except BaseException:
+            hardware.abort()
+            raise
+        finally:
+            failed = sys.exc_info()[0] is not None
+            state.closed.set()
+            hardware.base_moving = False
+            closed = pool.submit(close_workers)
+            if failed or hardware.stopped:
+                closed.result()
+            else:
+                try:
+                    ctx.wait(closed)
+                except BaseException:
+                    hardware.abort()
+                    raise
 
 
 def drive_to_view(ctx, hardware, args, trial):
+    with navigation_workers(ctx, hardware, args, trial) as workers:
+        return drive_navigation_leg(ctx, hardware, args, trial, *workers)
+
+
+def drive_navigation_leg(ctx, hardware, args, trial, state, bridge, geometry_pool):
     """LDS/D415/Nav2 run in the original sensor process. Only this thread writes wheels."""
+    from tools.run.cabinet_path_review import matches_plan, ReviewedSweepGate
     mobile = hardware.mobile
     upper = getattr(args, 'navigation_body', None) is not None
     if hardware.guard.supported_top != upper or (not upper and abs(hardware.guard.current_height) > .003):
@@ -269,9 +427,39 @@ def drive_to_view(ctx, hardware, args, trial):
         'measurement_inputs']['wheel_geometry_and_raw_speed_scale']['candidate_raw_per_encoder_rad_s']
     if len(scales) != 3 or not all(math.isfinite(v) and v > 0 for v in scales):
         raise ValueError('바퀴 속도 환산값을 확인할 수 없습니다.')
-    record = SessionRecord(args.output)
-    state = State(trial, record)
-    state.async_corridor = state.controller_ready = True
+    record = state.record
+    state.front_goal_selected = not (getattr(args, 'cabinet_route', None)
+                                         and not getattr(args, 'follow_cabinet_face', False))
+    def publish_navigation(update):
+        if getattr(args, 'waypoint_gap', None) is not None:
+            kind = '중간 정차점'
+        elif getattr(args, 'follow_cabinet_face', False):
+            kind = '물체 정렬점'
+        elif getattr(args, 'cabinet_route', None):
+            kind = '수납장 최종 정차점'
+        else:
+            kind = '수납장 관측점'
+        face = update.pop('face')
+        if upper and update['pose']:
+            update['base_outline'] = base_outline(trial.navigation_body).tolist()
+        if face and update['pose'] and upper:
+            update['face'] = face['face']
+            update['gap_m'] = cabinet_gap(update['pose'], face['face'], trial.navigation_body)
+        if not state.front_goal_selected:
+            update.update(goal=[], path=[], waiting='정차 후보와 접근 공간 검사 중')
+        report = state.cabinet_review or {}
+        if report.get('final_goal'):
+            update['final_goal'] = report['final_goal']
+            update['final_rejections'] = report.get('rejected', {})
+            if report.get('role') == 'final':
+                update['goal_gap_m'] = report.get('goal_gap_m')
+        elif state.front_goal_selected and kind == '수납장 최종 정차점':
+            update['final_goal'] = update.get('goal')
+        update.update(kind=kind, leg=getattr(args, 'leg_label', args.output.name))
+        with ctx.station.lock:
+            ctx.station.data['current']['navigation'] = update
+
+    state.navigation_observer = publish_navigation
     def observe():
         ctx.check()
         lift = hardware.observe_preparation()
@@ -349,300 +537,378 @@ def drive_to_view(ctx, hardware, args, trial):
         record_wheels(reply, now, zero)
         return reply
 
-    with (ThreadPoolExecutor(max_workers=1) as pool,
-          ProcessPoolExecutor(max_workers=1, mp_context=multiprocessing.get_context('spawn')) as geometry_pool):
-        bridge = pool.submit(sensor_bridge_worker, state, args)
-        try:
-            deadline = time.monotonic() + 90
-            recheck_start = False
-            checking_arrival = False
-            measure_front = bool(getattr(args, 'cabinet_front_prior', None))
-            front_required = measure_front and not getattr(args, 'follow_cabinet_face', False)
-            face = getattr(args, 'observed_cabinet_face', None)
-            front_bound = False
-            last_face = None
-            goals = None
-            goal_search = None
-            candidate_count = 0
-            while True:
-                ctx.service()
-                if bridge.done():
-                    bridge.result()
-                    raise RuntimeError('지도 주행 센서가 종료됐습니다.')
-                sent = time.monotonic()
-                parked_status = mobile.status()
-                wheels(parked_status, sent)
-                with state.lock:
-                    # A single boundary-cell match can change between stationary
-                    # scans. Use the existing preparation window for a new fix.
-                    blocked_start = (upper and state.pose is not None and
-                                     not trial.map_free(state.pose))
-                    recheck_start |= blocked_start
-                    stable = not recheck_start or fresh_stationary(state.stationary_localization, sent,
-                        revision=trial.required_map_revision)
-                    stationary = fresh_stationary(state.stationary_localization, sent, revision=trial.required_map_revision)
-                    if goal_search is not None and goal_search.done():
-                        goals = iter(goal_search.result())
-                        goal_search = None
-                    if (front_required and not front_bound and not state.review_cabinet
-                            and goals is None and goal_search is None):
-                        sample = state.cabinet_face
-                        if (stationary and sample and sample['stamp'] == state.pose_stamp == state.scan_stamp
-                                and 0 <= sent-sample['stamp'] <= .35 and state.sensors_ready(sent)):
-                            face = sample['face']
-                            if (last_face and sample['stamp'] > last_face['stamp']
-                                    and sample['stamp']-last_face['stamp'] <= .5
-                                    and math.dist(face['point'], last_face['face']['point']) <= trial.arrival_xy
-                                    and abs(math.remainder(face['yaw']-last_face['face']['yaw'], math.tau)) <= trial.arrival_yaw):
-                                record.write('cabinet_front_observed', scan=sample, pose=state.pose,
-                                             gap_m=cabinet_gap(state.pose, face, trial.navigation_body))
-                                # Exhausting even an empty generator can exceed the MCU service period.
-                                limits = {key: getattr(trial, key) for key in ('distance','maximum_turn','arrival_yaw')}
-                                goal_search = geometry_pool.submit(archived_front_goals, args.area,
-                                    trial.navigation_body, limits, tuple(state.pose), face, args.cabinet_route)
-                            last_face = sample
-                        if goals is None and sent >= deadline:
-                            raise ValueError('정지 라이다 관측에서 수납장 앞면을 구분하지 못했습니다.')
-                    if goal_search is not None and sent >= deadline:
-                        raise TimeoutError('수납장 정차 후보 계산 시간 초과')
-                    if state.review_cabinet and not front_bound:
-                        report = state.cabinet_review
-                        if report is None or not stationary:
-                            if sent >= deadline:
-                                raise ValueError('정지 상태에서 최신 라이다·깊이 경로 재검사를 마치지 못했습니다.')
-                        elif report['goal'] is None:
-                            raise ValueError('6cm 접근 경로 재검사 · 통과 후보 없음 · '+str(report['rejected']))
-                        elif state.navigation_update and state.sensors_ready(sent):
-                            sample = state.cabinet_face
-                            if (sample and sample['stamp'] == state.pose_stamp == state.scan_stamp
-                                    and cabinet_gap_reached(report['goal'], sample['face'], trial.navigation_body)):
-                                last_face = sample
-                                goals = iter([report['goal']])
-                    rejected = state.nav2_feedback.get('rejected_goal')
-                    if goals is not None and (not front_bound or rejected == args.nav2_goal):
-                        if front_bound:
-                            record.write('cabinet_front_unreachable', goal=rejected,
-                                         reason=state.nav2_feedback.get('wait_reason'))
-                        goal = next(goals, None)
-                        if goal is None:
-                            if candidate_count == 0 and not state.review_cabinet:
-                                state.review_cabinet = True
-                                goals = None
-                                record.write('cabinet_live_path_review_requested', pose=state.pose)
-                                continue
-                            raise ValueError(f'베이스 앞끝 기준 수납장 6cm 정차 범위에서 통과 경로를 찾지 못했습니다 (검토 후보 {candidate_count}곳).')
-                        candidate_count += 1
-                        trial.target_pose = tuple(goal)
-                        state.path = trial.plan(state.pose)
-                        args.nav2_goal = goal
-                        checking_arrival = False
-                        front_bound = True
-                        record.write('cabinet_front_goal', scan=last_face, goal=goal, pose=state.pose,
-                                     candidate=candidate_count)
-                    at_view = (upper and (not args.manipulation_alignment or front_bound) and state.pose is not None
-                               and math.dist(state.pose[:2], args.nav2_goal[:2]) <= trial.arrival_xy
-                               and abs(math.remainder(state.pose[2]-args.nav2_goal[2], math.tau)) <= trial.arrival_yaw)
-                    if at_view and measure_front:
-                        live = state.cabinet_face
-                        at_view = bool(live and live['stamp'] == state.pose_stamp == state.scan_stamp
-                                       and state.sensors_ready(sent)
-                                       and cabinet_gap_reached(state.pose, live['face'], trial.navigation_body))
-                    if at_view and not checking_arrival:
-                        record.write('checking_observation_pose', pose=list(state.pose), goal=args.nav2_goal)
-                        checking_arrival = True
-                    if checking_arrival and stationary and not at_view:
-                        checking_arrival = False
-                    if (at_view and not blocked_start and stationary and parked_status.state == 0
-                            and parked_status.session == 0 and parked_status.reason == 0
-                            and parked_status.flags == 31 and parked_status.feedback_is_fresh(200)):
-                        hardware.guard.require_fresh(sent)
-                        parked_pose = list(state.pose)
-                        if measure_front:
-                            args.observed_cabinet_face = live['face']
-                            record.write('cabinet_gap_confirmed', gap_m=cabinet_gap(parked_pose, live['face'], trial.navigation_body))
-                        record.write('already_parked', pose=parked_pose, goal=args.nav2_goal,
-                                     boot_id=parked_status.boot_id, nonzero_commands=0)
-                        return parked_pose
-                    if (not front_required or front_bound) and not checking_arrival and not blocked_start and stable and state.snapshot()['ready']:
-                        if getattr(args, 'manipulation_alignment', False) and not front_required and (
-                                math.dist(state.pose[:2], args.initial_pose[:2]) > trial.arrival_xy or
-                                abs(math.remainder(state.pose[2]-args.initial_pose[2], math.tau)) > trial.arrival_yaw):
-                            raise ValueError('재측정한 출발 자세와 물체를 촬영한 자세가 일치하지 않습니다.')
-                        trial.start(sent, state.pose, operator_confirmed=True)
-                        record.write('started', pose=state.pose, goal=trial.goal)
-                        break
+    deadline = time.monotonic() + 90
+    recovery_deadline = deadline + 90
+    reviewed_revision = None
+    recheck_start = False
+    checking_arrival = False
+    measure_front = bool(getattr(args, 'cabinet_front_prior', None))
+    front_required = measure_front and not getattr(args, 'follow_cabinet_face', False)
+    lidar_dock = bool(getattr(args,'lidar_navigation',False) and measure_front)
+    if lidar_dock:
+        state.review_cabinet = True
+    face = getattr(args, 'observed_cabinet_face', None)
+    front_bound = False
+    last_face = None
+    goals = None
+    goal_search = None
+    candidate_count = 0
+    while True:
+        ctx.service()
+        if bridge.done():
+            bridge.result()
+            raise RuntimeError('지도 주행 센서가 종료됐습니다.')
+        sent = time.monotonic()
+        parked_status = mobile.status()
+        wheels(parked_status, sent)
+        with state.lock:
+            # A single boundary-cell match can change between stationary
+            # scans. Use the existing preparation window for a new fix.
+            blocked_start = (upper and state.pose is not None and
+                             not trial.map_free(state.pose))
+            recheck_start |= blocked_start
+            stable = not recheck_start or fresh_stationary(state.stationary_localization, sent,
+                revision=trial.required_map_revision)
+            stationary = fresh_stationary(state.stationary_localization, sent, revision=trial.required_map_revision)
+            if goal_search is not None and goal_search.done():
+                goals = iter(goal_search.result())
+                goal_search = None
+            if (front_required and not front_bound and not state.review_cabinet
+                    and goals is None and goal_search is None):
+                sample = state.cabinet_face
+                if (stationary and sample and sample['stamp'] == state.pose_stamp == state.scan_stamp
+                        and 0 <= sent-sample['stamp'] <= .35 and state.sensors_ready(sent)):
+                    face = sample['face']
+                    if (last_face and sample['stamp'] > last_face['stamp']
+                            and sample['stamp']-last_face['stamp'] <= .5
+                            and math.dist(face['point'], last_face['face']['point']) <= trial.arrival_xy
+                            and abs(math.remainder(face['yaw']-last_face['face']['yaw'], math.tau)) <= trial.arrival_yaw):
+                        record.write('cabinet_front_observed', scan=sample, pose=state.pose,
+                                     gap_m=cabinet_gap(state.pose, face, trial.navigation_body))
+                        # Exhausting even an empty generator can exceed the MCU service period.
+                        limits = {key: getattr(trial, key) for key in ('distance','maximum_turn','arrival_yaw')}
+                        goal_search = geometry_pool.submit(archived_front_goals, args.area,
+                            trial.navigation_body, limits, tuple(state.pose), face, args.cabinet_route)
+                    last_face = sample
+                if goals is None and sent >= deadline:
+                    raise ValueError('정지 라이다 관측에서 수납장 앞면을 구분하지 못했습니다.')
+            if goal_search is not None and sent >= deadline:
+                raise TimeoutError('수납장 정차 후보 계산 시간 초과')
+            if state.review_cabinet and trial.required_map_revision != reviewed_revision:
+                reviewed_revision = trial.required_map_revision
+                deadline = min(recovery_deadline, sent + 90)
+            if state.review_cabinet and front_bound and state.cabinet_review and state.cabinet_review['goal'] != args.nav2_goal:
+                deadline = min(recovery_deadline, sent + 90)
+                # The stationary reviewer nominated a shorter or different stop.
+                state.front_goal_selected = front_bound = False
+                goals = None
+                checking_arrival = False
+            if state.review_cabinet and not front_bound:
+                report = state.cabinet_review
+                if report is None or not stationary:
                     if sent >= deadline:
-                        if checking_arrival:
-                            raise ValueError('관측점 부근에서 정지 위치를 확인하지 못했습니다. 바퀴 명령 0회.')
-                        if blocked_start or not stable:
-                            raise ValueError('현재 라이다 위치에서 상단 양팔 주행 여유가 지도와 겹칩니다.')
-                        raise RuntimeError('지도 주행 준비 실패 · ' + str(state.error or state.scan_error or state.depth_error or state.nav2_feedback.get('error') or 'Nav2 경로 대기'))
-                ctx.pause(.03)
-            hardware.base_moving = True
-            arm_observed_stationary(observe, mobile, session=mobile.sequence+1, timeout_s=15.,
-                on_sample=lambda **row: record.write('departure_sample', **row),
-                on_deferred=lambda reply: record.write('departure_arm_deferred', reply=reply))
-            record.write('departure_armed', session=mobile.session)
-            previous = time.monotonic()
-            nonzero_commands = 0
-            previous_command = None
-            hold_wait = None
-            while True:
-                try:
-                    observe()
-                except ObservationNotFresh as error:
-                    now = time.monotonic()
-                    # Only a timing rejection can enter this branch. A rejected
-                    # zero, a posture change or a controller fault still aborts.
-                    if hold_wait is None:
-                        hold_wait = now
-                        record.write('arm_observation_wait', reason=str(error))
-                        with state.lock:
-                            if trial.resume_required or trial.state not in ('RUNNING', 'WAITING_SENSOR'):
-                                raise
-                            trial.pause(now, 'WAITING_SENSOR')
-                            trial.sensor_wait_scan = state.scan_stamp
-                    elif now-hold_wait >= .25:
-                        raise
-                    wait_at_zero(now)
-                    previous_command = (0, 0, 0, 0)
-                    previous = now
-                    continue
-                if hold_wait is not None:
-                    now = time.monotonic()
-                    if now-hold_wait >= .25:
-                        raise TimeoutError('주행 재개 전 팔·바퀴 정지 관측 시간 초과')
-                    reply = wait_at_zero(now)
-                    previous = now
-                    age = ((reply.mcu_tick_ms-reply.feedback_tick_ms) & 0xffffffff)/1000
-                    if now-age <= hold_wait or any(reply.velocity_raw):
+                        raise ValueError('정차 중 수납장 접근 경로를 확인하지 못했습니다.')
+                elif report['goal'] is None:
+                    raise ValueError('수납장 접근 경로 재검사 · 통과 후보 없음 · '+str(report['rejected']))
+                elif state.sensors_ready(sent) and (report.get('role') == 'waypoint' or state.navigation_update):
+                    sample = state.cabinet_face
+                    if (sample and sample['stamp'] == state.pose_stamp == state.scan_stamp
+                            and (abs(cabinet_gap(report['goal'], sample['face'], trial.navigation_body)
+                                     - report['goal_gap_m']) <= CABINET_GAP_TOLERANCE_M
+                                 if report.get('role') == 'waypoint' or lidar_dock else
+                                 cabinet_gap_reached(report['goal'], sample['face'], trial.navigation_body))):
+                        last_face = sample
+                        face = sample['face']
+                        if report.get('role') == 'waypoint':
+                            args.waypoint_gap = report['goal_gap_m']
+                            ctx.progress('최종점 접근 중 · 경유점까지 주행')
+                        elif lidar_dock:
+                            args.waypoint_gap = None
+                            if not getattr(args,'follow_cabinet_face',False):
+                                args.park_gap_target_m = report['goal_gap_m']
+                            ctx.progress(f'정차 후보 간격 {args.park_gap_target_m*100:.1f}cm · Nav2 경로 검사')
+                        goals = iter([report['goal']])
+            rejected = state.nav2_feedback.get('rejected_goal')
+            if goals is not None and (not front_bound or (not state.review_cabinet and rejected == args.nav2_goal)):
+                if front_bound:
+                    record.write('cabinet_front_unreachable', goal=rejected,
+                                 reason=state.nav2_feedback.get('wait_reason'))
+                goal = next(goals, None)
+                if goal is None:
+                    if not state.review_cabinet:
+                        state.review_cabinet = True
+                        state.front_goal_selected = front_bound = False
+                        ctx.progress('최종 접근 경로 대기 · 중간 정차점과 통과 공간 검사')
+                        goals = None
+                        record.write('cabinet_live_path_review_requested', pose=state.pose)
                         continue
-                    record.write('arm_observation_recovered', elapsed_ms=(now-hold_wait)*1000)
-                    hold_wait = None
-                if bridge.done():
-                    bridge.result()
-                    raise RuntimeError('주행 센서 연결 종료')
-                ctx.check()
-                with state.lock:
-                    now = time.monotonic()
-                    if now-previous > .2:
-                        raise RuntimeError('바퀴 명령 주기 지연')
-                    previous = now
-                    previous_state = trial.state
-                    hits = state.corridor_hits()
-                    corridor = state.corridor_observation or {}
-                    checked_twist = corridor.get('nav_twist')
-                    proposal = corridor.get('proposal')
-                    command = trial.command(now, state.pose, state.pose_stamp, scan_stamp=state.scan_stamp,
-                        sensors_fresh=hits is not None, corridor_clear=hits is not None and not any(hits.values()),
-                        checked_twist=checked_twist, checked_proposal=proposal,
-                        lidar_preview_only=corridor.get('lidar_preview_only', False))
-                    if previous_state != trial.state and 'WAITING_SENSOR' in (previous_state, trial.state):
-                        record.write('sensor_wait_transition', previous=previous_state, state=trial.state,
-                                     scan_age_s=now-state.scan_stamp, depth_age_s=now-state.depth_stamp,
-                                     nav_depth_age_s=now-trial.nav.get('depth_s', -1),
-                                     nav_odom_age_s=now-trial.nav.get('odom_s', -1),
-                                     command_age_s=now-trial.nav.get('command_s', -1),
-                                     corridor=hits, checked_twist=checked_twist)
-                    if trial.state == 'SETTLING':
-                        break
-                    if trial.resume_required or trial.state not in ('RUNNING', *trial.WAITING):
-                        record.write('motion_interrupted', state=trial.state, pose=state.pose,
-                                     pose_age_s=now-state.pose_stamp, scan_age_s=now-state.scan_stamp,
-                                     depth_age_s=now-state.depth_stamp, corridor=state.corridor_hits(),
-                                     nav_wait=state.nav2_feedback.get('wait_reason'),
-                                     nonzero_commands=nonzero_commands)
-                        raise RuntimeError('수납장 주행 중단 · '+trial.state)
-                    sent = time.monotonic()
-                    if any(command) and state.review_cabinet:
-                        from tools.run.cabinet_path_review import command_in_path
-                        review = state.cabinet_review
-                        if (not proposal or not review or not review['goal']
-                                or proposal['map_revision'] != trial.required_map_revision
-                                or not command_in_path(review, state.pose, trial.sweep(proposal['twist']))):
-                            record.write('reviewed_approach_deviation', pose=state.pose)
-                            raise ValueError('주행 명령이 실측으로 확인한 접근 경로를 벗어납니다.')
-                    if any(command) and proposal is not None:
-                        command, reply = mobile.velocity_checked(command, math.floor(proposal['valid_until_s'] * 1000))
-                    else:
-                        command = (0, 0, 0, 0)
-                        reply = mobile.velocity(command, lifetime_ms=150)
-                if not reply.ready_for_motion(mobile.session, 250):
-                    raise RuntimeError('바퀴 명령 상태 확인 실패')
-                wheels(reply, sent, command)
-                record_wheels(reply, sent, command)
-                nonzero_commands += bool(any(command))
-                if command != previous_command:
-                    record.write('wheel_command_accepted', command=command, feedback=reply.velocity_raw,
-                                 nonzero_commands=nonzero_commands)
-                    previous_command = command
-                time.sleep(.02)
-            from home_robot_tasks.base_alignment import WheelRestWindow
-            rest = WheelRestWindow()
-            def settling_sample(event, *, raw, reply):
-                sent = time.monotonic()
-                wheels(reply, sent, raw)
-                snapshot = record_wheels(reply, sent, raw)
-                rest.observe(reply, snapshot)
-            settle_wheels(mobile, observe, check=ctx.check, log=settling_sample, encoder_rest=rest)
-            observe()
-            parked = mobile.park()
-            hardware.history.clear()
-            hardware.base_moving = False
-            if measure_front:
-                # Park acknowledgment is wheel evidence. Localize again before
-                # handing a camera-relative object to the placement planner.
-                parked_at = time.monotonic()
-                while True:
-                    ctx.service()
-                    now = time.monotonic()
-                    wheels(mobile.status(), now)
-                    with state.lock:
-                        sample = state.cabinet_face
-                        if (sample and parked_at < sample['stamp'] == state.scan_stamp == state.pose_stamp
-                                and state.sensors_ready(now)
-                                and fresh_stationary(state.stationary_localization, now, revision=trial.required_map_revision)
-                                and math.dist(sample['face']['point'], face['point']) <= float(trial.area['resolution_m'])
-                                and abs(math.remainder(sample['face']['yaw']-face['yaw'], math.tau)) <= trial.arrival_yaw
-                                and math.dist(state.pose[:2], args.nav2_goal[:2]) <= trial.arrival_xy
-                                and abs(math.remainder(state.pose[2]-args.nav2_goal[2], math.tau)) <= trial.arrival_yaw):
-                            gap = cabinet_gap(state.pose, sample['face'], trial.navigation_body)
-                            record.write('cabinet_gap_observed', gap_m=gap, target_m=CABINET_PARK_GAP_M)
-                            if cabinet_gap_reached(state.pose, sample['face'], trial.navigation_body):
-                                args.observed_cabinet_face = sample['face']
-                                record.write('cabinet_front_parked', scan=sample, pose=state.pose, gap_m=gap)
-                                break
-                            if getattr(args, 'allow_gap_correction', False) and now-parked_at >= .6:
-                                args.correct_park_gap = True
-                                args.observed_cabinet_face = sample['face']
-                                record.write('cabinet_gap_correction', gap_m=gap, pose=state.pose)
-                                break
-                            if now-parked_at >= 7.9:
-                                raise ValueError(f'수납장 실측 간격 {gap*100:.1f}cm · 베이스 앞끝 기준 목표 6cm')
-                    if now-parked_at >= 8 or bridge.done():
-                        raise ValueError('주차 후 라이다에서 수납장 정면 정렬을 재확인하지 못했습니다.')
-                    ctx.pause(.04)
-            with state.lock:
-                trial.finish(True)
+                    raise ValueError(f'수납장 앞에서 통과 경로를 찾지 못했습니다 (검토 후보 {candidate_count}곳).')
+                candidate_count += 1
+                trial.target_pose = tuple(goal)
+                state.path = trial.plan(state.pose)
+                args.nav2_goal = goal
+                checking_arrival = False
+                state.front_goal_selected = front_bound = True
+                record.write('cabinet_front_goal', scan=last_face, goal=goal, pose=state.pose,
+                             candidate=candidate_count)
+            at_view = (upper and (not args.manipulation_alignment or front_bound) and state.pose is not None
+                       and math.dist(state.pose[:2], args.nav2_goal[:2]) <= trial.arrival_xy
+                       and abs(math.remainder(state.pose[2]-args.nav2_goal[2], math.tau)) <= trial.arrival_yaw)
+            if at_view and measure_front:
+                live = state.cabinet_face
+                at_view = bool(getattr(args,'waypoint_gap',None) is None
+                               and live and live['stamp'] == state.pose_stamp == state.scan_stamp
+                               and state.sensors_ready(sent)
+                               and cabinet_gap_reached(state.pose, live['face'], trial.navigation_body, parking_gap_target(args)))
+            if at_view and not checking_arrival:
+                record.write('checking_observation_pose', pose=list(state.pose), goal=args.nav2_goal)
+                checking_arrival = True
+            if checking_arrival and stationary and not at_view:
+                checking_arrival = False
+            if (at_view and not blocked_start and stationary and parked_status.state == 0
+                    and parked_status.session == 0 and parked_status.reason == 0
+                    and parked_status.flags == 31 and parked_status.feedback_is_fresh(200)):
+                hardware.guard.require_fresh(sent)
                 parked_pose = list(state.pose)
-                record.write('parked', pose=parked_pose, goal=trial.goal, boot_id=parked.boot_id,
-                             nonzero_commands=nonzero_commands)
-            ctx.service()
-            hardware.guard.require_fresh(time.monotonic())
-        except BaseException:
-            # Stop before waiting for sensor processes or releasing the camera.
-            hardware.abort()
-            raise
-        finally:
-            state.closed.set()
-            hardware.base_moving = False
-            try:
-                if not bridge.done() and not hardware.stopped:
-                    ctx.wait(bridge)
+                if measure_front:
+                    args.observed_cabinet_face = live['face']
+                    if lidar_dock:
+                        args.waypoint_gap = None
+                        args.replan_from_park = False
+                    record.write('cabinet_gap_confirmed', gap_m=cabinet_gap(parked_pose, live['face'], trial.navigation_body))
+                record.write('already_parked', pose=parked_pose, goal=args.nav2_goal,
+                             boot_id=parked_status.boot_id, nonzero_commands=0)
+                return parked_pose
+            approved = state.reviewed_plan
+            path_ready = not state.review_cabinet
+            if state.review_cabinet:
+                if lidar_dock:
+                    report = state.cabinet_review or {}
+                    path_ready = (report.get('goal') == args.nav2_goal and bool(report.get('checked_path'))
+                                  and state.nav2_feedback.get('goal') == args.nav2_goal
+                                  and state.nav2_feedback.get('map_revision') == trial.required_map_revision
+                                  and report['checked_path'] == state.nav2_feedback.get('path'))
                 else:
-                    bridge.result()
-            finally:
-                record.close()
+                    path_ready = (matches_plan(approved,state.nav2_feedback,args.nav2_goal,trial.required_map_revision)
+                                  and 0 <= sent-approved['scan_stamp'] < .35 and 0 <= sent-approved['depth_stamp'] < .8)
+            if path_ready and (not front_required or front_bound) and not checking_arrival and not blocked_start and stable and state.snapshot()['ready']:
+                if getattr(args, 'manipulation_alignment', False) and not front_required and (
+                        math.dist(state.pose[:2], args.initial_pose[:2]) > trial.arrival_xy or
+                        abs(math.remainder(state.pose[2]-args.initial_pose[2], math.tau)) > trial.arrival_yaw):
+                    raise ValueError('재측정한 출발 자세와 물체를 촬영한 자세가 일치하지 않습니다.')
+                trial.start(sent, state.pose, operator_confirmed=True)
+                record.write('started', pose=state.pose, goal=trial.goal)
+                if lidar_dock and getattr(args,'waypoint_gap',None) is None:
+                    label = '지우개 좌우 정렬' if getattr(args,'follow_cabinet_face',False) else '수납장 최종 정차점까지 주행'
+                    ctx.progress(f'{label} · 목표 간격 {args.park_gap_target_m*100:.1f}cm')
+                break
+            if sent >= deadline:
+                if checking_arrival:
+                    raise ValueError('관측점 부근에서 정지 위치를 확인하지 못했습니다. 바퀴 명령 0회.')
+                if blocked_start or not stable:
+                    raise ValueError('현재 라이다 위치에서 상단 양팔 주행 여유가 지도와 겹칩니다.')
+                depth_error = None if getattr(args,'lidar_navigation',False) else state.depth_error
+                raise RuntimeError('지도 주행 준비 실패 · ' + str(state.error or state.scan_error or depth_error or state.nav2_feedback.get('error') or state.cabinet_plan_wait or state.nav2_feedback.get('wait_reason') or 'Nav2 경로 대기'))
+        ctx.pause(.03)
+    hardware.base_moving = True
+    arm_observed_stationary(observe, mobile, session=mobile.sequence+1, timeout_s=15.,
+        on_sample=lambda **row: record.write('departure_sample', **row),
+        on_deferred=lambda reply: record.write('departure_arm_deferred', reply=reply))
+    record.write('departure_armed', session=mobile.session)
+    previous = time.monotonic()
+    nonzero_commands = 0
+    previous_command = None
+    hold_wait = None
+    sweep_gate = ReviewedSweepGate()
+    while True:
+        try:
+            observe()
+        except ObservationNotFresh as error:
+            now = time.monotonic()
+            # Only a timing rejection can enter this branch. A rejected
+            # zero, a posture change or a controller fault still aborts.
+            if hold_wait is None:
+                hold_wait = now
+                record.write('arm_observation_wait', reason=str(error))
+                with state.lock:
+                    if trial.resume_required or trial.state not in ('RUNNING', 'WAITING_SENSOR'):
+                        raise
+                    trial.pause(now, 'WAITING_SENSOR')
+                    trial.sensor_wait_scan = state.scan_stamp
+            elif now-hold_wait >= .25:
+                raise
+            wait_at_zero(now)
+            previous_command = (0, 0, 0, 0)
+            previous = now
+            continue
+        if hold_wait is not None:
+            now = time.monotonic()
+            if now-hold_wait >= .25:
+                raise TimeoutError('주행 재개 전 팔·바퀴 정지 관측 시간 초과')
+            reply = wait_at_zero(now)
+            previous = now
+            age = ((reply.mcu_tick_ms-reply.feedback_tick_ms) & 0xffffffff)/1000
+            if now-age <= hold_wait or any(reply.velocity_raw):
+                continue
+            record.write('arm_observation_recovered', elapsed_ms=(now-hold_wait)*1000)
+            hold_wait = None
+        if bridge.done():
+            bridge.result()
+            raise RuntimeError('주행 센서 연결 종료')
+        ctx.check()
+        with state.lock:
+            now = time.monotonic()
+            if now-previous > .2:
+                raise RuntimeError('바퀴 명령 주기 지연')
+            previous = now
+            previous_state = trial.state
+            hits = state.corridor_hits()
+            corridor = state.corridor_observation or {}
+            checked_twist = corridor.get('nav_twist')
+            proposal = corridor.get('proposal')
+            command = trial.command(now, state.pose, state.pose_stamp, scan_stamp=state.scan_stamp,
+                sensors_fresh=hits is not None, corridor_clear=hits is not None and not any(hits.values()),
+                checked_twist=checked_twist, checked_proposal=proposal,
+                lidar_preview_only=corridor.get('lidar_preview_only', False),lidar_review=corridor.get('lidar_review'))
+            if previous_state != trial.state and 'WAITING_SENSOR' in (previous_state, trial.state):
+                record.write('sensor_wait_transition', previous=previous_state, state=trial.state,
+                             scan_age_s=now-state.scan_stamp, depth_age_s=now-state.depth_stamp,
+                             nav_depth_age_s=now-trial.nav.get('depth_s', -1),
+                             nav_scan_age_s=now-trial.nav.get('scan_s', -1), phase=trial.phase,
+                             nav_odom_age_s=now-trial.nav.get('odom_s', -1),
+                             command_age_s=now-trial.nav.get('command_s', -1),
+                             corridor=hits, checked_twist=checked_twist)
+            if trial.state == 'SETTLING':
+                break
+            if trial.resume_required or trial.state not in ('RUNNING', *trial.WAITING):
+                record.write('motion_interrupted', state=trial.state, pose=state.pose,
+                             pose_age_s=now-state.pose_stamp, scan_age_s=now-state.scan_stamp,
+                             depth_age_s=now-state.depth_stamp, corridor=state.corridor_hits(),
+                             nav_wait=state.nav2_feedback.get('wait_reason'),
+                             nonzero_commands=nonzero_commands)
+                if corridor.get('lidar_review') == 'confirmed':
+                    raise RuntimeError('진행 공간에 근접 장애물이 반복 또는 인접 라이다 광선에서 확인됐습니다. 바퀴 정지.')
+                raise RuntimeError('수납장 주행 중단 · '+trial.state)
+            sent = time.monotonic()
+            if sweep_gate.expired(sent):
+                if (not getattr(args, 'staged_approach', False) or hits is None or any(hits.values())
+                        or not matches_plan(approved, state.nav2_feedback, trial.goal, trial.required_map_revision)):
+                    raise ValueError('정지 후 현재 경로와 통과 공간을 다시 확인하지 못했습니다.')
+                # This is an intermediate park, not arrival at the goal.
+                # SETTLING cancels FollowPath; measured wheel rest and a
+                # new stationary cabinet observation precede replanning.
+                args.replan_from_park = True
+                trial.state = 'SETTLING'
+                record.write('reviewed_sweep_replan', pose=state.pose, goal=trial.goal)
+                break
+            if any(command) and state.review_cabinet and not lidar_dock:
+                if (not proposal or not matches_plan(approved, state.nav2_feedback, trial.goal, trial.required_map_revision)
+                        or proposal.get('nav_path') != approved['nav_path']
+                        or proposal['map_revision'] != approved['map_revision']):
+                    record.write('reviewed_plan_changed', pose=state.pose, goal=trial.goal,
+                                 revision=trial.required_map_revision)
+                    raise ValueError('바퀴 명령의 목표·지도·경로와 실측 승인 경로가 일치하지 않습니다.')
+                waiting = sweep_gate.since is not None
+                sweep = trial.sweep(proposal['twist'])
+                if not sweep_gate.allows(sent, approved, state.pose, sweep, proposal, state.scan_stamp,
+                                         map_free=trial.map_free):
+                    command = (0, 0, 0, 0)
+                    if not waiting:
+                        record.write('reviewed_sweep_wait', pose=state.pose, twist=proposal['twist'],
+                                     scan_stamp=state.scan_stamp, command_s=proposal['command_s'],
+                                     sweep=np.asarray(sweep).tolist(), body_path=approved['body_path'])
+                elif waiting:
+                    record.write('reviewed_sweep_recovered', pose=state.pose, scan_stamp=state.scan_stamp)
+            if any(command) and proposal is not None:
+                command, reply = mobile.velocity_checked(command, math.floor(proposal['valid_until_s'] * 1000))
+            else:
+                command = (0, 0, 0, 0)
+                reply = mobile.velocity(command, lifetime_ms=150)
+        if not reply.ready_for_motion(mobile.session, 250):
+            raise RuntimeError('바퀴 명령 상태 확인 실패')
+        wheels(reply, sent, command)
+        record_wheels(reply, sent, command)
+        nonzero_commands += bool(any(command))
+        if command != previous_command:
+            record.write('wheel_command_accepted', command=command, feedback=reply.velocity_raw,
+                         nonzero_commands=nonzero_commands)
+            previous_command = command
+        time.sleep(.02)
+    from home_robot_tasks.base_alignment import WheelRestWindow
+    rest = WheelRestWindow()
+    def settling_sample(event, *, raw, reply):
+        sent = time.monotonic()
+        wheels(reply, sent, raw)
+        snapshot = record_wheels(reply, sent, raw)
+        rest.observe(reply, snapshot)
+    settle_wheels(mobile, observe, check=ctx.check, log=settling_sample, encoder_rest=rest)
+    observe()
+    parked = mobile.park()
+    hardware.history.clear()
+    hardware.base_moving = False
+    if measure_front:
+        # Park acknowledgment is wheel evidence. Localize again before
+        # handing a camera-relative object to the placement planner.
+        parked_at = time.monotonic()
+        while True:
+            ctx.service()
+            now = time.monotonic()
+            wheels(mobile.status(), now)
+            with state.lock:
+                replanning = getattr(args, 'replan_from_park', False)
+                waypoint = getattr(args, 'waypoint_gap', None) is not None
+                settled_pose = (parked_at < state.pose_stamp == state.scan_stamp
+                    and fresh_stationary(state.stationary_localization, now, revision=trial.required_map_revision))
+                at_goal = (state.pose is not None and math.dist(state.pose[:2], args.nav2_goal[:2]) <= trial.arrival_xy
+                           and abs(math.remainder(state.pose[2]-args.nav2_goal[2], math.tau)) <= trial.arrival_yaw)
+                sample = state.cabinet_face
+                if settled_pose and (replanning or waypoint):
+                    gap = cabinet_gap(state.pose, face, trial.navigation_body)
+                    progress = cabinet_gap(state.cabinet_review['pose'],face,trial.navigation_body)-gap
+                    if replanning or progress >= CABINET_GAP_TOLERANCE_M:
+                        # This plane only seeds the NEXT stationary measurement.
+                        # Object search requires a new face and actual final gap.
+                        args.approach_prior_face = face
+                        record.write('cabinet_replan_parked' if replanning else 'cabinet_waypoint_parked',
+                                     pose=state.pose, progress_m=progress, goal_error_m=math.dist(state.pose[:2],args.nav2_goal[:2]))
+                        break
+                final_arrival = at_goal
+                if lidar_dock and not getattr(args,'follow_cabinet_face',False) and settled_pose and sample:
+                    live_face = sample['face']
+                    side = np.array([-math.sin(live_face['yaw']),math.cos(live_face['yaw'])])
+                    across = (np.asarray(state.pose[:2])-live_face['point']) @ side
+                    lo,hi = live_face['lateral_m']
+                    final_arrival = lo <= across <= hi and abs(math.remainder(state.pose[2]-live_face['yaw'], math.tau)) <= trial.arrival_yaw
+                if (not (replanning or waypoint) and settled_pose and final_arrival and sample
+                        and sample['stamp'] == state.pose_stamp and state.sensors_ready(now)
+                        and math.dist(sample['face']['point'], face['point']) <= float(trial.area['resolution_m'])
+                        and abs(math.remainder(sample['face']['yaw']-face['yaw'], math.tau)) <= trial.arrival_yaw):
+                    gap = cabinet_gap(state.pose, sample['face'], trial.navigation_body)
+                    target_gap = parking_gap_target(args)
+                    record.write('cabinet_gap_observed', gap_m=gap, target_m=target_gap)
+                    if cabinet_gap_reached(state.pose, sample['face'], trial.navigation_body, target_gap):
+                        args.observed_cabinet_face = sample['face']
+                        record.write('cabinet_front_parked', scan=sample, pose=state.pose, gap_m=gap)
+                        break
+                    if getattr(args, 'allow_gap_correction', False) and now-parked_at >= .6:
+                        args.correct_park_gap = True
+                        args.observed_cabinet_face = sample['face']
+                        record.write('cabinet_gap_correction', gap_m=gap, pose=state.pose)
+                        break
+                    if now-parked_at >= 7.9:
+                        raise ValueError(f'수납장 실측 간격 {gap*100:.1f}cm · 선택한 정차 간격을 확인하지 못했습니다.')
+            if now-parked_at >= 8 or bridge.done():
+                if replanning or waypoint:
+                    raise ValueError('경유 정차 후 라이다로 현재 위치와 전진 거리를 확인하지 못했습니다.')
+                raise ValueError('최종 정차 후 라이다로 수납장 앞면과 목표 간격을 재확인하지 못했습니다.')
+            ctx.pause(.04)
+    with state.lock:
+        trial.finish(True)
+        parked_pose = list(state.pose)
+        record.write('parked', pose=parked_pose, goal=trial.goal, boot_id=parked.boot_id,
+                     nonzero_commands=nonzero_commands)
+    ctx.service()
+    hardware.guard.require_fresh(time.monotonic())
     return parked_pose
 
 
@@ -653,8 +919,8 @@ def raw_arms(inventory):
     return {side: [devices[side, motor] for motor in range(1, 7)] for side in ('left', 'right')}
 
 
-def prepare_upper_route(ctx, serial_port, args, trial):
-    """Inspect the current pose and reject blocked map seeds before commissioning."""
+def measure_upper_travel(ctx, serial_port):
+    """Build the current arm and chassis sections before choosing a map location."""
     import serial
     from home_robot_tasks.camera_evidence import load_capture_profile
     from home_robot_tasks.pick_calibration import top_reference_um
@@ -665,23 +931,22 @@ def prepare_upper_route(ctx, serial_port, args, trial):
     from so101_arm_bridge.stream_transport_v2 import StreamValidationTransportV2
     from so101_arm_bridge.unified_commissioning import query_pick_controller
 
-    from home_robot_tasks.pick_service import Rejected
-
     profile, _ = load_capture_profile(ROOT, 'near')
     with acquire_backend_lease('stm32', 189), open_exclusive_serial(serial, serial_port, 921600, .02) as port:
         transport = StreamValidationTransportV2(port, response_timeout_s=3)
         board, _ = query_pick_controller(transport, profile)
         raw = raw_arms(collect_inventory(transport))
     height = controller_lift_height_m(top_reference_um(profile, board), profile, board=board)
-    args.output.mkdir(parents=True, exist_ok=True)
+    output = ctx.folder/'navigation'
+    output.mkdir(parents=True, exist_ok=True)
     observation = dict(raw=raw, height=height, calibration_id=profile['calibration_id'])
-    (args.output/'upper-posture.json').write_text(json.dumps(observation))
+    (output/'upper-posture.json').write_text(json.dumps(observation))
     ctx.progress('최상단 고정 · 현재 양팔 자세로 지도 주행 공간 검사')
     # Geometry compilation cannot delay the serial owner or compete with camera capture.
     env = dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
     env['PYTHONPATH'] = os.pathsep.join([str(ROOT), str(ROOT/'ros2_ws/src/home_robot_tasks'),
                                          str(ROOT/'ros2_ws/src/so101_arm_bridge'), env.get('PYTHONPATH','')])
-    with subprocess.Popen([sys.executable, '-m', 'tools.run.cabinet_upper_body', str(args.output.resolve()),
+    with subprocess.Popen([sys.executable, '-m', 'tools.run.cabinet_upper_body', str(output.resolve()),
                            str(ARCHIVE)], cwd=ROOT, env=env) as process:
         try:
             while process.poll() is None:
@@ -691,14 +956,20 @@ def prepare_upper_route(ctx, serial_port, args, trial):
                 process.terminate()
         if process.wait() != 0:
             raise ValueError('상단 차체·팔 주행 공간 계산에 실패했습니다.')
-    body = json.loads((args.output/'upper-body.json').read_text())
+    body = json.loads((output/'upper-body.json').read_text())
+    ctx.artifact(output/'upper-body.json', '출발 양팔·리프트 주행 형상')
+    return body
+
+
+def prepare_upper_route(args, trial, body):
+    from home_robot_tasks.pick_service import Rejected
     args.area = args.output/'upper-area.npz'
     with np.load(args.area, allow_pickle=False) as data:
         trial.area = dict(data)
     args.navigation_body = trial.navigation_body = body
+    args.lidar_navigation = trial.lidar_navigation = True
     args.depth_ceiling_m = max(1.12, body['height_above_floor_m'] + body['clearance_m'])
-    ctx.artifact(args.output/'upper-body.json', '출발 양팔·리프트 주행 형상')
-    if not trial.map_free(args.initial_pose):
+    if not trial.map_free(args.initial_pose) and math.dist(args.initial_pose[:2], args.nav2_goal[:2]) > .35:
         raise Rejected('상단 양팔을 포함하면 입력한 출발 위치의 지도 여유가 부족합니다. 바퀴 명령 0회.')
     if math.dist(args.initial_pose[:2], args.nav2_goal[:2]) > .35 and not trial.map_free(args.nav2_goal):
         raise Rejected('상단 양팔을 포함하면 수납장 관측 지점에 정차할 공간이 부족합니다.')
@@ -730,6 +1001,7 @@ def placement_candidates(trial, pose, object_xyz, reference_xy, face_yaw):
     # Keep the measured object offset, including offsets between grid samples.
     lateral_steps = np.unique(np.r_[np.clip(lateral, -.30, .30), steps])
     rows = []
+    pose_free = trial.cabinet_dock.free if getattr(trial,'cabinet_dock', None) is not None else trial.map_free
     for along in lateral_steps:
         for depth in np.unique(np.r_[forward, steps]):
             dx, dy = along*side + depth*normal
@@ -737,7 +1009,7 @@ def placement_candidates(trial, pose, object_xyz, reference_xy, face_yaw):
             if not .03 < length <= .30:
                 continue
             wx, wy = c*dx - s*dy, s*dx + c*dy
-            if all(trial.map_free((x+t*wx, y+t*wy, yaw))
+            if all(pose_free((x+t*wx, y+t*wy, yaw))
                    for t in np.linspace(0, 1, math.ceil(length/.01)+1)):
                 # A pure strafe should reduce the error to the observed target.
                 if depth == 0 and abs(lateral-along) >= abs(lateral):
@@ -766,8 +1038,9 @@ def search_views(face, pose):
 def reviewed_view_shift(trial, pose, goal):
     c, s = math.cos(pose[2]), math.sin(pose[2])
     wx, wy = goal[0]-pose[0], goal[1]-pose[1]
+    pose_free = trial.cabinet_dock.free if getattr(trial,'cabinet_dock', None) is not None else trial.map_free
     if (.03 < math.hypot(wx, wy) <= .30 and
-            all(trial.map_free(p) for p in NearGoal.path(trial, pose, goal))):
+            all(pose_free(p) for p in NearGoal.path(trial, pose, goal))):
         return dict(goal=goal, delta=[c*wx+s*wy, -s*wx+c*wy])
     return None
 
@@ -785,12 +1058,14 @@ def drive_to_pick_pose(ctx, hardware, navigation, selected):
     options.nav2_distance = .35
     options.cabinet_front_prior = [args.observed_cabinet_face['point'], args.observed_cabinet_face['yaw']]
     options.follow_cabinet_face = True
+    options.arrival_xy = CABINET_GAP_TOLERANCE_M
     geometry = json.loads((CONFIG/'s4_base.nominal.json').read_text())
     trial = make_trial(options, geometry, previous.area, previous.navigation_body)
     trial.arrival_xy = min(trial.arrival_xy, CABINET_GAP_TOLERANCE_M)
-    if not cabinet_gap_reached(options.nav2_goal, args.observed_cabinet_face, previous.navigation_body):
-        raise ValueError('정렬 후보가 베이스 앞끝 기준 수납장 6cm 정차 범위를 벗어납니다.')
-    if not trial.map_free(options.nav2_goal):
+    if not cabinet_gap_reached(options.nav2_goal, args.observed_cabinet_face, previous.navigation_body, parking_gap_target(args)):
+        raise ValueError('정렬 후보가 선택한 수납장 정차 간격을 벗어납니다.')
+    pose_free = previous.cabinet_dock.free if getattr(previous,'cabinet_dock',None) is not None else trial.map_free
+    if not pose_free(options.nav2_goal):
         raise ValueError('정렬 위치가 상단 차체 주행 가능 영역 밖입니다.')
     camera = hardware.camera
     hardware.camera = None
@@ -799,5 +1074,9 @@ def drive_to_pick_pose(ctx, hardware, navigation, selected):
         hardware.latest = None
     arrived = drive_to_view(ctx, hardware, options, trial)
     args.observed_cabinet_face = options.observed_cabinet_face
+    if getattr(args,'lidar_navigation',False):
+        from tools.run.cabinet_lidar import load_dock
+        previous.area = trial.area
+        previous.cabinet_dock = ctx.wait(hardware.jobs.submit(load_dock,args,arrived,args.observed_cabinet_face))
     hardware.start_camera(ctx)
     return dict(parked=True, pose=arrived, goal=options.nav2_goal, delta=delta)

@@ -4,7 +4,7 @@ import json
 import shutil
 import time
 
-from .pick_service import Rejected, PlanningRejected
+from .pick_service import CABINET_OPERATIONS, Rejected, PlanningRejected
 from .pick_worker import ComputeWorker
 
 
@@ -135,7 +135,7 @@ class PipelineBackend:
         try:
             return self._compute(ctx,'candidates',snapshot=value['snapshot'],detections=value['detections'],
                 prompt=value['prompt'],output=output,camera_mode=value.get('camera_mode', self.options.get('camera_mode')),
-                location=value.get('location'), **({'cabinet_top': True} if value.get('operation') == 'cabinet-pick' else {}))
+                location=value.get('location'), **({'cabinet_top': True} if value.get('operation') in CABINET_OPERATIONS else {}))
         except RuntimeError as exc:
             if str(exc).startswith('capture/candidate rejected:'):
                 if Path(output).is_file():ctx.artifact(output,'파지 후보 거절 근거')

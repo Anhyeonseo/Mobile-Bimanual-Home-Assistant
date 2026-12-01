@@ -257,7 +257,7 @@ def _sweep_geometry(footprint, margin):
     return normals, bounds, radius
 
 
-def swept_path_obstacle(points_base,path_base,*,footprint,margin=.03,return_hits=False,self_mask=None):
+def swept_path_obstacle(points_base,path_base,*,footprint,margin=.03,return_hits=False,self_mask=None,all_hits=False):
     """Full fixed body swept through sampled translations AND rotations."""
     p=np.asarray(points_base,dtype=float)
     if p.size==0:return [] if return_hits else False
@@ -274,6 +274,7 @@ def swept_path_obstacle(points_base,path_base,*,footprint,margin=.03,return_hits
         outward=np.column_stack((edges[:,1],-edges[:,0]))/np.linalg.norm(edges,axis=1)[:,None]
         inside_self=np.all(xy@outward.T<=np.sum(mask*outward,axis=1)+1e-12,axis=1)
     p=p[~inside_self]
+    encountered = np.zeros(len(p),bool) if all_hits else None
     for x,y,yaw in path_base:
         c,s=math.cos(yaw),math.sin(yaw)
         delta=p[:,:2]-[x,y]
@@ -281,7 +282,12 @@ def swept_path_obstacle(points_base,path_base,*,footprint,margin=.03,return_hits
         if not np.any(near):continue
         q=delta[near]@np.array([[c,-s],[s,c]])
         hits=np.all(q@normals.T<=bounds+margin+1e-12,axis=1)
-        if np.any(hits):return p[near][hits][:8].tolist() if return_hits else True
+        if np.any(hits):
+            if not all_hits:
+                return p[near][hits][:8].tolist() if return_hits else True
+            encountered[near] |= hits
+    if all_hits:
+        return p[encountered].tolist() if return_hits else bool(encountered.any())
     return [] if return_hits else False
 
 def validate_navigation_body(body, area, map_path):

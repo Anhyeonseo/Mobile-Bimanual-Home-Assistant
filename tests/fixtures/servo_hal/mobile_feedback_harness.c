@@ -75,9 +75,15 @@ bool ServoBus_ReaderQuiet(UART_HandleTypeDef *u,uint32_t token,uint32_t p){
 }
 static void push_reply(void){
     uint8_t b[22]={255,255};size_t n=packet[6];b[2]=packet[2];b[3]=(uint8_t)(n+2);
-    if(n==1||n==16){b[5]=wrong_mode?0:1;if(n==16)b[12]=1;}
-    else {bool hot_sample=(hot||hot_once)&&(!hot_wheel_only||packet[2]==ACTUATOR_MOBILE_FIRST_ID);
-        b[5]=100;b[11]=120;b[12]=hot_sample?hot_temperature:30;if(hot_sample&&hot_once)--hot_once;b[18]=20;
+    bool hot_sample=(hot||hot_once)&&(!hot_wheel_only||packet[2]==ACTUATOR_MOBILE_FIRST_ID);
+    uint8_t temperature=hot_sample?hot_temperature:30;
+    if(packet[5]==63 && n==1){
+        b[5]=temperature;
+        if(hot_sample&&hot_once)--hot_once;
+    }
+    else if(n==1||n==16){b[5]=wrong_mode?0:1;if(n==16)b[12]=1;}
+    else {
+        b[5]=100;b[11]=120;b[12]=temperature;if(hot_sample&&hot_once)--hot_once;b[18]=20;
         int32_t v=device_speed[packet[2]-8];
         uint16_t raw=(uint16_t)(v<0?-v:v);if(v<0)raw|=0x8000;
         b[7]=(uint8_t)raw;b[8]=(uint8_t)(raw>>8);
@@ -236,7 +242,9 @@ int main(int argc,char **argv){
         CHECK(r->fault==MOBILE_FEEDBACK_OK&&r->supervisor->feedback.hardware_ok);
         CHECK(supervisor.state==ACTUATOR_MOBILE_STOP_LATCHED&&!MobileServoOutput_CommandAllowed(&supervisor));
         CHECK(!actuator_mobile_command(&supervisor,1,2,(int32_t[4]){10,0,0,0},HAL_GetTick()));
-        CHECK(r->first_failure.fields==MOBILE_FEEDBACK_FIELD_TEMPERATURE&&r->first_failure.response.body[8]==76);
+        const actuator_sts_response_t *reply=&r->first_failure.response;
+        CHECK(r->first_failure.fields==MOBILE_FEEDBACK_FIELD_TEMPERATURE);
+        CHECK(actuator_sts_response_data(reply)[HOST_S4_UNIFIED_CANDIDATE?0:7]==76);
         CHECK(r->first_failure.previous.valid&&r->first_failure.previous.temperature==30);
         uint32_t d[24];MobileServoFeedback_Diagnostics(d);CHECK(d[0]==1&&d[1]==1&&d[7]==8);
         break;
