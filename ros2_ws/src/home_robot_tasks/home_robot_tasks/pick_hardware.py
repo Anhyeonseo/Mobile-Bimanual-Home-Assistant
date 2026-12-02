@@ -644,6 +644,11 @@ class UnifiedPickHardware:
                 ctx.progress('열린 집게 점검 자세 · 하강 전 RGB-D 재촬영')
                 return self.capture(ctx, subfolder='pregrasp-check')
             if self.session.state=='AWAITING_ROUTE_REPLAN':
+                from home_robot_tasks import demo_mode
+                if demo_mode.enabled() and any(h['stage']=='lift' for h in self.session.history):
+                    # Demo ends lifted: servo goals and heartbeat stay active, holding this pose.
+                    ctx.note('시연 모드 · 들어 올린 자세에서 유지 (운반 자세 전환 생략)')
+                    return
                 raise RuntimeError('handoff requires replan; automatic loaded recovery is not allowed')
             ctx.pause(.005)
         if pregrasp_check:

@@ -107,6 +107,11 @@ class LidarObstacleReview:
             waiting.append(local.tolist())
             confirmed |= contact.corroborated and observed and (at_laser or solid or (moving and not nonclosing))
         self.contacts = retained
+        from home_robot_tasks import demo_mode
+        if demo_mode.enabled():
+            # Wheels stay stopped while any return remains in the path; it only
+            # never escalates to an abort. A cleared ray or new path resumes.
+            confirmed = False
         return waiting, ('confirmed' if confirmed else 'recheck') if waiting else None
 
 

@@ -82,7 +82,7 @@ case "$pick_action" in
     [[ $# == 0 ]] || exit 2
     pick_resume_flags=()
     if [[ -n "${PICK_RESUME_FROM:-}" ]]; then pick_resume_flags=(--resume-from "$PICK_RESUME_FROM"); fi
-    exec "$pick_python" tools/run/pick_service.py --mode station --port "${PICK_WEB_PORT:-18768}" --device cpu --candidate-source graspnet-so101 \
+    exec "$pick_python" tools/run/pick_service.py --mode station --port "${PICK_WEB_PORT:-18768}" --device "${PICK_DEVICE:-cpu}" --candidate-source graspnet-so101 \
       --stage-timeout-seconds 0 "${pick_resume_flags[@]}" \
       --camera-mode wide --artifacts-dir "$pick_root/artifacts" --mobile-mesh-dir "$pick_root/assets/mobile_meshes" \
       --top-baseline "${PICK_TOP_BASELINE:-/home/hyper/robot/diagnostics/tape-top-reference-20261117-preinstall-baseline.json}" \

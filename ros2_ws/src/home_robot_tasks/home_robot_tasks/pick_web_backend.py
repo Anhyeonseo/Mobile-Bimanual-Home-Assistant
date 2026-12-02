@@ -418,12 +418,12 @@ class WebPickBackend(PipelineBackend):
         return retry, candidates
 
     def align_cabinet(self, ctx, value):
-        from tools.run.cabinet_navigation import cabinet_gap, cabinet_gap_reached, parking_gap_target
+        from tools.run.cabinet_navigation import cabinet_gap, demo_gap_ok, parking_gap_target
 
         planned = self._plan_cabinet_pick(ctx, value)
         args, trial, pose = self.cabinet_navigation
         face, body = args.observed_cabinet_face, trial.navigation_body
-        if not cabinet_gap_reached(pose, face, body, parking_gap_target(args)):
+        if not demo_gap_ok(pose, face, body, parking_gap_target(args)):
             raise Rejected('최종 정차 위치에서 베이스 앞끝 기준 수납장 간격을 확인하지 못했습니다.')
         gap = cabinet_gap(pose, face, body)
         return dict(status='ALIGNED', physical_success=False, parked_pose=pose, cabinet_gap_m=gap,
@@ -443,7 +443,10 @@ class WebPickBackend(PipelineBackend):
                     raise
                 recovery = exc.recovery
             else:
-                if visited:
+                from home_robot_tasks import demo_mode
+                if visited or demo_mode.enabled():
+                    # Demo: a complete checked route from here is enough; skip the
+                    # optional reposition review (~2 min per candidate spot).
                     return original
                 recovery = dict(capture_id=Path(value['snapshot']).name, reason='align_to_observed_target')
 
@@ -461,6 +464,9 @@ class WebPickBackend(PipelineBackend):
             positions = [p for p in candidates
                          if cabinet_gap_reached(p['goal'], args.observed_cabinet_face, trial.navigation_body, parking_gap_target(args))
                          and all(math.dist(old[:2], p['goal'][:2]) > .03 for old in visited)]
+            from home_robot_tasks import demo_mode
+            if demo_mode.enabled():
+                positions = positions[:2]  # each spot costs a full ~2 min route check
             ctx.progress('지우개와 실측 파지 위치의 앞뒤·좌우 오차가 작은 정차점부터 검사')
             folder = ctx.folder/'alignment-review'
             review = self._compute(ctx, 'cabinet_placement', prepared=value['prepared'],
@@ -541,7 +547,9 @@ class WebPickBackend(PipelineBackend):
     def verify(self, ctx, value):
         if value.get('operation') not in ('top-pick', 'cabinet-pick') or self.options.get('plan_only'):
             return super().verify(ctx, value)
-        if self.hardware.session is None or self.hardware.session.state != 'HOLDING':
+        from home_robot_tasks import demo_mode
+        held = ('HOLDING', 'AWAITING_ROUTE_REPLAN') if demo_mode.enabled() else ('HOLDING',)
+        if self.hardware.session is None or self.hardware.session.state not in held:
             raise ValueError('팔 동작 완료 상태를 확인하지 못했습니다.')
         ctx.note('팔 동작 완료 · 추가 촬영 없음 · 집기 성공 여부는 사용자 확인')
         return dict(status='UNVERIFIED', physical_success=False,

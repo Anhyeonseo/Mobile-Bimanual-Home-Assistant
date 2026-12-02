@@ -465,6 +465,27 @@ def test_cabinet_gap_uses_base_front_with_protruding_folded_arm():
     assert navigation.cabinet_gap((0.,0.,0.),face,body)==pytest.approx(.055)
 
 
+def test_final_leg_obstacle_stop_inside_gap_tolerance_settles():
+    face = dict(point=[.28,0], yaw=0.)
+    body = dict(base_footprint_xy_m=[[.20,0]], clearance_m=.03)
+    args = SimpleNamespace(lidar_navigation=True, park_gap_target_m=.06)
+    # 12-01 field stop: 8.0 cm against a 6 cm target.
+    assert navigation.obstacle_stop_is_arrival(args, 'WAITING_OBSTACLE', (0.,0.,0.), face, body)
+    # The actual 12-01 interruption: recheck timed out while WAITING_SENSOR.
+    assert navigation.obstacle_stop_is_arrival(args, 'WAITING_SENSOR', (0.,0.,0.), face, body)
+    assert not navigation.obstacle_stop_is_arrival(args, 'RUNNING', (0.,0.,0.), face, body)
+    # Still too far, or the stop was not an obstacle stop: keep aborting.
+    assert not navigation.obstacle_stop_is_arrival(args, 'WAITING_OBSTACLE', (-.01,0.,0.), face, body)
+    assert not navigation.obstacle_stop_is_arrival(args, 'WAITING_BROWSER', (0.,0.,0.), face, body)
+    assert not navigation.obstacle_stop_is_arrival(args, 'WAITING_OBSTACLE', (0.,0.,0.), None, body)
+    # Waypoints, replans and lateral face-following are not the final park.
+    for extra in (dict(waypoint_gap=.2), dict(replan_from_park=True), dict(follow_cabinet_face=True)):
+        assert not navigation.obstacle_stop_is_arrival(
+            SimpleNamespace(**vars(args), **extra), 'WAITING_OBSTACLE', (0.,0.,0.), face, body)
+    # Never closer than the body clearance.
+    assert not navigation.obstacle_stop_is_arrival(args, 'WAITING_OBSTACLE', (.06,0.,0.), face, body)
+
+
 def test_intermediate_park_triggers_new_front_measurement(monkeypatch, tmp_path):
     route = json.loads((navigation.CONFIG/'cabinet_navigation.json').read_text())
     origin = route['view_xy_yaw']
@@ -576,3 +597,18 @@ def test_delayed_sample_from_previous_cabinet_leg_cannot_restore_old_clearance(m
     monkeypatch.setattr(web.multiprocessing, 'get_context', lambda *_:context)
     web.sensor_bridge_worker(state, SimpleNamespace())
     assert state.scan_stamp == 3. and state.reviewed_plan is None
+
+
+def test_demo_mode_loosens_only_when_enabled(monkeypatch):
+    face = dict(point=[.30,0], yaw=0.)
+    body = dict(base_footprint_xy_m=[[.20,0]], clearance_m=.03)
+    pose = (0.,0.,0.)  # 10 cm gap against a 6 cm target
+    monkeypatch.delenv('HOME_ROBOT_DEMO', raising=False)
+    assert not navigation.demo_gap_ok(pose, face, body, .06)
+    monkeypatch.setenv('HOME_ROBOT_DEMO', '1')
+    assert navigation.demo_gap_ok(pose, face, body, .06)
+    # Still never inside the body clearance, and not 12 cm away.
+    assert not navigation.demo_gap_ok((.08,0.,0.), face, body, .06)
+    assert not navigation.demo_gap_ok((-.03,0.,0.), face, body, .06)
+    args = SimpleNamespace(lidar_navigation=True, park_gap_target_m=.06)
+    assert navigation.obstacle_stop_is_arrival(args, 'WAITING_SENSOR', pose, face, body)

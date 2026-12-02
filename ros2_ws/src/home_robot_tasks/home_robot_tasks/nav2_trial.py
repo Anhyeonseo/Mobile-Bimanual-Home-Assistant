@@ -132,7 +132,9 @@ class Nav2Trial(TurnDriveTrial):
 
     def obstacle_sample_fresh(self, now):
         if self.lidar_navigation:
-            return 0 <= now-self.nav.get('scan_s', -1) <= .35
+            from home_robot_tasks import demo_mode
+            limit = demo_mode.SCAN_MAX_AGE_S if demo_mode.enabled() else .35
+            return 0 <= now-self.nav.get('scan_s', -1) <= limit
         return 0 <= now-self.nav.get('depth_s', -1) <= .8
 
     def route_valid(self,pose):

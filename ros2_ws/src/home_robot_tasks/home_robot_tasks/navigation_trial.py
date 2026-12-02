@@ -103,7 +103,8 @@ class NearGoal:
         elif not corridor_clear:
             self.pause(now,'WAITING_OBSTACLE')
         if self.state in self.WAITING:
-            if now-self.bad_since>=2:self.resume_required=True
+            from home_robot_tasks import demo_mode
+            if now-self.bad_since>=(demo_mode.WAIT_LIMIT_S if demo_mode.enabled() else 2):self.resume_required=True
             good=sensors_fresh and 0<=now-pose_stamp<=.5 and corridor_clear and self.route_valid(pose)
             if not good:
                 self.recovery_since=None;self.recovery_samples=0;self.recovery_stamp=None

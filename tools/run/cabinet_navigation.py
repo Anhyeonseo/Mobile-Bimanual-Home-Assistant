@@ -196,6 +196,35 @@ def parking_gap_target(args):
     return CABINET_PARK_GAP_M
 
 
+def obstacle_stop_is_arrival(args, trial_state, pose, face, body):
+    """A final-leg lidar stop already inside the parking tolerance ends the approach.
+
+    The wheels are already commanded to zero. This only replaces the abort with
+    SETTLING; the stationary lidar check after park still has to re-measure the
+    cabinet face and the gap before the object search starts.
+    """
+    # 12-01 record: a lidar recheck longer than 2 s set resume_required while the
+    # state stayed WAITING_SENSOR. Browser loss is never treated as arrival.
+    if (trial_state not in ('WAITING_SENSOR', 'WAITING_OBSTACLE') or pose is None or face is None
+            or not getattr(args, 'lidar_navigation', False)
+            or getattr(args, 'follow_cabinet_face', False)
+            or getattr(args, 'replan_from_park', False)
+            or getattr(args, 'waypoint_gap', None) is not None):
+        return False
+    return demo_gap_ok(pose, face, body, parking_gap_target(args))
+
+
+def demo_gap_ok(pose, face, body, target_gap_m):
+    """Normal mode: the strict 6 ± 2 cm park. Demo mode: within 5 cm of target."""
+    from home_robot_tasks import demo_mode
+    if not demo_mode.enabled():
+        return cabinet_gap_reached(pose, face, body, target_gap_m)
+    if target_gap_m is None or not math.isfinite(target_gap_m):
+        return False
+    gap = cabinet_gap(pose, face, body)
+    return gap + 1e-9 >= body.get('clearance_m', 0.) and abs(gap-target_gap_m) <= demo_mode.PARK_GAP_TOLERANCE_M
+
+
 def front_view_goals(trial, pose, face, route, *, geometric_only=False, lidar_dock=None):
     """Park where the near camera can see the top before choosing a pick pose."""
     from home_robot_tasks.camera_evidence import load_capture_profile
@@ -352,7 +381,7 @@ def navigate_upper_front(ctx, hardware, args, trial):
                 args.observed_cabinet_face = options.observed_cabinet_face
                 gap = cabinet_gap(pose, args.observed_cabinet_face, trial.navigation_body)
                 args.park_gap_target_m = parking_gap_target(options)
-                if not cabinet_gap_reached(pose, args.observed_cabinet_face, trial.navigation_body, args.park_gap_target_m):
+                if not demo_gap_ok(pose, args.observed_cabinet_face, trial.navigation_body, args.park_gap_target_m):
                     raise ValueError('물체 촬영 전 최종 정차 간격을 확인하지 못했습니다.')
                 if getattr(args, 'lidar_navigation', False):
                     from tools.run.cabinet_lidar import load_dock
@@ -659,7 +688,7 @@ def drive_navigation_leg(ctx, hardware, args, trial, state, bridge, geometry_poo
                 at_view = bool(getattr(args,'waypoint_gap',None) is None
                                and live and live['stamp'] == state.pose_stamp == state.scan_stamp
                                and state.sensors_ready(sent)
-                               and cabinet_gap_reached(state.pose, live['face'], trial.navigation_body, parking_gap_target(args)))
+                               and demo_gap_ok(state.pose, live['face'], trial.navigation_body, parking_gap_target(args)))
             if at_view and not checking_arrival:
                 record.write('checking_observation_pose', pose=list(state.pose), goal=args.nav2_goal)
                 checking_arrival = True
@@ -786,6 +815,14 @@ def drive_navigation_leg(ctx, hardware, args, trial, state, bridge, geometry_poo
                              depth_age_s=now-state.depth_stamp, corridor=state.corridor_hits(),
                              nav_wait=state.nav2_feedback.get('wait_reason'),
                              nonzero_commands=nonzero_commands)
+                if lidar_dock and obstacle_stop_is_arrival(args, trial.state, state.pose, face, trial.navigation_body):
+                    # 12-01: a repeated return on the cabinet front stopped the
+                    # base at 8.0 cm (target 6 ± 2 cm) before PARKED.
+                    record.write('cabinet_obstacle_stop_within_tolerance', pose=state.pose,
+                                 gap_m=cabinet_gap(state.pose, face, trial.navigation_body),
+                                 target_m=parking_gap_target(args), review=corridor.get('lidar_review'))
+                    trial.state = 'SETTLING'
+                    break
                 if corridor.get('lidar_review') == 'confirmed':
                     raise RuntimeError('진행 공간에 근접 장애물이 반복 또는 인접 라이다 광선에서 확인됐습니다. 바퀴 정지.')
                 raise RuntimeError('수납장 주행 중단 · '+trial.state)
@@ -879,6 +916,33 @@ def drive_navigation_leg(ctx, hardware, args, trial, state, bridge, geometry_poo
                     across = (np.asarray(state.pose[:2])-live_face['point']) @ side
                     lo,hi = live_face['lateral_m']
                     final_arrival = lo <= across <= hi and abs(math.remainder(state.pose[2]-live_face['yaw'], math.tau)) <= trial.arrival_yaw
+                # Logging only: which post-park condition is still unmet.
+                check = dict(settled_pose=bool(settled_pose), final_arrival=bool(final_arrival),
+                             face_sample=bool(sample), sensors_ready=bool(state.sensors_ready(now)),
+                             stamp_match=bool(sample and sample['stamp'] == state.pose_stamp))
+                if sample:
+                    check.update(face_point_m=round(math.dist(sample['face']['point'], face['point']), 4),
+                                 face_yaw_rad=round(abs(math.remainder(sample['face']['yaw']-face['yaw'], math.tau)), 4),
+                                 live_lateral_m=sample['face']['lateral_m'],
+                                 live_gap_m=round(cabinet_gap(state.pose, sample['face'], trial.navigation_body), 4))
+                if state.pose is not None:
+                    check.update(goal_xy_m=round(math.dist(state.pose[:2], args.nav2_goal[:2]), 4),
+                                 planned_gap_m=round(cabinet_gap(state.pose, face, trial.navigation_body), 4))
+                key = tuple(v for k, v in check.items() if isinstance(v, bool))
+                if key != getattr(args, '_park_check_key', None) or now-getattr(args, '_park_check_s', 0) >= 1:
+                    args._park_check_key, args._park_check_s = key, now
+                    record.write('cabinet_park_check', elapsed_s=round(now-parked_at, 3), pose=state.pose, **check)
+                from home_robot_tasks import demo_mode
+                if (demo_mode.enabled() and not (replanning or waypoint) and now-parked_at >= 1.
+                        and state.pose is not None and parked_at < state.pose_stamp):
+                    # Demo: wheels are parked and a scan arrived after parking.
+                    # Use the live face when it was found, else the planned one.
+                    demo_face = sample['face'] if sample else face
+                    if demo_gap_ok(state.pose, demo_face, trial.navigation_body, parking_gap_target(args)):
+                        args.observed_cabinet_face = demo_face
+                        record.write('demo_park_accepted', pose=state.pose, live_face=bool(sample),
+                                     gap_m=cabinet_gap(state.pose, demo_face, trial.navigation_body))
+                        break
                 if (not (replanning or waypoint) and settled_pose and final_arrival and sample
                         and sample['stamp'] == state.pose_stamp and state.sensors_ready(now)
                         and math.dist(sample['face']['point'], face['point']) <= float(trial.area['resolution_m'])

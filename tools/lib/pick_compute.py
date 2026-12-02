@@ -32,8 +32,12 @@ class PickCompute:
         if self.options.get('candidate_source','so101') in ('graspnet','graspnet-first','graspnet-so101'):
             from home_perception.grasp import graspnet
             graspnet.ARTIFACTS=artifacts  # private compute process only
+            # PICK_GRASP_DEVICE=cpu keeps GraspNet on the CPU when the detector uses
+            # CUDA: this Jetson has no built pointnet2 CUDA extension.
+            import os
             self.grasp = graspnet.GraspNetRuntime(artifacts/'models/checkpoint-rs.tar',
-                                                device=self.detector.device, audit=False)
+                                                device=os.environ.get('PICK_GRASP_DEVICE') or self.detector.device,
+                                                audit=False)
         return dict(detector_ready=True,graspnet_ready=self.grasp is not None,models_loaded_once=True,
                     compute_scheduling=self.options.get('compute_scheduling'),torch_threads=torch.get_num_threads())
 

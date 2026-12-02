@@ -118,8 +118,10 @@ class State:
                 self.trial.required_map_revision=update['revision'];self.path=[]
 
     def sensors_ready(self,now):
+        from home_robot_tasks import demo_mode
+        scan_limit = demo_mode.SCAN_MAX_AGE_S if demo_mode.enabled() else .35
         laser_ready = (self.pose is not None and self.scan_error is None
-                       and 0<=now-self.pose_stamp<=.5 and 0<=now-self.scan_stamp<=.35)
+                       and 0<=now-self.pose_stamp<=.5 and 0<=now-self.scan_stamp<=scan_limit)
         return laser_ready and (getattr(self.trial,'lidar_navigation',False)
                                 or (self.depth_error is None and 0<=now-self.depth_stamp<=.8))
 
