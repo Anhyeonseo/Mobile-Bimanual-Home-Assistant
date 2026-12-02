@@ -809,6 +809,20 @@ def drive_navigation_leg(ctx, hardware, args, trial, state, bridge, geometry_poo
                              corridor=hits, checked_twist=checked_twist)
             if trial.state == 'SETTLING':
                 break
+            from home_robot_tasks import demo_mode
+            if (demo_mode.enabled() and trial.state in trial.WAITING and trial.bad_since is not None
+                    and not trial.resume_required):
+                waited = now-trial.bad_since
+                # 12-02: parked within 7 mm of the goal, the cabinet front kept
+                # a lidar recheck open for 3 min with zero wheel commands.
+                if (waited >= 2. and lidar_dock
+                        and obstacle_stop_is_arrival(args, trial.state, state.pose, face, trial.navigation_body)):
+                    record.write('demo_wait_arrival', pose=state.pose, waited_s=waited,
+                                 gap_m=cabinet_gap(state.pose, face, trial.navigation_body))
+                    trial.state = 'SETTLING'
+                    break
+                if waited >= demo_mode.WAIT_LIMIT_S:
+                    trial.resume_required = True  # a stalled wait ends instead of hanging
             if trial.resume_required or trial.state not in ('RUNNING', *trial.WAITING):
                 record.write('motion_interrupted', state=trial.state, pose=state.pose,
                              pose_age_s=now-state.pose_stamp, scan_age_s=now-state.scan_stamp,
@@ -856,11 +870,39 @@ def drive_navigation_leg(ctx, hardware, args, trial, state, bridge, geometry_poo
                                      sweep=np.asarray(sweep).tolist(), body_path=approved['body_path'])
                 elif waiting:
                     record.write('reviewed_sweep_recovered', pose=state.pose, scan_stamp=state.scan_stamp)
+            wanted = any(command)
             if any(command) and proposal is not None:
                 command, reply = mobile.velocity_checked(command, math.floor(proposal['valid_until_s'] * 1000))
             else:
                 command = (0, 0, 0, 0)
                 reply = mobile.velocity(command, lifetime_ms=150)
+            if demo_mode.enabled() and trial.state == 'RUNNING':
+                # Logging only: why a RUNNING tick sent zero (stutter diagnosis).
+                if any(command):
+                    reason = 'moving'
+                elif wanted:
+                    reason = 'no_proposal' if proposal is None else 'controller_clamped'
+                elif not corridor:
+                    reason = 'no_corridor'
+                elif hits and any(hits.values()):
+                    reason = 'corridor_hit'
+                elif not 0 <= now-trial.nav.get('command_s', -1) <= .25:
+                    reason = 'nav_command_old'
+                elif proposal is None:
+                    reason = 'no_proposal_' + ('twist_changed' if trial.nav.get('twist') != corridor.get('nav_twist') else 'other')
+                elif now >= proposal['valid_until_s']:
+                    reason = 'proposal_expired'
+                elif trial.nav.get('sequence', 0) - proposal['sequence'] > 3:
+                    reason = 'sequence_gap'
+                else:
+                    reason = 'trial_zero'
+                tally = getattr(args, '_zero_tally', None)
+                if tally is None:
+                    tally = args._zero_tally = dict(counts={}, since=now)
+                tally['counts'][reason] = tally['counts'].get(reason, 0) + 1
+                if now-tally['since'] >= 5:
+                    record.write('demo_command_reasons', counts=tally['counts'], pose=state.pose)
+                    args._zero_tally = None
         if not reply.ready_for_motion(mobile.session, 250):
             raise RuntimeError('바퀴 명령 상태 확인 실패')
         wheels(reply, sent, command)

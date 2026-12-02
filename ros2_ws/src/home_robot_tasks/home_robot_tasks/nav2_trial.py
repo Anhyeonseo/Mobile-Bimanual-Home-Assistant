@@ -40,9 +40,13 @@ class Nav2Trial(TurnDriveTrial):
         self.distance=distance
         self.lidar_navigation = lidar_navigation
         self.model=TeleopCommandModel(command_profile)
-        if type(controller_maximum_raw) is not int or not 0<controller_maximum_raw<=200:
+        from home_robot_tasks import demo_mode
+        ceiling = demo_mode.MAX_WHEEL_RAW if demo_mode.enabled() else 200
+        if type(controller_maximum_raw) is not int or not 0<controller_maximum_raw<=ceiling:
             raise ValueError('explicit installed controller wheel limit required')
-        self.model.limit=min(self.model.limit,controller_maximum_raw)
+        # Demo above raw 200 extrapolates the linear raw-200 teleop fit.
+        self.model.limit=(controller_maximum_raw if demo_mode.enabled()
+                          else min(self.model.limit,controller_maximum_raw))
         self.nav={};self.required_map_revision=None;self.phase='NAV2';self.motion_since=math.inf
         self.active_timeout_s=max(180,450*distance)
         self.collision_hold=False
@@ -265,6 +269,16 @@ class Nav2Trial(TurnDriveTrial):
             return zero
         return self.fine_raw
 
+    @staticmethod
+    def _proposal_sequence_ok(proposal, nav):
+        from home_robot_tasks import demo_mode
+        if not demo_mode.enabled():
+            return proposal['sequence'] == nav.get('sequence')
+        # Demo: a checked proposal from the last few Nav2 commands (<=0.3 s at
+        # 10 Hz) stays usable; its own lifetime and corridor still apply.
+        current = nav.get('sequence')
+        return current is not None and 0 <= current - proposal['sequence'] <= 3
+
     def observe_obstacle(self, now, scan_stamp, *, preview_only=False, lidar_review=None):
         # Even a single return stops the wheels. An intrusion confined to the
         # extended preview may clear on a fresh scan or a checked Nav2 detour.
@@ -376,7 +390,7 @@ class Nav2Trial(TurnDriveTrial):
             if (not any(twist) or not now < checked_proposal['valid_until_s']
                     or checked_proposal['command_s'] <= self.motion_since
                     or checked_proposal['command_s'] > stamp
-                    or checked_proposal['sequence'] != nav.get('sequence')
+                    or not self._proposal_sequence_ok(checked_proposal, nav)
                     or checked_proposal['goal'] != nav['goal']
                     or checked_proposal['map_revision'] != nav.get('map_revision')):
                 return (0,0,0,0)
@@ -439,9 +453,12 @@ def nav2_trial_config(template, root, namespace='/s4_nav2_trial', *, map_target=
     controller['enable_stamped_cmd_vel']=True
     policy=json.loads((Path(root)/'config/home_assistant/s4_unified.policy.json').read_text())
     command=json.loads((Path(root)/'config/home_assistant/s4_base.command-candidate.json').read_text())
-    limit=policy['maximum_wheel_speed_raw']
-    if type(limit) is not int or not 0<limit<=command['maximum_raw']:
+    from home_robot_tasks import demo_mode
+    limit=demo_mode.wheel_speed_raw(policy['maximum_wheel_speed_raw'])
+    ceiling=demo_mode.MAX_WHEEL_RAW if demo_mode.enabled() else command['maximum_raw']
+    if type(limit) is not int or not 0<limit<=ceiling:
         raise ValueError('installed controller wheel limit exceeds command model')
+    # Template speeds are the measured raw-200 (= maximum_raw) teleop speeds.
     scale=limit/command['maximum_raw']
     dwb=controller['FollowPath']
     if travel_body is not None:

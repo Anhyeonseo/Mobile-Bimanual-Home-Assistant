@@ -1017,3 +1017,25 @@ def test_missing_lifecycle_ack_requires_matching_state_on_same_server(monkeypatc
     assert change.call_async.call_count == 1 and not bridge.activated
     assert [call.args[1] for call in bridge.node.create_client.call_args_list] == [
         '/demo/planner_server/change_state', '/demo/planner_server/get_state']
+
+
+def test_demo_proposal_keeps_checked_twist_while_next_is_checked(monkeypatch):
+    from tools.run.navigation_trial_web import checked_wheel_proposal
+    from home_robot_tasks.nav2_trial import Nav2Trial
+    now = 100.
+    corridor = dict(goal=[1., 0., 0.], nav_twist=[.006, 0., 0.], hits={'lidar': [], 'saved_map': False},
+                    scan_stamp=now-.4, pose_stamp=now-.1, depth_stamp=now-.1, geometry_revision=None)
+    nav = dict(executing=True, ready=True, goal=[1., 0., 0.], twist=[.007, .001, 0.], odom_s=now-.1,
+               observed_s=now-.1, command_s=now-.05, sequence=12, scan_s=now-.1, map_revision=None, path=[])
+    monkeypatch.delenv('HOME_ROBOT_DEMO', raising=False)
+    assert checked_wheel_proposal(corridor, nav, now, lidar_navigation=True) is None
+    monkeypatch.setenv('HOME_ROBOT_DEMO', '1')
+    proposal = checked_wheel_proposal(corridor, nav, now, lidar_navigation=True)
+    assert proposal['twist'] == [.006, 0., 0.]
+    # Never a twist from a corridor with hits, and never a stale scan.
+    assert checked_wheel_proposal(dict(corridor, hits={'lidar': [[.3, 0.]]}), nav, now, lidar_navigation=True) is None
+    assert checked_wheel_proposal(dict(corridor, scan_stamp=now-.7), nav, now, lidar_navigation=True) is None
+    assert Nav2Trial._proposal_sequence_ok(dict(sequence=10), dict(sequence=12))
+    assert not Nav2Trial._proposal_sequence_ok(dict(sequence=5), dict(sequence=12))
+    monkeypatch.delenv('HOME_ROBOT_DEMO')
+    assert not Nav2Trial._proposal_sequence_ok(dict(sequence=10), dict(sequence=12))

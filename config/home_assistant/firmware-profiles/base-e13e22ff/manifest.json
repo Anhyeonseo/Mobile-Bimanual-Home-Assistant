@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "mode": "commissioning",
+  "profile_sha256": "5ca596f2b8ee0286e8a35b8d6b3e2b235247c5a78160d83346748ace780e5962",
+  "files": {
+    "mobile_profile.json": "3f4d07aa8cf55d08873f4f4b9acd5fd2e97554cf9128cd566e864b50a19cde46",
+    "mobile_profile.h": "e13e22ff6ae597aee121102f26c3299c73d8435bb4b6f16e1f5a8011ee6b90e8"
+  },
+  "hardware_authorized": false,
+  "boot_initialization": false,
+  "automatic_homing": false,
+  "pending_physical_acceptance": [
+    "shared_bus_timing",
+    "lift_hold",
+    "wheel_motion_and_stop",
+    "loaded_manipulation"
+  ]
+}

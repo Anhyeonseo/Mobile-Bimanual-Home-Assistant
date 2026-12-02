@@ -138,3 +138,14 @@ def test_encoder_top_capture_uses_the_calibrated_planning_extent(scene):
     joints['s2_lift_joint'] = review['lift_height_m'] = planning_lift_limit(profile) + .001
     with pytest.raises(ValueError, match='captured arm/jaw/lift state'):
         from_prepared_capture(prepared, profile)
+
+
+def test_demo_crop_drops_only_far_obstacles(scene, monkeypatch):
+    data,p=scene
+    monkeypatch.delenv('HOME_ROBOT_DEMO', raising=False)
+    full,payload,_=from_prepared_capture(data,p)
+    monkeypatch.setenv('HOME_ROBOT_DEMO','1')
+    cropped,_,_=from_prepared_capture(data,p)
+    kept={b.name for b in cropped}
+    assert {b.name for b in full if b.role!='obstacle'} <= kept
+    assert kept <= {b.name for b in full}

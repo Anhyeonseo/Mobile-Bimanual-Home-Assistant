@@ -633,8 +633,9 @@ def make_trial(args,geometry,area,body):
     if getattr(args,'nav2',False):
         profile=json.loads((ROOT/'config/home_assistant/s4_base.command-candidate.json').read_text())
         policy=json.loads((ROOT/'config/home_assistant/s4_unified.policy.json').read_text())
+        from home_robot_tasks import demo_mode
         trial = Nav2Trial(geometry,area,patterns=PATTERNS,navigation_body=body,command_profile=profile,
-                         controller_maximum_raw=policy['maximum_wheel_speed_raw'],
+                         controller_maximum_raw=demo_mode.wheel_speed_raw(policy['maximum_wheel_speed_raw']),
                          distance=getattr(args,'nav2_distance',.4),target_pose=(getattr(args,'nav2_goal',None)
                              if getattr(args,'fine_relative_goal',None) is None else args.initial_pose),
                          manipulation_alignment=getattr(args,'manipulation_alignment',False),fine_alignment=getattr(args,'fine_alignment',False),
@@ -648,17 +649,24 @@ def checked_wheel_proposal(corridor, nav, now, *, lidar_navigation=False):
     """Bind the proposed twist to its checked sweep and the original source clocks."""
     if not corridor or not nav.get('executing') or not nav.get('ready') or nav.get('wait_reason') or nav.get('error') or nav.get('result'):
         return None
+    from home_robot_tasks import demo_mode
+    demo = demo_mode.enabled()
     twist = nav.get('twist')
+    if demo and twist and any(twist) and corridor.get('nav_twist') and any(corridor['nav_twist']):
+        # Demo: while Nav2's newest twist is still being checked, keep sending
+        # the twist whose swept corridor WAS checked, instead of a zero tick.
+        twist = list(corridor['nav_twist'])
     if (corridor['goal'] != nav.get('goal') or twist != corridor['nav_twist']
             or not twist or not any(twist) or any(corridor['hits'].values())):
         return None
-    sources = [(corridor['scan_stamp'], .35), (corridor['pose_stamp'], .5), (nav['odom_s'], .5),
+    scan_life = demo_mode.SCAN_MAX_AGE_S if demo else .35
+    sources = [(corridor['scan_stamp'], scan_life), (corridor['pose_stamp'], .5), (nav['odom_s'], .5),
                (nav['observed_s'], .5), (nav['command_s'], .25)]
     if lidar_navigation:
         if str(nav.get('map_revision')).startswith('lidar-dock-') and (
                 'saved_map' not in corridor['hits'] or corridor.get('geometry_revision') != nav['map_revision']):
             return None
-        sources.append((nav.get('scan_s', -1), .35))
+        sources.append((nav.get('scan_s', -1), scan_life))
     else:
         sources.extend(((corridor['depth_stamp'], .8), (nav['depth_s'], .8)))
     if not all(0 <= now - stamp < lifetime for stamp, lifetime in sources):

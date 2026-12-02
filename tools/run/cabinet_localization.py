@@ -115,6 +115,15 @@ def compare_rays(scan, mount, saved, hypotheses):
     return dict(source_scan_observed_s=scan['observed_s'], candidates=candidates)
 
 
+def basin_best(candidates, radius=.15, yaw=math.radians(10)):
+    kept = []
+    for c in candidates:  # already sorted best first
+        if all(math.dist(c['xy_yaw'][:2], k['xy_yaw'][:2]) > radius
+               or abs(math.remainder(c['xy_yaw'][2]-k['xy_yaw'][2], math.tau)) > yaw for k in kept):
+            kept.append(c)
+    return kept
+
+
 def locate(map_path, visibility, driver, device, out):
     import rclpy
     from sensor_msgs.msg import LaserScan
@@ -159,9 +168,22 @@ def locate(map_path, visibility, driver, device, out):
         raise ValueError('새 라이다 스캔 수신 시간 초과')
     hypotheses = [c['xy_yaw'] for scan in (scans[0], scans[-1])
                   for c in map_initial_pose_candidates(scan, None, mount, saved)['candidates']]
+    from home_robot_tasks import demo_mode
+    coarse = demo_mode.start_area_hypotheses(step_m=.06, step_rad=.07)
+    if coarse:
+        # Two stages keep this ~10 s on the Jetson: a coarse start-area grid on
+        # one scan, then a fine neighbourhood of its best poses on all scans.
+        ranked = compare_rays(scans[len(scans)//2], mount, saved, coarse)['candidates'][:8]
+        hypotheses += [[c['xy_yaw'][0]+dx, c['xy_yaw'][1]+dy, c['xy_yaw'][2]+dt]
+                       for c in ranked for dx in (-.03, -.015, 0, .015, .03)
+                       for dy in (-.03, -.015, 0, .015, .03) for dt in (-.035, 0, .035)]
     # A cell can drop out of one coarse search. Score the same hypotheses on
     # independent center and end scans before choosing the navigation seed.
     results = [compare_rays(scan, mount, saved, hypotheses) for scan in (scans[0], scans[len(scans)//2], scans[-1])]
+    if coarse:
+        # The dense start-area grid creates near-twin poses in one basin; keep
+        # each basin's best so consensus still compares distinct places only.
+        results = [dict(r, candidates=basin_best(r['candidates'])) for r in results]
     pose = consensus(results, saved['resolution'])
     out.write_text(json.dumps(dict(initial_pose=pose, scans=results, map_resolution_m=saved['resolution']), allow_nan=False))
     return pose

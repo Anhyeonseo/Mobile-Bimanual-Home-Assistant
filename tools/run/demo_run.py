@@ -48,7 +48,7 @@ def stop_station():
 
 def start_station():
     say('시연 서버 시작 (시연 모드 · GPU 탐지)')
-    ssh(f'cd {RELEASE} && mkdir -p output && (HOME_ROBOT_DEMO=1 PICK_DEVICE=cuda PICK_GRASP_DEVICE=cpu '
+    ssh(f'cd {RELEASE} && mkdir -p output && (HOME_ROBOT_DEMO=1 HOME_ROBOT_WHEEL_RAW={WHEEL_RAW} PICK_DEVICE=cuda PICK_GRASP_DEVICE=cpu '
         f'PICK_WEB_PORT={PORT} setsid nohup bash tools/run/pick_kit.sh web > output/demo-server.log 2>&1 < /dev/null &)')
 
 
@@ -129,7 +129,10 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--target', default='흰 지우개')
     p.add_argument('--no-reset', action='store_true', help='skip the SWD reset (server restart only)')
+    p.add_argument('--wheel-raw', type=int, default=400, choices=(100, 200, 400),
+                   help='must not exceed the flashed limit: CRC 1234194733 -> 400, 3026452955 -> 200, older -> 100')
     a = p.parse_args()
+    WHEEL_RAW = a.wheel_raw
     stop_station()
     if not a.no_reset:
         say('STM32 리셋 · Jetson sudo 비밀번호를 입력해 주세요')

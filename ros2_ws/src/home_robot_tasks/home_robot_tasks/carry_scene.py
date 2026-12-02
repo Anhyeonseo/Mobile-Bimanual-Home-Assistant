@@ -112,6 +112,11 @@ def from_prepared_capture(prepared,profile, *, nominal_obstacles=None, obstacle_
         pose=transform@rigid(scene['support_from_payload']);size=np.asarray(scene['payload_size_m'],float)
         if size.shape!=(3,) or not np.isfinite(size).all() or np.any(size<=0):raise ValueError('invalid oriented payload envelope')
         target=SceneBox('target',pose,tuple(size),'target')
+    from . import demo_mode
+    if demo_mode.enabled():
+        centre=target.base_pose[:2,3]
+        boxes=[b for b in boxes if b.role!='obstacle'
+               or np.linalg.norm(b.base_pose[:2,3]-centre)<=demo_mode.SCENE_RADIUS_M]
     payload=BoundPayload(review['capture_id'],review['source_sha256'],profile['calibration_id'],target.base_pose,target.size_m,scene.get('payload_mesh'))
     return boxes,payload,dict(joints)
 

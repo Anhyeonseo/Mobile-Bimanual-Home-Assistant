@@ -5,7 +5,10 @@ from hashlib import sha256
 REVISION = '05b1ae603e6b1fbe57a99992db17ba85ac86e7fb'
 TOP_BOARD = (0x2492E, 2696088964)
 RISE_BOARD = (0x24930, 3399362976)
-RISE_BOARDS = ((0x2492E, 3399362976), (0x2492F, 3399362976), RISE_BOARD)
+RISE_BOARD_WHEEL_RAW200 = (0x24930, 3026452955)  # same image, wheel limit 200
+RISE_BOARD_WHEEL_RAW400 = (0x24930, 1234194733)  # same image, wheel limit 400
+RISE_BOARDS = ((0x2492E, 3399362976), (0x2492F, 3399362976), RISE_BOARD, RISE_BOARD_WHEEL_RAW200,
+               RISE_BOARD_WHEEL_RAW400)
 TOP_BOARDS = (TOP_BOARD, *RISE_BOARDS)
 # Recorded full travel; independent of the old floor-height conversion.
 # config/home_assistant/lift_geometry.measured.json: descent_encoder_delta_raw.

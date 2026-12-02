@@ -612,3 +612,28 @@ def test_demo_mode_loosens_only_when_enabled(monkeypatch):
     assert not navigation.demo_gap_ok((-.03,0.,0.), face, body, .06)
     args = SimpleNamespace(lidar_navigation=True, park_gap_target_m=.06)
     assert navigation.obstacle_stop_is_arrival(args, 'WAITING_SENSOR', pose, face, body)
+
+
+def test_wheel_raw200_board_is_same_scale_and_demo_speed_gated(monkeypatch):
+    from so101_arm_bridge.unified_commissioning import pick_board_scale
+    from home_robot_tasks import demo_mode
+    from home_robot_tasks.pick_calibration import RISE_BOARDS
+    assert pick_board_scale(0x24930, 3026452955) == pick_board_scale(0x24930, 3399362976)
+    assert pick_board_scale(0x24930, 1234194733) == pick_board_scale(0x24930, 3399362976)
+    assert (0x24930, 3026452955) in RISE_BOARDS and (0x24930, 3399362976) in RISE_BOARDS
+    monkeypatch.setenv('HOME_ROBOT_WHEEL_RAW', '200')
+    monkeypatch.delenv('HOME_ROBOT_DEMO', raising=False)
+    assert demo_mode.wheel_speed_raw(100) == 100
+    monkeypatch.setenv('HOME_ROBOT_DEMO', '1')
+    assert demo_mode.wheel_speed_raw(100) == 200
+    monkeypatch.setenv('HOME_ROBOT_WHEEL_RAW', '500')
+    with pytest.raises(ValueError):
+        demo_mode.wheel_speed_raw(100)
+
+
+def test_basin_best_keeps_one_pose_per_place():
+    from tools.run.cabinet_localization import basin_best
+    c = lambda x, y, t, e: dict(xy_yaw=[x, y, t], combined_error_m=e)
+    kept = basin_best([c(.89, -.715, 1.135, .039), c(.92, -.70, 1.17, .040),
+                       c(-.2, -2.65, 1.21, .046), c(.89, -.715, 1.6, .047)])
+    assert [k['xy_yaw'] for k in kept] == [[.89, -.715, 1.135], [-.2, -2.65, 1.21], [.89, -.715, 1.6]]

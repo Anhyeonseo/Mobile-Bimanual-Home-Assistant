@@ -55,13 +55,13 @@ def stationary_platform_is_holding(mobile, lift, board, *, fixed_base_station=Fa
     if fixed_base_station:
         # Explicit operator-fixed tabletop station. Wheel telemetry is not
         # a grasp admission condition; this owner never enables base motion.
-        return (tuple(board or ()) == (0x24930, 3399362976)
+        return (tuple(board or ()) in ((0x24930, 3399362976), (0x24930, 3026452955), (0x24930, 1234194733))
                 and mobile.boot_id == lift.boot_id and mobile.boot_id > 0
                 and mobile.state == 0 and mobile.session == 0 and mobile.reason == 0
                 and not mobile.flags & 32
                 and supported_lift_is_holding(lift)
                 and ((lift.mcu_tick_ms-lift.observed_ms) & 0xffffffff) < 200)
-    return (tuple(board or ()) == (0x24930, 3399362976)
+    return (tuple(board or ()) in ((0x24930, 3399362976), (0x24930, 3026452955), (0x24930, 1234194733))
             and mobile.boot_id == lift.boot_id and mobile.boot_id > 0
             and mobile.state == 0 and mobile.session == 0 and mobile.reason == 0
             and mobile.flags == 31
