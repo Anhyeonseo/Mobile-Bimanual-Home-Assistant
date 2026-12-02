@@ -67,3 +67,6 @@ datasets/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Cabinet SLAM map kept in this branch for presentation visualization.
+!data/cabinet-map/**
