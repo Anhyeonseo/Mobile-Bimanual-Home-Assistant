@@ -1,0 +1,15 @@
+{
+  "type": "experiment",
+  "id": "E00",
+  "parent": null,
+  "title": "3DGS object memory",
+  "question": "Can the robot find a hidden remote after someone moves the box containing it?",
+  "setup": [
+    "Capture calibrated RGB-D views of two or three opaque boxes. Use 3D Gaussian Splatting (3DGS) to reconstruct the scene.",
+    "Watch a remote go into one box, then move the box. Track containment in a 3D scene graph and keep inferred positions separate from observations.",
+    "Ask the robot which box to inspect first. Repeat with an ambiguous hand movement and mark any unseen transfer as unknown."
+  ],
+  "comparison": "Compare the last observed location, time-based confidence decay and event-triggered checks. Use the same scenes and inspection budget for each method.",
+  "metrics": ["First-choice accuracy", "Extra checks per trial"],
+  "protocol": "box-search-v1"
+}

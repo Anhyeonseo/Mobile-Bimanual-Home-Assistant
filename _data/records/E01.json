@@ -1,0 +1,12 @@
+{
+  "type": "experiment",
+  "id": "E01",
+  "parent": "E00",
+  "relation": "derived",
+  "lane": "main",
+  "title": "3DGS · DovSG 시뮬레이션 연동",
+  "status": "Initializing",
+  "layout": "freeform",
+  "goal": "DovSG 공개 코드를 MiniAloha에 통합해 시뮬레이션에서 실행",
+  "body": ""
+}

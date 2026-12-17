@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="en"><head>
+<!-- Agent contributions: see AGENTS.md on the tracker branch. Add one JSON file
+     per record to _data/records/ and run python3 -B tools/check.py.
+     The hosted map reads records.json. The embedded seed is an offline copy.
+     E01: edit the body string in _data/records/E01.json. Keep existing notes.
+     For an offline HTML copy only, the same field is in script#seed. Escape
+     less-than signs as \u003c when serializing JSON embedded in HTML. -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fb"><title>MiniAloha · Experiment map</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='8' fill='%233752db'/%3E%3Cpath d='M8 22v-9l8-5 8 5v9m-16-9 8 5 8-5M16 18v7' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--blue:#3559d8;--deep:#2447be;--ink:#182338;--text:#394965;--muted:#627089;--line:#dfe4ec;--pale:#eef3ff;--surface:#fff;--shadow:0 2px 5px #1b30520b,0 1px 2px #16295105;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f6f8fb;-webkit-font-smoothing:antialiased}
+body,button,input,textarea,select{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,textarea,select{font-size:inherit;color:inherit;line-height:inherit}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;font-weight:550;cursor:pointer;border:1px solid transparent;padding:8px 12px;border-radius:8px;text-decoration:none;transition:background .15s,border-color .15s,box-shadow .15s;white-space:nowrap}
+button:hover,a.btn:hover{background:#edf1f8}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #8dacf5;outline-offset:2px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+b,strong,h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.035em;line-height:1.25}
+[hidden]{display:none!important}
+.ghost{background:transparent;color:var(--text)}
+.outline,.btn.outline{border-color:#d9dfea;box-shadow:0 1px 2px #12204308;color:var(--text)}
+.primary,.btn.primary{background:var(--blue);color:#fff;border-color:var(--deep);box-shadow:0 1px 2px #162b6a1a,inset 0 1px #ffffff1f}
+.primary:hover,.btn.primary:hover{background:var(--deep);text-decoration:none}
+.icon{padding:8px;flex:none}
+.muted,small{color:var(--muted)}.mono{font-family:var(--mono);font-size:12px}
+.row{display:flex;align-items:center;gap:9px}.spread{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:72px;padding:0 clamp(18px,2.2vw,42px);display:flex;align-items:center;gap:clamp(16px,3vw,54px);background:white;border-bottom:1px solid var(--line);position:relative;z-index:4}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:-1px;color:#13213b;font-size:21px;font-weight:750}
+.brand svg{width:34px;height:35px}.brand:hover{text-decoration:none}
+nav{align-self:stretch;display:flex;gap:clamp(14px,2vw,32px)}
+nav button{position:relative;background:none;color:#56647b;border:0;border-radius:0;padding:0 2px;font-size:14px;gap:8px}
+nav button:hover{color:var(--blue);background:transparent}
+nav button[aria-current=true]{color:var(--blue)}
+nav button[aria-current=true]:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--blue);border-radius:4px 4px 0 0}
+.topactions{margin-left:auto;gap:12px}
+.count{font:600 11px/18px var(--mono);min-width:19px;padding:0 5px;border-radius:6px;background:#eff2f6;color:#64728b;text-align:center}
+[aria-current=true] .count{background:#eaf0ff;color:var(--blue)}
+main{height:calc(100dvh - 72px);display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,32vw,495px)}
+#graph{position:relative;isolation:isolate;overflow:hidden;background-color:#f6f8fc;background-image:radial-gradient(circle,#d4dce9 1px,transparent 1.15px);background-size:20px 20px;cursor:grab;touch-action:none}
+#graph.drag{cursor:grabbing}
+#world{position:absolute;width:0;height:0;transform-origin:0 0}
+#lines{position:absolute;overflow:visible;pointer-events:none;width:1px;height:1px}
+.node{position:absolute;top:0;left:0}
+.card{width:100%;height:100%;display:block;text-align:left;padding:0;position:relative;border:1px solid #bfd0ed;border-radius:15px;background:white;box-shadow:0 7px 20px #26416211,0 1px 3px #20417814;white-space:normal;overflow:hidden}
+.selected .card{border-color:#4e71ea;box-shadow:0 0 0 2px #4165df,0 0 0 6px #466cdf15,0 8px 20px #20437815}
+.card:hover{background:white;box-shadow:0 0 0 2px #839eef,0 6px 18px #2146901f}
+.card canvas{display:block;width:100%;height:147px;background:#101a32;pointer-events:none}
+.cardbody{display:block;padding:13px 17px 15px}
+.badge{display:inline-flex;align-items:center;gap:6px;color:#825612;font-weight:600;background:#fff5da;border-radius:20px;padding:3px 9px;font-size:12px;line-height:17px}
+.badge:before{content:"";height:6px;width:6px;border-radius:50%;background:#e99c1b}
+.badge.blue{background:#eaf0ff;color:#3653ab}.badge.blue:before{background:#446cdf}
+.badge.green{background:#ddf6ee;color:#106650}.badge.green:before{background:#11946c}
+.badge.gray{background:#eceff5;color:#55657c}.badge.gray:before{background:#79879c}
+.tag{display:inline-block;font:600 12px/1.4 var(--mono);letter-spacing:.01em;background:#eef2ff;color:#3556c7;border:1px solid #dbe4ff;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.card .small{font-size:12px;color:#67768e;font-weight:500}
+.card strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:21px;letter-spacing:-.65px;margin-top:7px;font-weight:680}
+.compact .card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:13px 15px;border-radius:12px;box-shadow:var(--shadow)}
+.compact.selected .card{border-color:#4768d8;box-shadow:0 0 0 1px #4768d8,0 0 0 5px #466cdf12,0 5px 16px #20437810}
+.compact .card:hover{border-color:#557adf}
+.compact .card>.spread{height:21px;flex:none;gap:6px}
+.compact .card .tag{font-size:11px;padding:2px 6px;max-width:85px;overflow:hidden;text-overflow:ellipsis}
+.compact .card .badge{font-size:11px;line-height:16px;padding:2px 8px;white-space:nowrap;overflow:hidden}
+.compact .card strong{font-size:17px;line-height:23px;letter-spacing:-.5px;margin:8px 0 10px;flex:none}
+.openCount{font-size:11px;color:#9d491a;white-space:nowrap}
+.facts{display:grid;gap:6px}
+.fact{display:grid;grid-template-columns:32px minmax(0,1fr);gap:7px;font-size:13px;line-height:18px;text-align:left}
+.factLabel{color:#65728b;font-size:12px;font-weight:600}
+.factValue{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-height:36px;overflow:hidden;overflow-wrap:anywhere;word-break:keep-all;font-weight:450;color:#2a3a51}
+.factValue.faint{color:#68778d}
+.node .card .spread{padding-right:32px;gap:6px}
+.node .card .spread>.row{min-width:0;overflow:hidden;gap:7px}
+.node .card .spread>.row>.small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .card .spread>.badge{max-width:115px;flex:none;overflow:hidden}.node .card .spread>.row>.tag{min-width:0;max-width:82px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis}
+.node .branch{position:absolute;z-index:1;top:12px;right:12px;width:24px;height:24px;border:0;border-radius:6px;background:#f0f4fb;color:#43597b;padding:0}
+.node.root .branch{top:161px;right:16px}
+.branch .i{width:16px;height:16px;stroke-width:2}
+.node .branch:hover,.node .branch:focus-visible{background:#dfe9ff;color:#2447be}
+.tools{position:absolute;top:23px;left:24px;right:24px;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+.tools>*,.foottools>*{pointer-events:auto}
+.float{border:1px solid #dbe2ee;background:#fff;box-shadow:var(--shadow);border-radius:10px}
+#searchbox{width:min(260px,70%);position:relative}
+#searchbox>div:first-child{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#61708a}
+#search{min-width:0;width:100%;outline:none;border:0;font-size:13px;background:transparent;padding:0}
+#searchbox:focus-within{border-color:#8ba5ed}
+kbd{font:12px/17px var(--mono);background:#f6f8fb;border:1px solid #dde4ef;border-radius:4px;padding:0 5px}
+#results{position:absolute;left:0;right:0;top:calc(100% + 8px);padding:5px;max-height:240px;overflow:auto}
+#results button{font-size:13px;justify-content:start;text-align:left;width:100%;white-space:normal;overflow-wrap:anywhere}
+.foottools{position:absolute;left:24px;right:24px;bottom:22px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;gap:8px}
+.controls{display:flex;align-items:center;padding:3px;color:#4c5e77}
+.controls button{height:32px;padding:7px}
+.controls .mono{font-size:12px;min-width:52px}
+.split{height:19px;width:1px;background:var(--line);margin:0 4px}
+#nNodes{font-size:12px;color:#5d6f87;font-weight:520;padding:3px 8px;background:#f6f8fce6;border-radius:6px}
+aside{background:#fff;min-width:0;overflow:auto;border-left:1px solid var(--line);scrollbar-width:thin;scrollbar-color:#dbe2ee transparent}
+.inner{padding:26px clamp(23px,2.1vw,36px) 20px}
+.eyebrow{text-transform:uppercase;font-size:11px;line-height:1.45;font-weight:680;color:#6b7790;letter-spacing:1.35px}
+aside h1{font-size:clamp(24px,2vw,30px);margin:10px 0 9px;overflow-wrap:anywhere}
+aside .question{font-size:15px;line-height:1.55;color:#495974}
+.subnav{height:48px;border-bottom:1px solid var(--line);padding:0 clamp(23px,2.1vw,36px);gap:24px}
+.subnav button{font-size:13px}
+.details{padding:23px clamp(23px,2.1vw,36px) 30px}
+.details h2{font-size:16px;margin-bottom:16px;letter-spacing:-.3px}
+.details p,.step{font-size:14px;color:var(--text);line-height:1.58;overflow-wrap:anywhere}
+.step{display:grid;grid-template-columns:26px 1fr;gap:12px;margin:0 0 13px}
+.num{display:grid;place-items:center;width:25px;height:25px;background:#edf2ff;font:600 12px var(--mono);color:#3c59c5;border-radius:8px}
+.rule{height:1px;background:#e7ebf2;margin:21px 0}
+.details .rule+h2{margin-bottom:10px}
+.mt{margin-top:16px}
+.metric{display:flex;align-items:center;gap:10px;color:var(--text);font-size:14px;padding:5px 0}
+.metric svg.i{color:#5270d6}
+.wide{width:100%}
+#list{height:calc(100dvh - 72px);overflow:auto;padding:40px clamp(24px,6vw,120px)}
+.sheet{max-width:1140px;margin:auto}
+.sheet h1{font-size:28px}
+.box{padding:18px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-top:13px;overflow-wrap:anywhere}
+.box p{margin-top:8px;white-space:pre-line}
+.box .row,.box .spread{flex-wrap:wrap}
+.box button{padding:4px 7px}
+.empty{text-align:center;padding:52px 16px;color:var(--muted)}
+.empty h3{font-size:17px;color:var(--ink);margin:14px 0 6px}
+.empty>svg.i{width:34px;height:34px;color:#607bcf}
+.empty p{max-width:380px;margin:0 auto 18px}
+.sheet .empty{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:18px}
+.sheet .row,.wrap{flex-wrap:wrap}
+dialog{color-scheme:only light;background-color:#fff;color:#182338;border:1px solid #dce3ef;border-radius:17px;box-shadow:0 18px 75px #15234742;width:min(440px,94vw);max-height:92dvh;padding:22px}
+dialog::backdrop{background:rgba(27,48,82,.22);backdrop-filter:blur(2px)}
+#modal,#modal form{background:#fff;color:#182338;color-scheme:only light}
+#modal h2,#modal label{color:#182338}
+#modal :is(input,textarea,select){color:#182338;background:#fff;border:1px solid #bdcadc;border-radius:8px;padding:10px}
+#modal :is(input,textarea)::placeholder{color:#697991;opacity:1}
+#modal input[type="checkbox"]{padding:0;accent-color:var(--blue)}
+#modal .check{display:flex;align-items:center;gap:4px;font-weight:500}
+#modal .contextLine{display:flex;align-items:center;gap:8px;color:#51627d;font-size:13px;margin:10px 0 17px}
+#modal .parentTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.more{margin:13px 0 0}.more summary{color:#3455bc;font-weight:550;font-size:13px;cursor:pointer}
+#modal .muted{color:#576780;font-size:13px}
+@media(max-width:540px){#modal input,#modal select{font-size:16px}#modal .actions{gap:6px}#modal .actions button{padding:8px 10px}}
+dialog h2{font-size:21px}dialog p{color:var(--text);margin:10px 0}
+label{display:block;font-weight:600;font-size:13px;min-width:0;margin-top:13px}
+label input,label textarea,label select,.sheet select,.sheet input{border:1px solid #ccd6e6;border-radius:7px;padding:8px 10px;margin-top:5px;background:white;width:100%;min-width:0;font-weight:400;font-size:14px}
+.sheet input,.sheet select{width:auto}
+select,select option{color-scheme:only light;background-color:#fff;color:#182338}
+select.filterSelect{
+ -webkit-appearance:none;appearance:none;cursor:pointer;opacity:1;
+ margin:0;padding:8px 32px 8px 11px;min-width:0;border:1px solid #bdcadc;border-radius:8px;
+ color:#182338;background-color:#fff;
+ background-image:linear-gradient(45deg,transparent 49%,#384b69 50% 71%,transparent 72%),linear-gradient(-45deg,transparent 49%,#384b69 50% 71%,transparent 72%);
+ background-size:6px 7px;background-position:right 16px center,right 10px center;background-repeat:no-repeat
+}
+select.filterSelect:is(:hover,:active,:focus){background-color:#fff;color:#182338;border-color:#6586da}
+select.filterSelect:focus-visible{outline:2px solid #5378d9;outline-offset:2px}
+@media(forced-colors:active){select.filterSelect{appearance:auto;background-image:none;padding-right:8px}}
+label textarea{resize:vertical;display:block;min-height:64px}
+label input[type=checkbox]{width:auto;padding:0;margin-right:6px}
+label small{font-weight:400}
+#fields .row{align-items:end}#fields .row label{flex:1}
+dialog .actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:20px}
+.note{font-size:13px;color:#556680;background:#f4f7fc;padding:11px 13px;border-radius:8px;margin-top:14px}
+#err{font-size:13px;color:#a12835;margin-top:10px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);color:white;background:#1a2a47;border-radius:9px;box-shadow:0 4px 15px #273d5933;max-width:95vw;width:max-content;padding:11px 17px;z-index:7}
+#sync{font-size:12px;color:#995700;display:none}
+#sync.show{display:inline-flex}
+main.full{grid-template-columns:1fr}main.full aside{display:none}
+@media(max-width:1060px){header{gap:25px}.topactions{gap:7px}.repo span,header nav .count{display:none}main{grid-template-columns:minmax(0,1fr) 365px}header nav{gap:16px}.tools{left:17px;right:17px}.foottools{left:17px;right:17px}.brand{font-size:19px}}
+@media(max-width:860px){header{height:106px;padding:0 16px;flex-wrap:wrap;gap:0;align-content:space-evenly}header nav{order:3;width:100%;height:41px;align-self:auto;justify-content:space-between}header nav button{font-size:13px;gap:6px}header nav button[aria-current=true]:after{bottom:-5px}header nav .i{width:16px}header nav .count{display:inline-block}.topactions .primary{font-size:13px;padding:7px 10px}.topactions .repo{padding:7px}.brand{font-size:18px;gap:7px}.brand svg{width:29px}main{height:auto;display:block}#graph{height:clamp(465px,61dvh,560px)}main.full #graph{height:calc(100dvh - 106px)}aside{border-left:0;border-top:1px solid var(--line)}#list{height:auto;padding:24px 17px}.tools{top:13px}.foottools{bottom:12px}.inner{padding:19px 21px 13px}.details{padding:18px 21px}.subnav{padding:0 21px}.sheet input{max-width:100%}.sheet .spread{flex-wrap:wrap}.sheet h1{font-size:23px}}
+@media(max-width:540px){.topactions{gap:5px}.topactions .primary{font-size:12px;gap:5px;padding:7px 8px}.repo{border:none!important;box-shadow:none!important}.topactions .primary .i{width:16px}.foottools{left:12px;right:12px}.tools{left:12px;right:12px}header nav{gap:8px}header nav .count{display:none}header nav button{font-size:12.5px}#searchbox{width:205px}.sheet select{max-width:100%}#nNodes{font-size:11px;padding:3px}dialog{padding:19px}.actions .btn{font-size:13px}}
+@media(max-width:370px){header nav button svg.i{display:none}.topactions .repo{display:none}.brand{font-size:16px}.controls button{padding:5px}}
+#noteBody{display:block;background:#fff;color:#182338;color-scheme:only light;border:1px solid #cad6ea;border-radius:10px;resize:vertical;padding:14px 15px;margin:10px 0 4px;line-height:1.75;width:100%;height:clamp(190px,30vh,385px);min-height:140px;font-size:15px;tab-size:2}
+#noteBody::placeholder{color:#6b7b96;opacity:1}
+#noteBody:focus{outline:2px solid #85a3f0;outline-offset:1px}
+.sharedText{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;background:#f2f6fd;max-height:200px;overflow:auto}
+#noteState{font-size:12px;line-height:1.45}
+#noteBody:focus-visible{outline-color:#5579db}
+@media(max-width:540px){#noteBody{font-size:16px}}
+#legend,.legendItem{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#legend{padding:9px 14px;color:#354762;font-size:13px;font-weight:550;line-height:20px;white-space:nowrap}
+.legendItem{gap:9px;flex-wrap:nowrap}.legendItem svg{flex:none}
+#graph{container-type:inline-size}
+@container (max-width:580px){#nNodes{display:none}#legend{font-size:12px;padding:8px 10px}.legendItem{gap:6px}.legendItem svg{width:37px}}
+@container (max-width:415px){#legend{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);padding:6px 10px}.foottools{justify-content:center}}
+@media(max-width:640px){#graph{height:clamp(575px,72dvh,650px)}}
+.numRow,.numLink,.laneSwitch{display:flex;align-items:center;gap:8px;min-width:0}
+.numRow{margin:14px 0 17px;justify-content:space-between;flex-wrap:wrap}
+.numLink{color:#65718a;gap:7px;font-weight:600}
+.numLink .tag{overflow:hidden;text-overflow:ellipsis;max-width:80px}
+#modal #newNumber{width:90px;color:#254bbe;font:600 14px/20px var(--mono);padding:7px 9px}
+.laneSwitch{padding:3px;gap:3px;background:#eef2f8;border-radius:9px}
+.laneSwitch button{font-size:13px;border:0;padding:5px 11px;background:transparent;color:#55637a;border-radius:6px}
+.laneSwitch button[aria-pressed=true]{background:#fff;color:#244dc7;box-shadow:0 1px 3px #1a346c20}
+.laneSwitch button:disabled{cursor:not-allowed}
+.tag.renumber{display:inline-flex;align-items:center;gap:5px;padding:5px 7px;max-width:155px;overflow:hidden}
+.renumber span{overflow:hidden;text-overflow:ellipsis}
+.renumber svg.i{width:13px;height:13px}
+.renumber:hover{background:#dce6ff;border-color:#91aae1}
+.inner>.spread>.row:first-child{flex-wrap:wrap;min-width:0;gap:6px}
+.inner>.spread>.row:last-child{flex-shrink:0}
+</style></head>
+<body>
+<header>
+<a class="brand" href="#map" aria-label="MiniAloha map"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="10" fill="#3659db"/><g fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 13 10-5.5L28 13v10l-10 5.5L8 23zm0 0 10 5.5L28 13M18 18.5v10"/><path d="m13 10 10 6v6" opacity=".65"/></g></svg>MiniAloha</a>
+<nav id="nav" aria-label="Workspace"></nav>
+<div class="row topactions"><a class="btn outline repo" id="repo" target="_blank" rel="noopener"></a><button class="primary" id="new"></button></div>
+</header>
+<main id="map">
+<section id="graph" aria-label="Experiment graph" tabindex="0">
+<div id="world"></div>
+<div class="tools">
+<div id="searchbox" class="float"><div><span data-icon="search"></span><input autocomplete="off" id="search" type="search" placeholder="Find experiment…" aria-label="Find experiment"><kbd>/</kbd></div><div id="results" hidden class="float"></div></div>
+<div class="row"><button id="sync" class="float"></button><button id="full" class="icon float" title="Expand map" aria-label="Expand map"></button></div>
+</div>
+<div class="foottools"><div class="controls float" id="zoom"></div><div id="legend" class="float" role="group" aria-label="실험 관계 범례"></div><span id="nNodes"></span></div>
+</section>
+<aside id="side" aria-label="Experiment details"></aside>
+</main>
+<section id="list" hidden></section>
+<dialog id="modal" aria-labelledby="modalTitle"><form id="form"><div class="spread"><h2 id="modalTitle"></h2><button type="button" class="icon ghost" id="close" title="Close" aria-label="Close"></button></div><div id="fields"></div><div role="alert" id="err"></div><div class="actions" id="actions"></div></form></dialog>
+<div id="toast" hidden role="status"></div>
+<script id="seed" type="application/json">[{"type": "experiment", "id": "E00", "parent": null, "title": "3DGS object memory", "question": "Can the robot find a hidden remote after someone moves the box containing it?", "setup": ["Capture calibrated RGB-D views of two or three opaque boxes. Use 3D Gaussian Splatting (3DGS) to reconstruct the scene.", "Watch a remote go into one box, then move the box. Track containment in a 3D scene graph and keep inferred positions separate from observations.", "Ask the robot which box to inspect first. Repeat with an ambiguous hand movement and mark any unseen transfer as unknown."], "comparison": "Compare the last observed location, time-based confidence decay and event-triggered checks. Use the same scenes and inspection budget for each method.", "metrics": ["First-choice accuracy", "Extra checks per trial"], "protocol": "box-search-v1"}, {"type": "experiment", "id": "E01", "parent": "E00", "relation": "derived", "lane": "main", "title": "3DGS · DovSG 시뮬레이션 연동", "status": "Initializing", "layout": "freeform", "goal": "DovSG 공개 코드를 MiniAloha에 통합해 시뮬레이션에서 실행", "body": ""}]</script>
+<script>
+'use strict';
+// Procedural illustration of the proposed scene. No recorded RGB-D samples.
+function drawScene(canvas) {
+  const c = canvas.getContext("2d");
+  canvas.width = 1080;
+  canvas.height = 450;
+  c.scale(3, 3);
+  c.lineCap = c.lineJoin = "round";
+  let seed = 1742;
+  const random = () => (seed = Math.imul(seed, 1664525) + 1013904223 >>> 0) / 4294967296;
+  const jitter = () => random() + random() + random() - 1.5;
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const length = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  function dot(x, y, r, color, alpha) {
+    c.globalAlpha = alpha;
+    c.fillStyle = color;
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fill();
+    c.globalAlpha = 1;
+  }
+  function path(points, fill, stroke, width = 1) {
+    c.beginPath();
+    points.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+    if (fill) { c.closePath(); c.fillStyle = fill; c.fill(); }
+    if (stroke) { c.lineWidth = width; c.strokeStyle = stroke; c.stroke(); }
+  }
+  function glow(x, y, w, h, color) {
+    c.save();
+    c.translate(x, y);
+    c.scale(w, h);
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, color);
+    g.addColorStop(1, "transparent");
+    c.fillStyle = g;
+    c.fillRect(-1, -1, 2, 2);
+    c.restore();
+  }
+  c.fillStyle = "#101a32";
+  c.fillRect(0, 0, 360, 150);
+  glow(172, 71, 205, 99, "#16365d");
+  for (let y = -78; y < 350; y += 14) {
+    path([[0, y], [360, y + 72]], null, "#96bff021", 0.45);
+    path([[0, y + 4], [360, y - 176]], null, "#96bff021", 0.45);
+  }
+  for (let i = 0; i < 530; i++)
+    dot(random() * 360, 75 + jitter() * 64, 0.15 + random() * 0.43, "#73c8ff", random() * 0.58);
+
+  // Project samples on each visible face, then add brighter splats along its rim.
+  function bin(x, y, s, [lit, side, dark, light, tint]) {
+    const top = [[-19, -22], [72, -4], [19, 22.5], [-72, 4.5]].map(
+      ([u, v]) => [x + u * s, y + v * s]
+    );
+    const foot = top.map(([u, v]) => [x + (u - x) * 0.87, y + 42 + (v - y) * 0.87]);
+    const [a, b, d, e] = top;
+    const [, B, D, E] = foot;
+    const palette = [lit, light, light, tint, "#d6faff"];
+    function edge(p, q, brightness = 1) {
+      path([p, q], null, light + "57", 2.4 * brightness);
+      path([p, q], null, light, 0.56 * brightness);
+      for (let i = 0; i < length(p, q) * 1.8; i++) {
+        const [u, v] = mix(p, q, random());
+        const spread = random() < 0.84 ? 1.2 : 5;
+        dot(u + jitter() * spread, v + jitter() * spread, 0.24 + random() * 0.53,
+          palette[Math.floor(random() * 5)], random() * 0.55 + 0.43);
+      }
+    }
+    function face(p, q, r, t, from, to, alpha) {
+      const paint = c.createLinearGradient(...p, ...r);
+      paint.addColorStop(0, from);
+      paint.addColorStop(1, to);
+      path([p, q, r, t], paint);
+      const count = length(p, q) * length(p, t) * 0.6;
+      for (let i = 0; i < count; i++) {
+        const u = random(), v = random();
+        const [px, py] = mix(mix(p, q, u), mix(t, r, u), v);
+        dot(px + jitter() * 0.85, py + jitter() * 0.85, 0.15 + random() * 0.46,
+          palette[Math.floor(random() * 4)], alpha * (0.18 + random() * 0.8));
+      }
+    }
+    glow(x, y + 44, 92, 31, "#020916");
+    glow(x, y + 19, 105, 64, lit + "5a");
+    path([a, b, d, e], "#060b19");
+    const inner = [a[0] + 3, a[1] + 31];
+    face(a, b, mix(b, d, 0.52), inner, side, "#050b1b", 0.19);
+    face(e, a, inner, mix(e, d, 0.55), dark, "#050b1b", 0.25);
+    face(e, d, D, E, side, dark, 0.88);
+    face(d, b, B, D, dark, "#090f26", 0.6);
+    for (const [p, q] of [[e, E], [d, D], [b, B], [E, D], [D, B]]) edge(p, q, 0.6);
+    for (const [p, q, r, t] of [[e, d, D, E], [d, b, B, D]]) {
+      path([p, q, mix(q, r, 0.13), mix(p, t, 0.13)], lit + "70");
+      edge(mix(p, t, 0.13), mix(q, r, 0.13), 0.52);
+    }
+    // Recessed hand grip.
+    c.save();
+    c.translate(...mix(e, d, 0.5));
+    c.transform(s, 0.2 * s, 0, 1, 0, 0);
+    path([[-11, 13.8], [11, 13.8]], null, light + "ab", 5.2);
+    path([[-11, 13], [11, 13]], null, "#08132c", 4.7);
+    c.restore();
+    for (const [i, p] of top.entries()) {
+      edge(p, top[(i + 1) % 4]);
+      glow(...p, 5, 5, light + "9a");
+      dot(...p, 1, "#effaff", 0.96);
+    }
+  }
+  bin(105, 40, 1, ["#039dfa", "#075991", "#0b244b", "#51d9ff", "#5b9aff"]);
+  bin(256, 48, 0.91, ["#9462fd", "#5234a0", "#261d58", "#bf9bff", "#f884ff"]);
+
+  // Remote, including the beveled case, navigation ring and keypad.
+  c.save();
+  c.translate(174, 117);
+  c.rotate(-0.31);
+  c.scale(1, 0.78);
+  glow(0, 6, 61, 24, "#03051a");
+  glow(0, 0, 60, 26, "#f679293e");
+  for (const [dy, color] of [[4, "#8b3414"], [2.5, "#bc4616"], [0, "#ff8426"], [-1.2, "#ffa438"]]) {
+    c.beginPath();
+    c.roundRect(-43, dy - 12, 86, 24, 6);
+    c.fillStyle = color;
+    c.fill();
+    if (dy === -1.2) { c.strokeStyle = "#ffdb8c"; c.lineWidth = 0.85; c.stroke(); }
+  }
+  for (let i = 0; i < 680; i++) {
+    const x = random() * 81 - 40.5;
+    dot(x, (random() > 0.5 ? 11 : -13) + jitter() * (random() < 0.2 ? 7 : 1.8),
+      0.18 + random() * 0.44, random() > 0.5 ? "#ffe29c" : "#ff861e", 0.82);
+  }
+  const charcoal = "#252037";
+  for (let i = 0; i < 4; i++) for (let j = -1; j <= 1; j++)
+    dot(-34 + i * 6.5, -1 + j * 6.1, 2.05, charcoal, 1);
+  for (const x of [-7, 0]) path([[x, -7], [x, 5]], null, charcoal, 3.4);
+  dot(15, -1, 8.4, charcoal, 1);
+  dot(15, -1, 4.7, "#ffb24c", 1);
+  dot(15, -1, 3.5, charcoal, 1);
+  dot(33, -6.5, 3.1, "#cf322c", 1);
+  dot(33, 4.5, 2.3, charcoal, 1);
+  c.restore();
+  for (const [x, y, color] of [[33, 135, "#ff807a"], [9, 138, "#68e5b9"], [19, 116, "#5baaff"]]) {
+    path([[19, 132], [x, y]], null, color, 1.1);
+    dot(x, y, 1.6, color, 1);
+  }
+  dot(19, 132, 1.65, "#e6edff", 1);
+}
+
+const $ = id => document.getElementById(id);
+const esc = value => String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const shapes={
+  edit:'M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4',
+  map:'M12 7v5M5 16v-4h14v4M10 2h4v5h-4zM2.5 16H8v5H2.5zM16 16h5.5v5H16z',
+  history:'M3 11a9 9 0 1 1 2.6 7.4M3 5v6h6M12 7v5l3 2',
+  issue:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 8v4.5M12 16h.01',
+  plus:'M5 12h14M12 5v14',minus:'M5 12h14',close:'m6 6 12 12m0-12L6 18',
+  search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0M15.5 15.5 21 21',
+  expand:'M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5',
+  reduce:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
+  fit:'M8 3H3v5M16 3h5v5M3 16v5h5m8 0h5v-5M7 7h10v10H7z',
+  sim:'M3 5h18v12H3zM8 21h8m-4-4v4',
+  real:'M5 8h14q2 0 2 2v8q0 2-2 2H5q-2 0-2-2v-8q0-2 2-2m7 0V4H8m0 9v2m8-2v2M1 12v4m22-4v4',
+  link:'M10 14l4-4m-4-2 3-3a4.3 4.3 0 0 1 6 6l-3 3m-2 2-3 3a4.3 4.3 0 0 1-6-6l3-3',
+  up:'M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5',
+  down:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  metric:'M4 19V5m0 14h16M8 15v-3m5 3V7m5 8v-5',
+  split:'M6 7v10M4 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0M4 20a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 16c0-5 12-1 12-9m-2-3a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+  git:'M9 21v-3.2c0-1 .2-1.5.8-2C6 15.4 4 14 4 10.6c0-1.3.4-2.4 1.2-3.2-.2-.8-.5-1.9 0-3.4 1.6 0 2.9.8 3.6 1.3a12 12 0 0 1 6.4 0c.7-.5 2-1.3 3.6-1.3.5 1.5.2 2.6 0 3.4a4.6 4.6 0 0 1 1.2 3.2c0 3.4-2 4.8-5.8 5.2.6.5.8 1 .8 2V21M9 19c-4 1.2-4-2-6-2.5',
+  doc:'M5 3h10l4 4v14H5zM14 3v5h5M8.5 12h7m-7 4h5',
+  pin:'M12 2v4m0 12v4M2 12h4m12 0h4M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0'
+};
+const icon = name => '<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+shapes[name]+'"/></svg>';
+const act = (action,body,cls='ghost',id='',title='') => `<button type="button" data-action="${action}" data-id="${esc(id)}" class="${cls}" ${title?'title="'+esc(title)+'" aria-label="'+esc(title)+'"':''}>${body}</button>`;
+const count = n=>'<span class="count">'+n+'</span>';
+const source='https://github.com/Anhyeonseo/Mobile-Bimanual-Home-Assistant';
+const hosted=location.protocol==='https:'&&location.hostname.endsWith('.github.io');
+const siteRepo=hosted?'https://github.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]:source;
+const branch='tracker';
+const storageKey='minialoha:v1:'+location.pathname.replace(/index\.html$/,'');
+const seed=JSON.parse($('seed').textContent);
+let shared=seed, drafts=[], persistent=true, synced=false, feedback;
+try{drafts=JSON.parse(localStorage.getItem(storageKey)||'[]');if(!Array.isArray(drafts))drafts=[]}catch{persistent=false}
+let experiments,runs,issues,updates,byID,visible,view='map',panel='setup',active='E01',env='',status='',filter='',drag,points=new Map(),scale=1,tx=0,ty=0;
+const validID=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(x);
+const stamp=iso=>new Date(iso).toLocaleString('en-GB',{year:'numeric',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+const fmt=x=>Number(x.toFixed(2));
+const environment=x=>x==='real'?'Hardware':'Simulation';
+const latest=(id,target)=>runs.find(r=>r.experiment===id&&r.env===target);
+const isDraft=r=>drafts.includes(r);
+const available=id=>drafts.find(r=>r.id===id)||byID.get(id);
+const badge=(s,c='')=>`<span class="badge ${c}">${esc(s)}</span>`;
+const mark=r=>isDraft(r)?act('record','Local draft','tag',r.id,'Review draft '+r.id):'';
+const label=e=>latest(e.id,'real')?badge('Hardware tested','green'):latest(e.id,'sim')?badge('Sim tested','blue'):e.status?badge(e.status,'blue'):badge('Planned');
+const currentIssue=i=>updates.find(u=>u.issue===i.id)?.status||'open';
+const openIssues=()=>issues.filter(i=>currentIssue(i)!=='verified');
+const tab=(name,body,on)=>`<button data-action="tab" data-id="${name}" aria-current="${on}">${body}</button>`;
+function toast(msg){clearTimeout(feedback);$('toast').textContent=msg;$('toast').hidden=false;feedback=setTimeout(()=>$('toast').hidden=true,3200)}
+function storeDrafts(){try{localStorage.setItem(storageKey,JSON.stringify(drafts));persistent=true}catch{persistent=false}}
+// Keep local text separate from the shared branch so edits do not overwrite remote data.
+const noteKey=storageKey+':notes';
+let notes=Object.create(null),notesSaved=true;
+try{
+ const cache=JSON.parse(localStorage.getItem(noteKey)||'{}');
+ if(cache&&typeof cache==='object')for(const [key,entry] of Object.entries(cache)){
+   if(validID(key)&&typeof entry?.body==='string'&&typeof entry.base==='string')notes[key]=entry
+ }
+}catch{notesSaved=false}
+function saveNotes(){
+ try{localStorage.setItem(noteKey,JSON.stringify(notes));notesSaved=true}catch{notesSaved=false}
+}
+function isFree(e){return e?.layout==='freeform'}
+function noteBody(e){return notes[e.id]?.body??e.body??''}
+function withNote(r){
+ if(r.type!=='experiment')return r;
+ const out=isFree(r)?{...r,body:noteBody(r)}:{...r};
+ if(numberOf(r.id)!==r.id)out.number=numberOf(r.id);else delete out.number;
+ return out
+}
+function saveNote(e,body){
+ if(body===(e.body||''))delete notes[e.id];
+ else notes[e.id]={base:notes[e.id]?.base??e.body??'',body};
+ saveNotes()
+}
+function noteState(e){
+ if(!notesSaved)return '메모리에서만 유지됨 · JSON으로 저장하세요';
+ const n=notes[e.id];
+ if(!n)return '';
+ return n.base!==(e.body||'')?'공유 메모가 변경됨 · 로컬 메모 표시 중':'이 브라우저에 저장됨'
+}
+function bodyPanel(e){
+ const changed=notes[e.id]&&notes[e.id].base!==(e.body||'');
+ return `<div class="spread"><h2 style="margin:0">실험 메모</h2>
+ <div class="row" style="gap:3px">
+ ${act('loadBody',icon('up'),'icon ghost',e.id,'JSON에서 메모 불러오기')}
+ ${act('export',icon('down')+e.id+'.json','ghost mono',e.id,'메모가 포함된 '+e.id+'.json 저장')}
+ </div></div>
+ ${changed?'<details class="more"><summary>공유 메모 확인</summary><pre class="sharedText">'+esc(e.body||'')+'</pre></details>':''}
+ <textarea id="noteBody" aria-label="실험 메모" placeholder="자유롭게 기록하세요. ‘변경:’과 ‘결과:’로 시작하는 줄은 카드에 표시됩니다." spellcheck="false"></textarea>
+ <input type="file" hidden id="bodyFile" accept=".json,application/json">
+ <small id="noteState" role="status">${esc(noteState(e))}</small>
+ <div class="row mt wrap">${act('addRun',icon('plus')+'Log run','primary',e.id)}${act('branch',icon('split')+'Branch','outline',e.id)}${e.parent?act('select','← '+numberOf(e.parent),'ghost',e.parent):''}</div>`
+}
+function readBody(e,text){
+ const r=JSON.parse(text);
+ if(r.type!=='experiment'||r.id!==e.id||r.parent!==e.parent||typeof r.body!=='string')throw Error('Wrong record');
+ return r.body
+}
+function bindNotes(e){
+ const box=$('noteBody');
+ box.value=noteBody(e);
+ box.oninput=()=>{
+   saveNote(e,box.value);$('noteState').textContent=noteState(e);
+   const facts=$('facts-'+e.id);if(facts)facts.innerHTML=summaryMarkup(e)
+ };
+ $('bodyFile').onchange=async ev=>{
+   const input=ev.target,file=input.files?.[0];if(!file)return;
+   input.value='';
+   try{
+     const body=readBody(e,await file.text());
+     if(active!==e.id||$('noteBody')!==box)return;
+     const apply=()=>{box.value=body;box.oninput();toast('메모를 불러왔습니다.')};
+     if(box.value&&box.value!==body){
+       dialog('메모를 바꿀까요?', '<p>현재 메모를 선택한 파일의 메모로 교체합니다.</p>',act('cancel','취소','outline')+'<button class="primary" type="submit">교체</button>',()=>{$('modal').close();apply()});
+     }else apply()
+   }catch{toast(e.id+'.json 파일을 확인하세요.')}
+ }
+}
+function renameOldDraft(){
+ // In the earlier single-node version, E01 could already be a browser-only draft.
+ const former=drafts.find(x=>x.type==='experiment'&&x.id==='E01'&&x.layout!=='freeform');
+ if(!former||!seed.some(x=>x.id==='E01'&&x.layout==='freeform'))return;
+ let n=2;
+ const ids=new Set([...seed,...drafts].map(x=>x.id));
+ while(ids.has('E'+String(n).padStart(2,'0')))n++;
+ const to='E'+String(n).padStart(2,'0');
+ former.id=to;
+ for(const x of drafts)for(const field of ['parent','experiment'])if(x[field]==='E01')x[field]=to;
+ storeDrafts();toast('기존 E01 초안은 '+to+'에 보관했습니다.')
+}
+
+// The saved child stays small. Resolve the parent's plan only for display.
+function setupFor(e){
+ if(isFree(e))return e;
+ const plan={...e};let parent=e.parent;
+ while(parent){
+   const p=byID.get(parent);
+   if(isFree(p))return {...plan,layout:'freeform'};
+   for(const field of ['setup','question','comparison','protocol','metrics'])if(plan[field]===undefined)plan[field]=p[field];
+   parent=p.parent
+ }
+ return plan
+}
+function prepare(data,local=drafts){
+ const ids=new Map();
+ for(const x of data){
+   if(!x||!validID(x.id)||ids.has(x.id)||!['experiment','issue','update','run'].includes(x.type))throw Error('Duplicate or invalid record ID.');
+   ids.set(x.id,x)
+ }
+ if(!ids.has('E00')||ids.get('E00').type!=='experiment')throw Error('Missing E00');
+ for(const x of data){
+   if(x.type==='experiment'){
+     if('relation' in x&&(!x.parent||typeof x.relation!=='string'||!Object.hasOwn(relations,x.relation)))throw Error('Unknown relationship');
+     const root=x.id==='E00';
+     if(!x.title||root!==(x.parent===null))throw Error('Incomplete setup');
+     if(('layout' in x&&(root||!isFree(x)))||('body' in x&&typeof x.body!=='string')||['goal','status'].some(k=>k in x&&(typeof x[k]!=='string'||!x[k].trim())))throw Error('Invalid notes or status');
+     for(const key of ['question','comparison','protocol','setup','metrics']){
+       if(!root&&!(key in x))continue;
+       const v=x[key];
+       if((key==='setup'||key==='metrics')?(!Array.isArray(v)||!v.length||v.some(t=>typeof t!=='string'||!t.trim())):(typeof v!=='string'||!v.trim()))throw Error('Invalid setup field: '+key);
+     }
+     let p=x,seen=new Set();
+     while(p.parent!==null){
+       if(seen.has(p.id)||ids.get(p.parent)?.type!=='experiment')throw Error('Invalid lineage');
+       seen.add(p.id);p=ids.get(p.parent)
+     }
+   }else{
+     if(ids.get(x.experiment)?.type!=='experiment'||(!(local.includes(x)&&x.commit===undefined)&&!/^[a-f0-9]{40}$/.test(x.commit))||!Number.isFinite(Date.parse(x.at)))throw Error('Invalid experiment, timestamp or revision');
+     if(x.type==='run'){
+       if(!['real','sim'].includes(x.env)||(x.env==='real'&&!x.operator))throw Error('Invalid run');
+       if('result' in x){
+         if(typeof x.result!=='string'||!x.result.trim()||['protocol','successes','trials','checks'].some(k=>k in x))throw Error('Invalid text result');
+       }else if(!x.protocol||![x.successes,x.trials].every(Number.isSafeInteger)||x.trials<1||x.successes<0||x.successes>x.trials||(x.checks!==undefined&&(!Number.isSafeInteger(x.checks)||x.checks<0)))throw Error('Invalid run');
+     }
+     if(x.type==='issue'&&!x.title)throw Error('Missing symptom');
+     if(x.type==='update'&&(ids.get(x.issue)?.type!=='issue'||ids.get(x.issue).experiment!==x.experiment||!['open','verified','retest'].includes(x.status)||!x.note))throw Error('Invalid issue update');
+   }
+ }
+ indexNumbers(data.filter(e=>e.type==='experiment').sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true})),new Set(local));
+ byID=ids;const group=t=>data.filter(r=>r.type===t).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)||b.id.localeCompare(a.id));
+ experiments=group('experiment').sort((a,b)=>a.id.localeCompare(b.id));runs=group('run');issues=group('issue');updates=group('update')
+}
+function updateData(data){
+ const same=(a,b)=>Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>JSON.stringify(a[k])===JSON.stringify(b[k]));
+ const rest=drafts.filter(d=>!data.some(x=>x.id===d.id&&same(x,d)));
+ prepare([...data,...rest],rest);shared=data;drafts=rest;storeDrafts();
+ for(const x of data){
+   if(isFree(x)&&notes[x.id]?.body===x.body){delete notes[x.id];saveNotes()}
+   if(x.type==='experiment'&&localNumbers[x.id]===(x.number??x.id)){delete localNumbers[x.id];persistNumbers()}
+ }
+}
+function urlState(){
+ const hash=location.hash.slice(1).split('/');
+ view=['history','issues'].includes(hash[0])?hash[0]:'map';
+ active=byID.get(hash[1])?.type==='experiment'?hash[1]:byID.get(active)?.type==='experiment'?active:'E00';
+ panel=['runs','bugs'].includes(hash[2])?hash[2]:'setup';env=['sim','real'].includes(hash[3])?hash[3]:'';
+ status='';filter=''
+}
+function route(path,recenter=false){
+ const old=active,was=view;
+ if(location.hash!=='#'+path){try{history.pushState(null,'','#'+path)}catch{location.hash=path}}
+ urlState();draw(recenter||was!==view||old!==active)
+}
+function focusNode(id,tab='setup',target='',center=false){
+ route('map/'+id+'/'+tab+(target?'/'+target:''),center);
+ if($('map').classList.contains('full')&&tab!=='setup')toggleFull();
+ if(innerWidth<=860&&!$('map').classList.contains('full'))$('side').scrollIntoView({block:'start',behavior:'smooth'})
+}
+function draw(center=false){
+ $('nav').innerHTML=tab('map',icon('map')+'Experiment map',view==='map')+tab('history',icon('history')+'Run history '+count(runs.length),view==='history')+tab('issues',icon('issue')+'Issues '+count(openIssues().length),view==='issues');
+ $('map').hidden=view!=='map';$('list').hidden=view==='map';
+ $('sync').classList.toggle('show',!!drafts.length||synced==='error');
+ $('sync').textContent=synced==='error'?'Sync failed':drafts.length+' draft'+(drafts.length===1?'':'s');
+ if(view==='map'){$('list').innerHTML='';graph();inspector();if(center)fit('auto');$('side').scrollTop=0}
+ else {$('side').innerHTML='';drawList()}
+}
+// Card text is a short view of a run or of explicitly labelled lines in the notes.
+// Untagged notes stay in the inspector.
+function summaryFor(e){
+ const recent=runs.find(r=>r.experiment===e.id);
+ let change='',result='';
+ if(isFree(e)){
+   for(const line of noteBody(e).split(/\r?\n/)){
+     const parts=line.match(/^\s*(?:[-*]\s*)?(변경(?:\s*사항)?|변동(?:\s*사항)?|changes?|(?:실험\s*)?결과|results?)\s*[:：]\s*(.+?)\s*$/i);
+     if(parts){if(/결과|result/i.test(parts[1]))result=parts[2];else change=parts[2]}
+   }
+ }
+ if(recent){
+   change=recent.change||change;
+   const outcome=recent.result||recent.successes+'/'+recent.trials+' ('+fmt(100*recent.successes/recent.trials)+'%)';
+   result=(recent.env==='real'?'실기':'시뮬')+' · '+outcome
+ }
+ const target=!change&&(e.goal||e.question);
+ return {key:target?'목표':'변경',change:change||target||'',result}
+}
+function summaryMarkup(e){
+ const {key,change,result}=summaryFor(e);
+ const row=(name,text,empty)=>`<span class="fact"><span class="factLabel">${name}</span><span class="factValue${text?'':' faint'}" title="${esc(text)}">${esc(text||empty)}</span></span>`;
+ return row(key,change,'—')+row('결과',result,'기록 없음')
+}
+// Keep line styling and the fixed legend together. More relations can be added here.
+const relations={
+ derived:{name:'실험 분기',from:'기준 실험',to:'파생 실험',color:'#365fc6',dash:''}
+};
+function marker(kind,prefix){
+ const r=relations[kind];
+ return `<marker id="${prefix}-${kind}" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L11 6L1 11L3.4 6Z" fill="${r.color}" stroke="none"/></marker>`
+}
+function arrow(kind,prefix,shape){
+ const r=relations[kind];
+ return `<path data-relation="${kind}" stroke="${r.color}" stroke-width="2.5" fill="none" stroke-linecap="round" ${r.dash?'stroke-dasharray="'+r.dash+'"':''} marker-end="url(#${prefix}-${kind})" d="${shape}"/>`
+}
+function drawLegend(){
+ $('legend').innerHTML=Object.entries(relations).map(([kind,r])=>
+   `<span class="legendItem" title="${r.name}"><span>${r.from}</span><svg viewBox="0 0 50 16" width="50" height="16" aria-hidden="true"><defs>${marker(kind,'key')}</defs>${arrow(kind,'key','M2 8H48')}</svg><span>${r.to}</span></span>`
+ ).join('')
+}
+function connection(parent,child,kind,vertical){
+ if(vertical){
+   const x0=parent.x+parent.w/2,x1=child.x+child.w/2,y0=parent.y+parent.h+3,y1=child.y-8,m=(y0+y1)/2;
+   return arrow(kind,'edge',`M${x0} ${y0} C${x0} ${m} ${x1} ${m} ${x1} ${y1}`)
+ }
+ const start=parent.x+parent.w+3,end=child.x-8,mid=(start+end)/2;
+ return arrow(kind,'edge',`M${start} ${parent.cy} C${mid} ${parent.cy} ${mid} ${child.cy} ${end} ${child.cy}`)
+}
+const rootSize={w:362,h:244},branchSize={w:286,h:164};
+function graph(){
+ const children=new Map(experiments.map(e=>[e.id,[]]));
+ for(const e of experiments)if(e.parent)children.get(e.parent).push(e);
+ for(const list of children.values())list.sort((a,b)=>Number(lanes.get(a.id)==='side')-Number(lanes.get(b.id)==='side')||a.id.localeCompare(b.id,undefined,{numeric:true}));
+ const vertical=$('graph').clientWidth<620;
+ points.clear();
+ // Each subtree starts on its parent's line. Reserve the first row for the main sequence.
+ let nextRow=1;
+ function tree(e,level,row=0){
+   const {w,h}=e.parent?branchSize:rootSize;
+   const center=vertical?rootSize.w/2+row*(branchSize.w+56):rootSize.h/2+row*(branchSize.h+34);
+   const x=vertical?center-w/2:level,y=vertical?level:center-h/2;
+   points.set(e.id,{x,y,w,h,cy:y+h/2});
+   children.get(e.id).forEach((c,i)=>{
+     const sameLine=lanes.get(c.id)==='main'||(lanes.get(e.id)==='side'&&i===0);
+     tree(c,level+(vertical?h+54:w+84),sameLine?row:nextRow++)
+   })
+ }
+ tree(byID.get('E00'),0);
+ let paths='<defs>'+Object.keys(relations).map(k=>marker(k,'edge')).join('')+'</defs>',cards='';
+ for(const e of experiments){
+   const box=points.get(e.id),{x,y,w,h}=box,p=points.get(e.parent);
+   const kind=e.relation||'derived';
+   if(p)paths+=connection(p,box,kind,vertical);
+   const open=openIssues().filter(i=>i.experiment===e.id).length;
+   const issuesText=open?'<span class="openCount">이슈 '+open+'</span>':'';
+   const top=`<span class="spread"><span class="row"><span class="tag" title="${esc(numberOf(e.id))}">${esc(numberOf(e.id))}</span>${isDraft(e)?'<span class="small">초안</span>':e.parent?'':'<span class="small">Root experiment</span>'}${issuesText}</span>${e.parent&&runs.some(r=>r.experiment===e.id)?'':label(e)}</span>`;
+   const card=e.parent
+      ? `${top}<strong title="${esc(e.title)}">${esc(e.title)}</strong><span class="facts" id="facts-${e.id}">${summaryMarkup(e)}</span>`
+      : `<canvas aria-label="Concept illustration of the setup"></canvas><span class="cardbody">${top}<strong>${esc(e.title)}</strong></span>`;
+   cards+=`<div class="node ${e.parent?'compact':'root'} ${active===e.id?'selected':''}" style="width:${w}px;height:${h}px;transform:translate(${x}px,${y}px)"><button data-action="select" data-id="${e.id}" ${p?'aria-describedby="parent-'+e.id+'"':''} class="card" aria-pressed="${active===e.id}">${card}</button>${p?'<span hidden id="parent-'+e.id+'">'+esc(numberOf(e.parent))+'에서 파생된 실험</span>':''}${act('branch',icon('plus'),'branch',e.id,numberOf(e.id)+'에서 실험 분기')}</div>`
+ }
+ $('world').innerHTML='<svg id="lines" aria-hidden="true" fill="none" stroke-width="1.7">'+paths+'</svg>'+cards;
+ const canvas=$('world').querySelectorAll('canvas')[0];
+ if(canvas){
+   if(!graph.sample){graph.sample=document.createElement('canvas');drawScene(graph.sample)}
+   canvas.width=724;canvas.height=294;canvas.getContext('2d').drawImage(graph.sample,0,0,724,294)
+ }
+ $('nNodes').textContent=experiments.length+' experiment'+(experiments.length!==1?'s':'');
+ transform()
+}
+function transform(){
+ $('world').style.transform=`translate(${tx}px,${ty}px) scale(${scale})`;
+ $('graph').style.backgroundPosition=tx+'px '+ty+'px';
+ $('pct').textContent=Math.round(scale*100)+'%'
+}
+function fit(all){
+ const w=$('graph').clientWidth,h=$('graph').clientHeight;if(!w||!h)return;
+ const pts=all?[...points.values()]:[points.get(active)];
+ const left=Math.min(...pts.map(p=>p.x)),top=Math.min(...pts.map(p=>p.y));
+ const width=Math.max(...pts.map(p=>p.x+p.w))-left;
+ const height=Math.max(...pts.map(p=>p.y+p.h))-top;
+ const bottom=w<=415?106:72,topPad=w<=415?68:80;
+ const k=Math.min(1,(w-34)/width,Math.max(1,h-topPad-bottom)/height);
+ if(all==='auto'&&k<.74){
+   const a=points.get(active),p=points.get(byID.get(active).parent);
+   if(p){
+     const width2=a.x+a.w-p.x,height2=Math.max(a.y+a.h,p.y+p.h)-Math.min(a.y,p.y);
+     const pair=Math.min(1,(w-34)/width2,(h-topPad-bottom)/height2);
+     if(pair>=.74){
+       scale=pair;tx=(w-width2*scale)/2-p.x*scale;
+       ty=(h+topPad-bottom-height2*scale)/2-Math.min(a.y,p.y)*scale;transform();return
+     }
+   }
+   return fit(false);
+ }
+ scale=Math.max(.01,k);
+ tx=(w-width*scale)/2-left*scale;ty=(h+topPad-bottom-height*scale)/2-top*scale;transform()
+}
+function zoom(k,x=$('graph').clientWidth/2,y=$('graph').clientHeight/2){
+ const s=Math.max(.1,Math.min(2.6,k));tx=x-(x-tx)*s/scale;ty=y-(y-ty)*s/scale;scale=s;transform()
+}
+function toggleFull(){
+ const on=$('map').classList.toggle('full');$('full').innerHTML=icon(on?'reduce':'expand');
+ $('full').title=on?'Show details':'Expand map';$('full').setAttribute('aria-label',$('full').title);graph();fit(on?true:'auto')
+}
+function inspector(){
+ const record=byID.get(active),e=setupFor(record),rr=runs.filter(x=>x.experiment===active),ii=issues.filter(x=>x.experiment===active);
+ const actions=act('copy',icon('link'),'ghost icon',e.id,'Copy link to this view')+(isFree(e)?'':act('export',icon('down'),'ghost icon',e.id,'Download setup JSON'));
+ $('side').innerHTML=`<div class="inner"><div class="spread"><div class="row">${act('renumber','<span>'+esc(numberOf(e.id))+'</span>'+icon('edit'),'tag renumber',e.id,'실험 번호 수정 · '+numberOf(e.id))}${label(e)}${mark(record)}</div><div class="row" style="gap:1px">${actions}</div></div><h1>${esc(e.title)}</h1>${e.goal||e.question?'<p class="question">'+esc(e.goal||e.question)+'</p>':''}</div>
+ <nav class="subnav" aria-label="Experiment">${tab('setup',isFree(e)?'Notes':'Setup',panel==='setup')+tab('runs','Runs '+count(rr.length),panel==='runs')+tab('bugs','Issues '+count(ii.length),panel==='bugs')}</nav>
+ <div class="details">${panel==='setup'?isFree(e)?bodyPanel(e):`
+ <h2>Experimental setup</h2>
+ ${e.parent&&!record.setup?'<div class="row" style="margin:-6px 0 16px"><small>Inherited from</small>'+act('select',numberOf(e.parent),'tag',e.parent)+'</div>':''}
+ ${e.setup.map((s,n)=>'<div class="step"><div class="num">'+(n+1)+'</div><span>'+esc(s)+'</span></div>').join('')}
+ <div class="rule"></div><h2>Comparison</h2><p>${esc(e.comparison)}</p>
+ <div class="rule"></div><h2>Evaluation metrics</h2>
+ ${e.metrics.map(m=>'<div class="metric">'+icon('metric')+esc(m)+'</div>').join('')}
+ <div class="spread mt"><span class="muted">Protocol</span><span class="mono">${esc(e.protocol)}</span></div>
+ <div class="row mt wrap">${act('addRun',icon('plus')+'Log run','primary',active)}${act('branch',icon('split')+'Branch','outline',active)}${e.parent?act('select','← '+numberOf(e.parent),'ghost',e.parent):''}</div>`
+ :panel==='runs'? `<div class="spread"><div class="row wrap">${envSelect()}${act('addRun',icon('plus')+'Log run','primary',active)}</div></div>${collection(rr.filter(x=>!env||x.env===env),true)}`
+ :act('addIssue',icon('plus')+'Report issue','outline',active)+collection(ii,false)}
+ </div>`;
+ if(panel==='setup'&&isFree(e))bindNotes(e);
+ if($('env'))$('env').onchange=ev=>route('map/'+active+'/runs/'+ev.target.value)
+}
+const commitLink=r=>!r.commit?act('record','Link commit','ghost',r.id):`<a class="mono" target="_blank" rel="noopener" href="${source}/commit/${r.commit}" title="${r.commit}">${esc(r.commit.slice(0,8))} ↗</a>`;
+function collection(items,run,filtered=false){
+ if(!items.length)return `<div class="empty">${icon(run?env||'history':'issue')}<h3>${filtered?'No matches':run?'No '+(env?environment(env).toLowerCase()+' ':'')+'runs yet':'No issues recorded'}</h3><p>${filtered?'Try another filter.':run?'Log the outcome after a test.':'Describe the problem in one line.'}</p></div>`;
+ return items.map(r=>{
+ const related=updates.filter(u=>u.issue===r.id),state=currentIssue(r);
+ return `<article class="box"><div class="spread"><div class="row">${act('select',numberOf(r.experiment),'tag',r.experiment)}${run?badge(environment(r.env),r.env==='sim'?'blue':'green'):badge(state,state==='verified'?'green':state==='retest'?'blue':'')}${mark(r)}</div><small>${esc(stamp(r.at))}</small></div>
+ <p><b>${esc(run?r.method||byID.get(r.experiment).title:r.title)}</b></p>
+ ${run&&r.result?(r.change?'<p>'+esc(r.change)+'</p>':'')+'<p>'+esc(r.result)+'</p>'+(r.operator?'<p class="mono">'+esc(r.operator)+'</p>':''):run?`${r.change?'<p>'+esc(r.change)+'</p>':''}<p><b>${r.successes}/${r.trials}</b> first choices correct (${fmt(100*r.successes/r.trials)}%)${r.checks===undefined?'':'<br><b>'+fmt(r.checks/r.trials)+'</b> extra checks per trial'}</p><p class="mono">${esc(r.protocol)}${r.config?' · '+esc(r.config):''}${r.operator?' · '+esc(r.operator):''}</p>`:''}
+ ${r.note?'<p>'+esc(r.note)+'</p>':''}
+ <div class="spread mt">${commitLink(r)}<span class="row">${act('export',icon('down'),'icon ghost',r.id,'Download record')}${run?'':act('update','Update issue','outline',r.id)}</span></div>
+ ${run?'':related.map(u=>`<div class="note"><div class="spread"><b>${esc(u.status)}</b>${commitLink(u)}${mark(u)}</div>${esc(u.note)}<br><small>${esc(stamp(u.at))}</small></div>`).join('')}
+ </article>`
+ }).join('')
+}
+function options(pairs,v){return pairs.map(([a,b])=>`<option value="${esc(a)}" ${a===v?'selected':''}>${esc(b)}</option>`).join('')}
+const envSelect=()=>`<select class="filterSelect" aria-label="Environment" id="env">${options([['','All environments'],['sim','Simulation'],['real','Hardware']],env)}</select>`;
+function drawList(){
+ const run=view==='history';
+ $('list').innerHTML=`<div class="sheet"><div class="spread"><h1>${run?'Run history':'Issues'}</h1>${act(run?'addRun':'addIssue',icon('plus')+(run?'Log run':'Report issue'),'primary',active)}</div>
+ <div class="row mt"><input type="search" id="find" placeholder="Filter by ID, title or commit…" aria-label="Filter records" value="${esc(filter)}">${run?envSelect():`<select class="filterSelect" id="state" aria-label="Issue status">${options([['','All statuses'],['open','Open'],['retest','Retest'],['verified','Verified']],status)}</select>`}${act('all',icon('down')+'Export JSON','outline')}</div><div id="entries"></div></div>`;
+ function render(){
+   const items=(run?runs:issues).filter(r=>run?(!env||r.env===env):(!status||currentIssue(r)===status)).filter(r=>[...Object.values(r),numberOf(r.experiment),byID.get(r.experiment).title,...updates.filter(u=>u.issue===r.id).map(u=>u.commit)].join(' ').toLowerCase().includes(filter.toLowerCase()));
+   $('entries').innerHTML=collection(items,run,!!(filter||status||env))
+ }
+ $('find').oninput=ev=>{filter=ev.target.value;render()};
+ $(run?'env':'state').onchange=ev=>{if(run)env=ev.target.value;else status=ev.target.value;render()};render()
+}
+function search(){
+ const q=$('search').value.toLowerCase().trim();
+ const hits=experiments.filter(e=>[numberOf(e.id),e.title,e.goal,setupFor(e).question,setupFor(e).protocol,summaryFor(e).change,summaryFor(e).result].join(' ').toLowerCase().includes(q));
+ $('results').hidden=false;
+ $('results').innerHTML=hits.map(e=>act('match','<span class="tag">'+esc(numberOf(e.id))+'</span>'+esc(e.title),'ghost',e.id)).join('')||'<div style="padding:10px">No matching experiment</div>'
+}
+function download(data,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)
+}
+function dialog(title,fields,actions,submit){
+ $('modalTitle').textContent=title;$('fields').innerHTML=fields;$('actions').innerHTML=actions;$('err').textContent='';
+ $('form').onsubmit=ev=>{
+   ev.preventDefault();$('err').textContent='';const values=Object.fromEntries(new FormData(ev.currentTarget));
+   for(const k in values)values[k]=values[k].trim();
+   try{if(submit)submit(values)}catch(e){$('err').textContent=e.message}
+ };
+ if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0
+}
+const field=(name,label,placeholder='',attrs='',required=true)=>`<label>${label}<input name="${name}" ${required?'required':''} placeholder="${esc(placeholder)}" ${attrs}></label>`;
+const choose=(name,label,arr,value)=>`<label>${label}<select name="${name}">${options(arr,value)}</select></label>`;
+const optional=(name,label,placeholder='',attrs='')=>field(name,label,placeholder,attrs,false);
+const optionalCommit=()=>optional('commit','Tested commit','Full Git SHA','maxlength="40" autocomplete="off"');
+const more=body=>'<details class="more"><summary>More details</summary>'+body+'</details>';
+const contextLine=e=>`<div class="contextLine"><span class="tag">${esc(numberOf(e.id))}</span><span class="parentTitle">${esc(e.title)}</span></div>`;
+// The visible number may change. IDs remain stable for parentage, URLs, notes and runs.
+const numbersKey=storageKey+':numbers';
+let localNumbers=Object.create(null),numbers=new Map(),lanes=new Map();
+try{
+ const saved=JSON.parse(localStorage.getItem(numbersKey)||'{}');
+ for(const [id,value] of Object.entries(saved))if(validID(id)&&validID(value))localNumbers[id]=value
+}catch{}
+function numberOf(id){return numbers.get(id)||id}
+function lowerNumber(s){return s.toLowerCase()}
+function persistNumbers(){
+ try{localStorage.setItem(numbersKey,JSON.stringify(localNumbers));return true}catch{return false}
+}
+function indexNumbers(data,local){
+ const values=new Map(),labels=new Set(),children=new Map(),paths=new Map();
+ for(const e of data){
+   const code=e.number??e.id;
+   if(!validID(code))throw Error('실험 번호가 잘못되었습니다.');
+   if(!local.has(e)){
+     if(labels.has(lowerNumber(code)))throw Error('공유 실험 번호가 중복되었습니다.');
+     labels.add(lowerNumber(code))
+   }
+   if('lane' in e&&(!['main','side'].includes(e.lane)||(!e.parent&&e.lane!=='main')))throw Error('Invalid lane');
+   values.set(e.id,code);
+   if(!children.has(e.parent))children.set(e.parent,[]);
+   children.get(e.parent).push(e)
+ }
+ // Reapply offline edits only if their final values still form a unique set.
+ let edits=new Map(data.filter(e=>localNumbers[e.id]).map(e=>[e.id,localNumbers[e.id]]));
+ for(let pass=0;pass<=data.length;pass++){
+   const seen=new Map();let conflict=false;
+   for(const [key,code] of values){
+     const v=lowerNumber(edits.get(key)||code);
+     if(seen.has(v)){edits.delete(seen.get(v));edits.delete(key);conflict=true}
+     seen.set(v,key)
+   }
+   if(!conflict||!edits.size)break
+ }
+ for(const [key,code] of edits)values.set(key,code);
+ if(new Set([...values.values()].map(lowerNumber)).size!==values.size)throw Error('실험 번호가 중복되었습니다.')
+ function visit(id,main){
+   paths.set(id,main?'main':'side');
+   const kids=children.get(id)||[],explicit=kids.filter(c=>c.lane==='main');
+   if(explicit.length>1||(!main&&explicit.length))throw Error('메인 실험은 한 갈래만 이어질 수 있습니다.');
+   const continuation=main&&(explicit[0]||kids.find(c=>!c.lane&&/^E\d+$/i.test(c.id)));
+   for(const child of kids)visit(child.id,child===continuation)
+ }
+ visit('E00',true);
+ numbers=values;lanes=paths
+}
+function canContinue(parent){
+ return lanes.get(parent)==='main'&&!experiments.some(e=>e.parent===parent&&lanes.get(e.id)==='main')
+}
+function letters(n){
+ let suffix='';
+ while(n>0){--n;suffix=String.fromCharCode(97+n%26)+suffix;n=Math.floor(n/26)}
+ return suffix
+}
+function nextExperiment(parent,lane=canContinue(parent)?'main':'side'){
+ const base=numberOf(parent),taken=new Set([...numbers.values()].map(lowerNumber));
+ if(lane==='main'){
+   const m=base.match(/^(.*?)(\d+)$/);
+   const prefix=m?m[1]:'E',width=m?Math.max(2,m[2].length):2;
+   let n=m?BigInt(m[2]):BigInt(experiments.filter(e=>lanes.get(e.id)==='main').length-1);
+   for(;;){
+     const code=prefix+String(++n).padStart(width,'0');
+     if(code.length>64)break;
+     if(!taken.has(lowerNumber(code)))return code
+   }
+ }
+ for(let i=1;;i++){
+   const suffix=letters(i),code=base.slice(0,64-suffix.length)+suffix;
+   if(!taken.has(lowerNumber(code)))return code
+ }
+}
+function checkedNumber(value,except){
+ let code=String(value??'').trim();
+ if(/^\d+$/.test(code))code='E'+code.padStart(2,'0');
+ if(!validID(code))throw Error('영문 또는 숫자로 시작하고 영문, 숫자, 하이픈, 밑줄만 사용하세요.');
+ if([...numbers].some(([key,v])=>key!==except&&lowerNumber(v)===lowerNumber(code)))throw Error(code+' 번호는 이미 사용 중입니다.');
+ return code
+}
+function editNumber(id){
+ const record=byID.get(id),current=numberOf(id);
+ dialog('실험 번호 수정','<p>'+esc(record.title)+'</p><label>실험 번호<input name="number" value="'+esc(current)+'" maxlength="64" autocomplete="off" required autofocus></label><small>기존 연결과 기록은 유지됩니다. 저장 파일은 '+esc(id)+'.json입니다.</small>',
+   act('cancel','취소','outline')+'<button class="primary" type="submit">저장</button>',d=>{
+     const code=checkedNumber(d.number,id);
+     if(isDraft(record)){
+       if(code===id)delete record.number;else record.number=code;
+       delete localNumbers[id];storeDrafts()
+     }else if(code===(record.number||id))delete localNumbers[id];
+     else localNumbers[id]=code;
+     const ok=persistNumbers();
+     numbers.set(id,code);
+     $('modal').close();draw();toast(ok&&persistent?'실험 번호 저장됨 · 이 브라우저':'저장 공간 부족 · JSON을 내려받으세요.')
+   })
+}
+function numberControls(parent,lane){
+ const toggle=type=>`<button type="button" data-action="chooseLane" data-id="${type}" aria-pressed="${lane===type}" ${type==='main'&&!canContinue(parent)?'disabled title="이 위치에서는 옆 분기만 만들 수 있어요."':''}>${type==='main'?'메인':'옆 분기'}</button>`;
+ return `<div class="numRow"><div class="laneSwitch" role="group" aria-label="분기 위치">${toggle('main')}${toggle('side')}</div>
+ <span class="numLink"><span class="tag">${esc(numberOf(parent))}</span> → <input aria-label="실험 번호" id="newNumber" name="number" maxlength="64" autocomplete="off" spellcheck="false" value="${esc(nextExperiment(parent,lane))}"></span></div>`
+}
+let chooseLane=null;
+function editor(type,id){
+ const e=byID.get(id),isExp=type==='experiment',isRun=type==='run',isIssue=type==='issue';
+ let lane=isExp&&canContinue(id)?'main':'side';
+ const target=type==='update'?byID.get(e.experiment):e;
+ const picker=experiments.length>1&&(view!=='map'||id!==active)&&type!=='update'&&!isExp;
+ const caption=isExp?'New experiment':isRun?'Log run':isIssue?'Report issue':'Update issue';
+ let fields=isExp?'<div id="numberControls">'+numberControls(id,lane)+'</div>':picker?choose('experiment','Experiment',experiments.map(x=>[x.id,numberOf(x.id)+' · '+x.title]),id):contextLine(target);
+ if(isExp){
+   fields+=field('title','Title','e.g. Add a wrist camera','maxlength="80" autofocus');
+ }else if(isRun){
+   fields+=choose('env','Environment',[['sim','Simulation'],['real','Hardware']],env||'sim')+
+     '<div id="resultFields"></div>'+
+     '<div id="operator" hidden>'+field('operator','Operator alias','e.g. J1','maxlength="40"')+
+     '<label class="check"><input type="checkbox" name="confirm">I confirm these hardware trials took place.</label></div>'+
+     more(optionalCommit()+'<div id="runOptions"></div>'+optional('note','Notes'));
+ }else if(isIssue){
+   fields+=field('title','What went wrong?','e.g. Lost the box after it moved','maxlength="250" autofocus')+more(optionalCommit()+optional('note','Notes'))
+ }else{
+   fields+='<p>'+esc(e.title)+'</p>'+choose('status','Status',[['open','Open'],['retest','Needs retest'],['verified','Verified fix']],currentIssue(e))+
+      field('note','Evidence','What did the retest show?')+more(optionalCommit())
+ }
+ dialog(caption,fields,act('cancel','Cancel','outline')+'<button class="primary" type="submit">'+(isExp?'Add experiment':'Save draft')+'</button>',d=>{
+   const when=new Date(),uid=type[0].toUpperCase()+when.getTime()+'-'+Array.from(crypto.getRandomValues(new Uint16Array(2))).map(n=>n.toString(16)).join('');
+   if((isExp||isIssue)&&!d.title)throw Error(isExp?'Enter a title.':'Describe the issue.');
+   let r;
+   if(isExp){
+     const code=checkedNumber(d.number||nextExperiment(id,lane));
+     const child=[...byID.keys()].some(key=>key.toLowerCase()===code.toLowerCase())?'X'+uid.slice(1):code;
+     r={type,id:child,parent:id,title:d.title,relation:'derived',lane};
+     if(child!==code)r.number=code;
+     if(isFree(setupFor(target))){r.layout='freeform';r.body=''}
+   }else{
+     const experiment=picker?d.experiment:target.id;
+     const meta={type,id:uid,experiment,at:when.toISOString()};
+     if(d.commit){
+       if(!/^[a-f0-9]{40}$/i.test(d.commit))throw Error('Enter all 40 characters of the Git SHA or leave it blank.');
+       meta.commit=d.commit.toLowerCase();
+     }
+     if(d.note)meta.note=d.note;
+     if(isRun){
+       if(d.env==='real'&&(!d.operator||!d.confirm))throw Error('Hardware trials require operator confirmation.');
+       if(isFree(setupFor(byID.get(experiment)))){
+         if(!d.result)throw Error('실행 결과를 입력하세요.');
+         r={...meta,env:d.env,result:d.result,operator:d.env==='real'?d.operator:''};
+         if(d.change)r.change=d.change;
+       }else{
+       const score=/^(\d+)\s*\/\s*(\d+)$/.exec(d.score||'');
+       if(!score||!Number.isSafeInteger(+score[1])||!Number.isSafeInteger(+score[2])||+score[2]<1)throw Error('Enter correct choices / total trials, e.g. 7/10.');
+       if(+score[1]>+score[2])throw Error('Correct choices cannot exceed total trials.');
+       r={...meta,env:d.env,protocol:setupFor(byID.get(experiment)).protocol,successes:+score[1],trials:+score[2],operator:d.env==='real'?d.operator:''};
+       if(d.checks){
+         if(!Number.isSafeInteger(+d.checks)||+d.checks<0)throw Error('Extra checks must be a nonnegative integer.');
+         r.checks=+d.checks
+       }
+       for(const key of ['config','change','method'])if(d[key])r[key]=d[key];
+       }
+     }else if(isIssue)r={...meta,title:d.title};
+     else{
+       if(!d.note)throw Error('Describe the evidence.');
+       r={...meta,issue:id,status:d.status};
+     }
+   }
+   prepare([...shared,...drafts,r], [...drafts,r]);drafts.push(r);storeDrafts();
+   $('modal').close();
+   if($('map').classList.contains('full'))toggleFull();
+   route('map/'+(isExp?r.id:r.experiment)+'/'+(isExp?'setup':isRun?'runs':'bugs'),true);
+   if(persistent)toast((isExp?numberOf(r.id)+' added':'Draft saved')+' · Local only');
+   else review(r)
+ });
+ if(isExp){
+   chooseLane=value=>{
+     if(!['main','side'].includes(value)||value===lane||value==='main'&&!canContinue(id))return;
+     lane=value;
+     $('numberControls').innerHTML=numberControls(id,lane);
+     $('err').textContent=''
+   }
+ }
+ if(isRun){
+   const f=$('form').elements;
+   function renderResult(experiment){
+     const free=isFree(setupFor(byID.get(experiment)));
+     $('resultFields').innerHTML=free?field('result','실행 결과','한 줄로 기록하세요.','maxlength="1200"'):field('score','Correct / trials','e.g. 7/10','maxlength="25" autocomplete="off"');
+     $('runOptions').innerHTML=free?optional('change','변경 사항'):optional('checks','Extra checks across all trials','Leave blank if unmeasured','type="number" min="0" step="1"')+
+       optional('method','Method')+optional('config','Config or checkpoint')+optional('change','What changed?');
+   }
+   renderResult(target.id);
+   if(picker)f.experiment.onchange=()=>renderResult(f.experiment.value);
+   f.env.onchange=()=>{const real=f.env.value==='real';$('operator').hidden=!real;for(const x of [f.operator,f.confirm]){x.disabled=!real;x.required=real}};
+   f.env.onchange()
+ }
+}
+function review(r){
+ const data=JSON.stringify(withNote(r),null,2)+'\n';
+ const dest='_data/records/'+r.id+'.json';
+ const dependency=drafts.some(d=>[r.parent,r.experiment,r.issue].includes(d.id));
+ const link=siteRepo+'/new/'+branch+'?filename='+encodeURIComponent(dest)+'&value='+encodeURIComponent(data);
+ const needsCommit=r.type!=='experiment'&&!r.commit;
+ const hint=dependency?'Commit the parent draft first.':hosted?'Review this record before sharing it publicly.':'Download the record for the tracker branch.';
+ dialog(persistent?'Local draft':'Unsaved record',
+ `<p><b>${esc(r.title||r.method||numberOf(r.experiment))}</b></p>
+ ${!persistent?'<p>Browser storage unavailable. Download this record now.</p>':''}
+ ${needsCommit?field('commit','Link a commit to share','Full Git SHA','maxlength="40" autocomplete="off"'):''}
+ <details class="more"><summary>View JSON</summary><div class="mono mt" style="overflow-wrap:anywhere">${esc(dest)}</div><textarea aria-label="Record JSON" readonly style="width:100%;height:160px;font:12px/1.5 var(--mono)">${esc(data)}</textarea></details>
+ <p class="muted">${hint}</p>`,
+ act('remove','Discard','ghost',r.id)+act('export',icon('down')+'JSON','outline',r.id)+(needsCommit?'<button type="submit" class="primary">Link commit</button>':hosted&&!dependency&&link.length<7500?`<a class="btn primary" target="_blank" rel="noopener noreferrer" href="${esc(link)}">Open in GitHub ↗</a>`:act('cancel','Done','primary')),
+ d=>{
+   if(!needsCommit)return;
+   if(!/^[0-9a-f]{40}$/i.test(d.commit))throw Error('Use the full 40-character Git SHA.');
+   r.commit=d.commit.toLowerCase();storeDrafts();draw();review(r)
+ })
+}
+function draftsDialog(){
+ dialog('Drafts and sync', (synced==='error'?'<p>Could not load shared records. Check the deployed JSON and look for conflicting IDs. The last valid view is still available.</p>':'')+drafts.map(r=>act('record',esc(r.type)+' · '+esc(r.title||numberOf(r.experiment)||r.id),'wide outline mt',r.id)).join(''),act('cancel','Close','outline')+(location.protocol.startsWith('http')?act('refresh','Refresh','primary'):''))
+}
+async function refresh(force=false){
+ if(!location.protocol.startsWith('http')||document.activeElement?.id==='noteBody'||document.hidden&&!force||$('modal').open&&!force)return;
+ try{
+   const response=await fetch('./records.json',{cache:'no-store'});if(!response.ok)throw Error();
+   const obj=await response.json(),data=Object.values(obj);
+   const changed=JSON.stringify(shared)!==JSON.stringify(data)||synced==='error';
+   if(changed){const before=active,initial=synced!==true;updateData(data);if(initial)urlState();synced=true;draw(initial||before!==active);if(force)toast('Shared records refreshed')}
+   else{synced=true;if(force)toast('Already up to date')}
+ }catch{synced='error';$('sync').classList.add('show');$('sync').textContent='Sync failed'}
+}
+async function copyLink(){
+ const u=location.href.split('#')[0]+'#map/'+active+'/'+panel+(env?'/'+env:'');
+ try{await navigator.clipboard.writeText(u);toast(isDraft(byID.get(active))?'Copied local link · unpublished draft':'Link copied')}
+ catch{dialog('Link to this view','<label>Copy URL<input value="'+esc(u)+'" readonly></label>',act('cancel','Close','outline'))}
+}
+document.addEventListener('click',event=>{
+ if(!event.target.closest('#searchbox'))$('results').hidden=true;
+ const btn=event.target.closest('[data-action]');if(!btn)return;
+ const {action:a,id}=btn.dataset;
+ switch(a){
+   case 'tab':
+     if(['setup','runs','bugs'].includes(id))route('map/'+active+'/'+id);
+     else route(id==='map'?'map/'+active:id,true);break;
+   case 'match':$('search').value='';$('results').hidden=true;focusNode(id,'setup','',true);break;
+   case 'select':if($('map').classList.contains('full'))toggleFull();focusNode(id);break;
+   case 'chooseLane':if(chooseLane)chooseLane(id);break;
+   case 'renumber':editNumber(id);break;
+   case 'branch':editor('experiment',id);break;
+   case 'addRun':editor('run',id);break;
+   case 'addIssue':editor('issue',id);break;
+   case 'update':editor('update',id);break;
+   case 'copy':copyLink();break;
+   case 'loadBody':$('bodyFile').click();break;
+   case 'export':download(withNote(available(id)),id);break;
+   case 'all':download([...byID.values()].map(withNote),'MiniAloha-records');break;
+   case 'cancel':$('modal').close();break;
+   case 'record':review(available(id));break;
+   case 'remove':
+     if([...byID.values(),...drafts].some(x=>[x.parent,x.experiment,x.issue].includes(id))){$('err').textContent='Discard dependent drafts first.';break}
+     dialog('Discard local draft?','<p>Remove '+esc(id)+' from this browser? Shared records will stay unchanged.</p>',act('record','Keep','outline',id)+act('discard','Discard','primary',id));break;
+   case 'discard':delete localNumbers[id];persistNumbers();drafts=drafts.filter(r=>r.id!==id);storeDrafts();try{prepare([...shared,...drafts])}catch{prepare(shared);synced='error'};$('modal').close();route('map/'+(byID.has(active)?active:'E00'),true);break;
+   case 'refresh':$('modal').close();refresh(true);break;
+   case 'in':zoom(scale*1.18);break;
+   case 'out':zoom(scale/1.18);break;
+   case 'reset':zoom(1);break;
+   case 'fit':fit(true);break;
+   case 'focus':fit(false);break;
+ }
+});
+$('search').oninput=search;$('search').onfocus=search;$('search').onclick=search;
+$('search').onkeydown=e=>{if(e.key==='Enter')$('results').querySelector('button')?.click();if(e.key==='Escape'){$('results').hidden=true;$('search').blur()}};
+$('graph').onpointerdown=e=>{
+ if(e.target.closest('button,input,.tools,.foottools')||e.button!==0)return;
+ drag=[e.clientX-tx,e.clientY-ty];$('graph').setPointerCapture(e.pointerId);$('graph').classList.add('drag')
+};
+$('graph').onpointermove=e=>{if(drag){tx=e.clientX-drag[0];ty=e.clientY-drag[1];transform()}};
+$('graph').onlostpointercapture=$('graph').onpointercancel=()=>{drag=null;$('graph').classList.remove('drag')};
+$('graph').addEventListener('wheel',e=>{
+ if(e.target.closest('.tools')||innerWidth<=860&&!e.ctrlKey)return;
+ e.preventDefault();const rect=$('graph').getBoundingClientRect();
+ zoom(scale*Math.exp(-e.deltaY*.0014),e.clientX-rect.left,e.clientY-rect.top)
+},{passive:false});
+window.onkeydown=e=>{
+ if($('modal').open||e.target.closest('input,textarea,select')||view!=='map')return;
+ if(e.key==='/'){e.preventDefault();$('search').focus()}
+ if(e.key==='Escape'&&$('map').classList.contains('full'))toggleFull()
+};
+window.onpopstate=()=>{urlState();draw(true)};
+$('repo').href=hosted?siteRepo+'/tree/'+branch:source;
+$('repo').setAttribute('aria-label','GitHub repository');$('repo').innerHTML=icon('git')+'<span>GitHub ↗</span>';
+$('new').innerHTML=icon('plus')+'New experiment';$('new').onclick=()=>editor('experiment',active);
+$('zoom').innerHTML=act('out',icon('minus'),'icon','','Zoom out')+act('reset','<span id="pct">100%</span>','mono','','Reset zoom')+act('in',icon('plus'),'icon','','Zoom in')+'<span class="split"></span>'+act('fit',icon('fit'),'icon','','Fit all experiments')+act('focus',icon('pin'),'icon','','Center selected experiment');
+$('close').innerHTML=icon('close');$('close').onclick=()=>$('modal').close();
+$('full').innerHTML=icon('expand');$('full').onclick=toggleFull;$('sync').onclick=draftsDialog;
+document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon));
+drawLegend();renameOldDraft();
+try{prepare([...seed,...drafts])}catch{prepare(seed);synced='error'}
+urlState();draw(true);
+let resizeTimer;window.onresize=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(view==='map'){graph();fit('auto')}},90)};
+refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+</script>
+</body></html>

@@ -1,0 +1,224 @@
+// Run the actual embedded application logic with a minimal, in-memory DOM.
+// This tests the data and handlers, not browser layout.
+const {readFileSync}=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=readFileSync(path.resolve(__dirname,'../index.html'),'utf8');
+const seed=html.match(/<script id="seed"[^>]*>([^<]+)<\/script>/)[1];
+const script=html.split('<script>')[1].split('</script>')[0];
+const simulationContext=new Proxy({measureText:t=>({width:t.length*10})},{get:(o,k)=>o[k]||(()=>({addColorStop(){}}))});
+let numbersCache=null,notesCache=null,draftCache=null,buttons={},els={},created={},viewport={w:900,h:800};
+const el=id=>els[id]??=( {
+  style:{}, textContent:id==='seed'?seed:'',value:'',innerHTML:'',hidden:false,
+  get clientHeight(){return viewport.h},get clientWidth(){return viewport.w},
+  classList:{contains:()=>false,add(){},remove(){},toggle(){}},
+  elements:new Proxy({env:{value:'sim'}},{get:(obj,k)=>obj[k]??={}}),
+  showModal(){this.open=true},close(){this.open=false},setAttribute(){},
+  addEventListener(k,f){buttons[id+k]=f},scrollIntoView(){},
+  querySelectorAll(q){return q==='canvas'?Array.from(this.innerHTML.matchAll(/<canvas/g),(_,i)=>el('image'+i)):[]},
+  getContext(){return simulationContext}
+});
+const location={protocol:'file:',pathname:'/index.html',hash:''};
+const context={console,crypto:require('node:crypto').webcrypto,innerWidth:1280,
+ location,history:{pushState(_a,_b,hash){location.hash=hash}},
+ localStorage:{getItem(k){return k.endsWith(':numbers')?numbersCache:k.endsWith(':notes')?notesCache:draftCache},setItem(k,v){if(k.endsWith(':numbers'))numbersCache=v;else if(k.endsWith(':notes'))notesCache=v;else draftCache=v}},
+ setTimeout(){},clearTimeout(){},setInterval(){},window:{},
+ FormData:class{constructor(){return Object.entries(created)}},
+ document:{getElementById:el,addEventListener(k,f){buttons[k]=f},querySelectorAll(){return []},createElement:el}
+};
+vm.createContext(context);vm.runInContext(script,context);
+const run=q=>vm.runInContext(q,context);
+const click=(action,id)=>buttons.click({target:{closest:q=>q==='[data-action]'?{dataset:{action,id}}:null}});
+function submit(values){created=values;el('form').onsubmit({preventDefault(){},currentTarget:el('form')})}
+function save(values){
+ submit(values);assert.equal(el('err').textContent,'');
+ assert.equal(el('modal').open,false,'saving should return to the map')
+}
+function attach(id){
+ click('record',id);assert.match(el('fields').innerHTML,/Link a commit/);
+ submit({commit:'bad'});assert.match(el('err').textContent,/40-character/);
+ submit({commit:'f'.repeat(40)});assert.equal(el('err').textContent,'');assert(!el('fields').innerHTML.includes('Link a commit'));el('modal').close()
+}
+assert.match(html,/#modal,#modal form\{background:#fff;color:#182338/);
+assert.equal(run('active'),'E01');assert.equal(run('runs.length'),0);
+assert.equal(el('world').innerHTML.match(/data-action="branch"/g).length,2);
+assert.match(html,/\.node \.branch\{[^}]*top:12px;right:12px;width:24px;height:24px/);
+assert.match(html,/\.node\.root \.branch\{top:161px;right:16px/);
+assert(!html.includes('portWidth'));
+assert.equal(run('experiments.length'),2);assert.equal(run('byID.get("E01").parent'),'E00');
+assert.match(el('side').innerHTML,/DovSG/);assert.match(el('side').innerHTML,/Initializing/);
+assert.equal(el('noteBody').value,'');assert.equal(el('world').innerHTML.match(/<canvas/g).length,1);
+assert(!/gate|Not run|Hardware|Simulation|data-action="sim"|data-action="real"/.test(el('world').innerHTML));
+assert.match(el('world').innerHTML,/목표/);assert.match(el('world').innerHTML,/기록 없음/);
+assert(run('points.get("E00").cy===points.get("E01").cy'));
+assert(run('points.get("E01").w<points.get("E00").w && points.get("E01").h<points.get("E00").h'));
+assert(run('points.get("E00").h===244 && points.get("E01").h===164'));
+assert.match(el('world').innerHTML,/node compact selected/);
+assert.match(el('world').innerHTML,/marker-end="url\(#edge-derived\)"/);
+assert.match(el('legend').innerHTML,/marker-end="url\(#key-derived\)"/);
+assert.match(el('legend').innerHTML,/기준 실험.*파생 실험/);
+assert.equal(run("Object.keys(relations).length"),1);
+assert.throws(()=>run('prepare([seed[0],{...seed[1],relation:"invalid"}])'),/relationship/);
+assert(!/box-search|remote|First-choice|Inherited from|undefined/.test(el('side').innerHTML));
+assert(run('tx>=0 && tx+732*scale<=900'));
+el('noteBody').value='변경: 첫 로그 <b>123</b>\n결과: 동작 확인';el('noteBody').oninput();
+assert.match(el('facts-E01').innerHTML,/첫 로그 &lt;b&gt;123&lt;\/b&gt;/);
+assert.match(el('facts-E01').innerHTML,/동작 확인/);
+assert(!el('facts-E01').innerHTML.includes('<b>123</b>'));
+el('noteBody').value='가나다\n<sample>';el('noteBody').oninput();
+assert.equal(JSON.parse(notesCache).E01.body,'가나다\n<sample>');
+assert.equal(run('withNote(byID.get("E01")).body'),'가나다\n<sample>');
+assert.equal(run('byID.get("E01").body'),'');
+click('select','E00');assert.match(el('side').innerHTML,/3DGS object memory/);
+click('select','E01');assert.equal(el('noteBody').value,'가나다\n<sample>');
+assert.equal(run('readBody(seed[1],JSON.stringify({...seed[1],body:"agent text"}))'),'agent text');
+assert.throws(()=>run('readBody(seed[1],JSON.stringify(seed[0]))'),/Wrong/);
+el('noteBody').value='';el('noteBody').oninput();
+click('select','E00');
+for(const [w,h] of [[320,465],[390,500],[494,600],[680,810],[920,730],[1100,920]]){
+ viewport={w,h};run('graph()');
+ if(w<620)assert(run('points.get("E01").y>points.get("E00").h'));
+ else assert(run('points.get("E01").x>points.get("E00").w'));
+ for(const all of ['true','false',"'auto'"]){
+  run('fit('+all+')');
+  const selected=run('points.get(active)');
+  const pos=all==='true'?run('[...points.values()]'):[selected];
+  for(const box of pos){
+    const [x,y,k]=run('[tx,ty,scale]');
+    assert(x+box.x*k>=0&&y+box.y*k>=65);
+    assert(x+(box.x+box.w)*k<w&&y+(box.y+box.h)*k<h-55);
+  }
+ }
+}
+click('branch','E00');
+const nFields=()=>el('fields').innerHTML.split('<details')[0].match(/<(?:input|textarea|select)\b/g)?.length||0;
+assert.equal(nFields(),2);assert.match(el('fields').innerHTML,/value="E00a"/);assert.match(el('fields').innerHTML,/name="title"/);
+submit({title:''});assert.match(el('err').textContent,/title/);
+save({title:'<script src=evil>'});
+assert.equal(run('active'),'E00a');assert.equal(run('points.get("E00a").x'),446);
+assert.equal(run('byID.get("E00a").relation'),'derived');
+assert.equal(el('world').innerHTML.match(/data-relation="derived"/g).length,2);
+assert(run('points.get("E01").y+points.get("E01").h < points.get("E00a").y'));
+assert.equal(el('world').innerHTML.match(/<canvas/g).length,1);
+assert.equal(run('setupFor(byID.get("E00a")).protocol'),'box-search-v1');
+assert.match(el('side').innerHTML,/Inherited from/);
+assert(el('side').innerHTML.includes('&lt;script'));assert(!el('world').innerHTML.includes('<script'));
+click('tab','runs');click('addRun','E00a');
+assert.match(el('resultFields').innerHTML,/name="score"/);
+submit({env:'sim',score:'4/3'});assert.match(el('err').textContent,/exceed/);
+submit({env:'sim',score:'0/0'});assert.match(el('err').textContent,/total trials/);
+save({env:'sim',score:'2 / 3',change:'baseline update'});
+assert.match(el('world').innerHTML,/baseline update/);
+assert.match(el('world').innerHTML,/시뮬 · 2\/3/);assert.match(el('side').innerHTML,/66.67%/);
+assert(!/extra checks per trial|NaN|undefined/.test(el('side').innerHTML));
+assert.throws(()=>run('prepare([...seed,...drafts],[])'),/revision/);
+attach(run('runs[0].id'));
+el('env').onchange({target:{value:'real'}});
+assert.match(el('side').innerHTML, /<select class="filterSelect" aria-label="Environment" id="env">/);
+assert.match(el('side').innerHTML, /value="real" selected>Hardware/);
+assert.match(html,/select\.filterSelect\{[^}]*color:#182338;background-color:#fff/);
+el('env').onchange({target:{value:'sim'}});
+assert.equal(run('env'),'sim');
+assert.match(el('side').innerHTML,/66.67%/);
+el('env').onchange({target:{value:'real'}});
+assert.equal(run('env'),'real');
+assert.match(el('side').innerHTML,/No hardware runs yet/);
+click('addRun','E00a');
+submit({env:'real',score:'0/3'});assert.match(el('err').textContent,/confirmation/);
+save({env:'real',operator:'tester',confirm:'on',score:'0/3',checks:'0',config:'c1',commit:'a'.repeat(40)});
+assert.match(el('side').innerHTML,/0<\/b> extra checks per trial/);
+assert.match(el('world').innerHTML,/실기 · 0\/3/);
+assert(!el('world').innerHTML.includes('시뮬 · 2/3'));
+assert.equal(run('runs.length'),2);assert.equal(run('latest("E00a","real").operator'),'tester');
+click('tab','history');assert(el('entries').innerHTML.includes('tester'));
+click('tab','map');click('tab','bugs');click('addIssue','E00a');assert.equal(nFields(),1);
+save({title:'Observed occlusion'});attach(run('issues[0].id'));
+assert.equal(run('openIssues().length'),1);
+click('update',run('issues[0].id'));save({status:'verified',commit:'c'.repeat(40),note:'Synthetic test'});
+assert.equal(run('openIssues().length'),0);
+viewport={w:650,h:720};click('tab','map');click('fit');assert(run('scale<1'));
+assert.equal(JSON.parse(draftCache).length,5);
+run('updateData([ ...seed, ...drafts ])');assert.equal(run('drafts.length'),0);
+assert.throws(()=>run('prepare([...shared,seed[0]])'),/Duplicate/);
+assert.throws(()=>run('prepare([seed[0],{...seed[0],id:"E00aa",parent:"E00aa"}])'),/lineage/);
+assert.equal(run('experiments.length'),3);
+click('branch','E00a');save({title:'Third generation'});
+assert.equal(run('setupFor(byID.get("E00aa")).question'),run('seed[0].question'));
+assert.equal(run('byID.get("E00aa").parent'),'E00a');
+run("drafts=[runs[0]];prepare(seed);synced='error'");
+click('record',run('drafts[0].id'));assert(el('fields').innerHTML.includes('E00a'));
+console.log('Pass: suggested number, title-only input, light colors, lineage and setup inheritance, fit math, measurements, verification, draft linking and sync.');
+
+run("drafts=[];prepare(shared);synced=false");el('modal').close();
+click('select','E01');click('tab','runs');click('addRun','E01');
+assert.match(el('resultFields').innerHTML,/name="result"/);
+assert(!/score|checks|first pick/.test(el('resultFields').innerHTML+el('runOptions').innerHTML));
+save({env:'sim',result:'integration test',commit:'a'.repeat(40),change:'RGB-D input'});
+assert.match(el('side').innerHTML,/integration test/);
+assert(!/NaN|undefined|first picks|first choices/.test(el('side').innerHTML+el('world').innerHTML));
+assert.match(el('world').innerHTML,/시뮬 · integration test/);
+assert.match(el('world').innerHTML,/RGB-D input/);
+assert.equal(el('world').innerHTML.match(/<canvas/g).length,1);
+assert(!el('world').innerHTML.includes('gate'));
+assert.equal(run('latest("E01","sim").protocol'),undefined);
+click('branch','E01');save({title:'Child of E01'});
+assert(run('isFree(byID.get(active))'));assert.equal(el('noteBody').value,'');
+run("drafts=[{type:'experiment',id:'E01',parent:'E00',title:'legacy'},{type:'issue',id:'I1',experiment:'E01',title:'legacy issue',at:new Date().toISOString()}];renameOldDraft();prepare([...seed,...drafts])");
+assert.equal(run('byID.get("I1").experiment'),'E02');assert.equal(run('byID.get("E02").title'),'legacy');
+console.log('Pass: E01 initial state, notes round trip, freeform runs, old draft migration.');
+
+// Exercise the main line, sibling runs, renumbering, and manual branch selection.
+run("drafts=[];shared=seed;prepare(seed);route('map/E01',true)");
+assert.equal(run('nextExperiment("E01")'),'E02');
+assert.equal(run('nextExperiment("E00")'),'E00a');
+assert.equal(run('nextExperiment("E01","side")'),'E01a');
+assert.equal(run('letters(26)'),'z');assert.equal(run('letters(27)'),'aa');
+click('branch','E01');click('chooseLane','side');
+assert.match(el('numberControls').innerHTML,/value="E01a"/);
+save({title:'Alternative'});assert.equal(run('active'),'E01a');
+assert.equal(run('nextExperiment("E01")'),'E02');
+assert.equal(run('nextExperiment("E01","side")'),'E01b');
+click('branch','E01');save({title:'New baseline'});
+assert.equal(run('active'),'E02');assert.equal(run('nextExperiment("E02")'),'E03');
+click('branch','E01');save({title:'Second variant'});
+assert.equal(run('active'),'E01b');
+assert.equal(run('nextExperiment("E01")'),'E01c');
+assert.equal(run('nextExperiment("E01a")'),'E01aa');
+assert(run('points.get("E01").cy===points.get("E02").cy&&points.get("E01").cy===points.get("E00").cy'));
+assert(run('points.get("E01a").cy>points.get("E02").cy&&points.get("E01b").cy>points.get("E01a").cy'));
+click('branch','E02');submit({title:'Conflicting',number:'e01B'});assert.match(el('err').textContent,/이미/);
+save({title:'Override',number:'E40'});assert.equal(run('active'),'E40');
+assert.equal(run('nextExperiment("E40")'),'E41');
+click('renumber','E40');save({number:'12'});
+assert.equal(run('numberOf("E40")'),'E12');
+assert.equal(run('nextExperiment("E40")'),'E13');
+assert.equal(run('byID.get("E40").parent'),'E02');
+assert.match(el('world').innerHTML,/>E12<\/span>/);
+click('select','E01');el('noteBody').value='persistent';el('noteBody').oninput();
+click('addRun','E01');save({env:'sim',result:'linked'});
+click('addIssue','E01');save({title:'linked issue'});
+click('renumber','E01');submit({number:'E12'});assert.match(el('err').textContent,/이미/);
+submit({number:'!'});assert.match(el('err').textContent,/영문/);
+save({number:'E09'});
+assert.equal(JSON.parse(numbersCache).E01,'E09');
+assert.equal(run('byID.get("E02").parent'),'E01');
+assert.equal(run('withNote(byID.get("E01")).number'),'E09');
+assert.equal(run('withNote(byID.get("E01")).body'),'persistent');
+assert.equal(run('latest("E01","sim").result'),'linked');
+assert.equal(run('issues[0].experiment'),'E01');
+assert.equal(run('nextExperiment("E01")'),'E09a');
+assert.match(el('world').innerHTML,/>E09<\/span>/);
+click('tab','history');assert.match(el('entries').innerHTML,/>E09<\/button>/);
+click('tab','map');el('search').value='E09';run('search()');assert.match(el('results').innerHTML,/E09/);
+run('prepare([...seed,...drafts])');assert.equal(run('numberOf("E01")'),'E09');
+assert.throws(()=>run('prepare([...seed,{...seed[1],id:"E23"}])'),/메인/);
+console.log('Pass: numbering, side-first, manual creation and edits, stable links, duplicates and main-line alignment.');
+// A reused display number should never point a new experiment at an old record.
+click('branch','E01');save({title:'Reused display number',number:'E01'});
+assert.notEqual(run('active'),'E01');
+assert.equal(run('numberOf(active)'),'E01');
+assert.equal(run('byID.get(active).parent'),'E01');
+assert.equal(run('numberOf("E01")'),'E09');
+run('updateData([seed[0],{...seed[1],number:"E09"}])');
+assert.equal(JSON.parse(numbersCache).E01,undefined);
+assert.equal(run('numberOf("E01")'),'E09');
+assert.equal(run('numberOf(active)'),'E01');
+console.log('Pass: released numbers can be reused and synced labels follow the shared record.');
