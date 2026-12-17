@@ -1,0 +1,65 @@
+{
+  "added": [
+    "blue bottle_3",
+    "book_0",
+    "green container_4",
+    "remote_4",
+    "yellow bottle_4"
+  ],
+  "removed": [
+    "blue bottle_0",
+    "green container_3",
+    "remote_0",
+    "yellow bottle_1"
+  ],
+  "updated": [],
+  "added_edges": [
+    {
+      "source": "blue bottle_3",
+      "target": "floor_0",
+      "relation": "on"
+    },
+    {
+      "source": "book_0",
+      "target": "floor_0",
+      "relation": "on"
+    },
+    {
+      "source": "green container_4",
+      "target": "floor_0",
+      "relation": "on"
+    },
+    {
+      "source": "remote_4",
+      "target": "floor_0",
+      "relation": "on"
+    },
+    {
+      "source": "yellow bottle_4",
+      "target": "floor_0",
+      "relation": "on"
+    }
+  ],
+  "removed_edges": [
+    {
+      "source": "blue bottle_0",
+      "target": "floor_0",
+      "relation": "on"
+    },
+    {
+      "source": "green container_3",
+      "target": "floor_0",
+      "relation": "on"
+    },
+    {
+      "source": "remote_0",
+      "target": "floor_0",
+      "relation": "on"
+    },
+    {
+      "source": "yellow bottle_1",
+      "target": "floor_0",
+      "relation": "on"
+    }
+  ]
+}

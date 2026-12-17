@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "step": 1,
+  "pose_source": "ground_truth",
+  "engine": "DovSG",
+  "upstream_revision": "b355987a1ca586f7756f025820fddc24166d75af",
+  "nodes": [
+    {
+      "id": "blue bottle_3",
+      "class_name": "blue bottle",
+      "center_m": [
+        0.7610112359550563,
+        -0.20089887640449444,
+        0.6732584269662919
+      ],
+      "bounds_m": [
+        [
+          0.75,
+          -0.2400000000000001,
+          0.6400000000000001
+        ],
+        [
+          0.8200000000000001,
+          -0.18000000000000016,
+          0.72
+        ]
+      ]
+    },
+    {
+      "id": "book_0",
+      "class_name": "book",
+      "center_m": [
+        0.7191791044776118,
+        0.16361940298507452,
+        0.6568656716417882
+      ],
+      "bounds_m": [
+        [
+          0.6499999999999999,
+          0.09999999999999987,
+          0.6400000000000001
+        ],
+        [
+          0.8200000000000001,
+          0.24,
+          0.6599999999999999
+        ]
+      ]
+    },
+    {
+      "id": "floor_0",
+      "class_name": "floor",
+      "center_m": null,
+      "bounds_m": null
+    },
+    {
+      "id": "green container_4",
+      "class_name": "green container",
+      "center_m": [
+        0.556674816625919,
+        -0.1279706601466989,
+        0.688239608801956
+      ],
+      "bounds_m": [
+        [
+          0.53,
+          -0.2500000000000001,
+          0.6400000000000001
+        ],
+        [
+          0.6100000000000001,
+          -0.040000000000000036,
+          0.71
+        ]
+      ]
+    },
+    {
+      "id": "remote_4",
+      "class_name": "remote",
+      "center_m": [
+        0.6791729323308265,
+        0.011804511278195392,
+        0.6563909774436069
+      ],
+      "bounds_m": [
+        [
+          0.6599999999999999,
+          -0.07000000000000006,
+          0.6400000000000001
+        ],
+        [
+          0.71,
+          0.08999999999999986,
+          0.6599999999999999
+        ]
+      ]
+    },
+    {
+      "id": "yellow bottle_4",
+      "class_name": "yellow bottle",
+      "center_m": [
+        0.8002999999999983,
+        0.010599999999999905,
+        0.6735999999999999
+      ],
+      "bounds_m": [
+        [
+          0.79,
+          -0.020000000000000018,
+          0.6400000000000001
+        ],
+        [
+          0.8200000000000001,
+          0.039999999999999813,
+          0.71
+        ]
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "blue bottle_3",
+      "target": "floor_0",
+      "relation": "on"
+    },
+    {
+      "source": "book_0",
+      "target": "floor_0",
+      "relation": "on"
+    },
+    {
+      "source": "green container_4",
+      "target": "floor_0",
+      "relation": "on"
+    },
+    {
+      "source": "remote_4",
+      "target": "floor_0",
+      "relation": "on"
+    },
+    {
+      "source": "yellow bottle_4",
+      "target": "floor_0",
+      "relation": "on"
+    }
+  ],
+  "runtime": {
+    "frames": 3,
+    "geometry_s": 1.385027160999016,
+    "semantic_inference_s": 8.792436912000994,
+    "fusion_and_graph_s": 0.10054852000030223,
+    "processing_s": 10.278012135000608,
+    "processing_fps": 0.29188523623005264,
+    "process_peak_rss_mib": 9565.90625,
+    "torch_peak_allocated_mib": 7781.3935546875,
+    "removed_voxels": 819,
+    "voxel_count": 13970,
+    "instance_count": 5
+  },
+  "evidence_scope": "Graph topology and geometry exported from the saved simulation snapshot."
+}

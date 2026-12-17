@@ -66,6 +66,13 @@ class TrackerCheck(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check.check_fields(row)
 
+    def test_evidence_path(self):
+        child = dict(type="experiment", id="E01", parent="E00", title="Baseline", layout="freeform")
+        check.check_fields(dict(child, evidence="evidence/E01/index.html"))
+        for path in ("../index.html", "evidence/E02/index.html", "https://example.org/index.html"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                check.check_fields(dict(child, evidence=path))
+
     def test_display_number_and_lane(self):
         self.write(dict(self.root, number="base_0", lane="main"))
         self.write(dict(self.rows[1], number="E00", lane="main"))

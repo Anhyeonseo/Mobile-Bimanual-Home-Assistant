@@ -5,8 +5,9 @@
   "relation": "derived",
   "lane": "main",
   "title": "3DGS · DovSG 시뮬레이션 연동",
-  "status": "Initializing",
+  "status": "Simulation baseline recorded",
   "layout": "freeform",
   "goal": "DovSG 공개 코드를 MiniAloha에 통합해 시뮬레이션에서 실행",
-  "body": ""
+  "body": "변경: Isaac Sim의 RGB-D 기록을 DovSG의 객체 인식, 3D 융합, 씬 그래프 갱신에 연결.\n결과: 시뮬레이션 7개 시나리오와 RGB-D 관측 40개를 처리. 리모컨 이동 전후 위치 오차 약 14 mm.\n\n초기 환경\nMiniAloha 로봇과 절차적으로 생성한 실내 작업대를 Isaac Sim 6.0.1 RC7에서 사용했다. D415 모사 카메라에서 640×480 RGB와 정렬된 깊이를 기록했다. 베이스는 정해진 위치에서 촬영했다.\n\n대표 결과\n• 리모컨 이동 — 17.7 cm 이동 전후 두 위치에서 리모컨을 검출했다. 중심 오차는 14.1 mm와 14.3 mm였다.\n• 객체 ID — 이동 후 remote_0에서 remote_4로 바뀌었다. 가림 해제 후에도 같은 ID를 복원하지 못했다.\n• 메모리 재실행 — 저장한 첫 그래프의 체크섬과 리모컨 ID를 유지한 상태로 새 프로세스에서 관측을 추가했다.\n• 수납 — 닫힌 상자에 리모컨이 가려진 뒤 위치를 유지하거나 상자와 함께 이동한다고 추정하지 못했다.\n• 공간 관계 — 일부 작업대 위 객체의 지지면을 바닥으로 분류했다.\n\n위의 ‘검증 결과 · 영상 · 그래프’ 링크에서 검출 영상, 이동 전후 DovSG 그래프, 포인트 클라우드 비교와 지표를 볼 수 있다.\n트래커 E01은 통합 작업 전체를 가리킨다. 로컬 벤치마크의 E01–E07은 이 작업 안의 테스트 ID다.\n",
+  "evidence": "evidence/E01/index.html"
 }

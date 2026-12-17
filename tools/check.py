@@ -37,7 +37,7 @@ def check_fields(r):
         optional.update(("number", "lane"))
         if r.get("id") != "E00":
             optional.update(("question", "setup", "comparison", "metrics", "protocol",
-                             "layout", "goal", "body", "status", "relation"))
+                             "layout", "goal", "body", "status", "relation", "evidence"))
             required -= optional
     elif kind == "run":
         optional.update(("method", "change", "config"))
@@ -68,6 +68,9 @@ def check_fields(r):
         elif key == "layout":
             if value != "freeform":
                 raise ValueError("layout must be freeform")
+        elif key == "evidence":
+            if r.get("layout") != "freeform" or value != f"evidence/{r['id']}/index.html":
+                raise ValueError("evidence must be the experiment's relative evidence page")
         elif key in ("setup", "metrics"):
             if not isinstance(value, list) or not value or not all(
                 isinstance(v, str) and v.strip() for v in value
@@ -113,6 +116,8 @@ def validate(directory=RECORDS):
             if key != path.stem:
                 raise ValueError(f"id {key} must match filename")
             check_fields(r)
+            if "evidence" in r and not (directory.parent.parent / r["evidence"]).is_file():
+                raise ValueError("evidence page is missing")
             rows[key] = r
         except (ValueError, OSError, RecursionError) as exc:
             errors.append(f"{path.name}: {exc}")

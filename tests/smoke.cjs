@@ -222,3 +222,14 @@ assert.equal(JSON.parse(numbersCache).E01,undefined);
 assert.equal(run('numberOf("E01")'),'E09');
 assert.equal(run('numberOf(active)'),'E01');
 console.log('Pass: released numbers can be reused and synced labels follow the shared record.');
+
+const recordsDir=path.resolve(__dirname,'../_data/records');
+context.published=['E00','E01','E02'].map(id=>JSON.parse(readFileSync(path.join(recordsDir,id+'.json'),'utf8')));
+run("drafts=[];notes=Object.create(null);updateData(published);route('map/E01/setup')");
+assert.match(el('side').innerHTML,/href="evidence\/E01\/index\.html"/);
+assert.match(el('noteBody').value,/40개/);
+assert.equal(run('byID.get("E02").parent'),'E01');
+assert.equal(run('byID.get("E02").lane'),'main');
+assert.equal(run('runs.filter(r=>r.experiment==="E02").length'),0);
+assert.throws(()=>run('prepare([published[0],{...published[1],evidence:"javascript:alert(1)"},published[2]])'),/evidence path/);
+console.log('Pass: E01 evidence link and E02 main-line follow-up load from shared records.');

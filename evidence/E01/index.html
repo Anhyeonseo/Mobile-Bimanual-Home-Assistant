@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E01 · DovSG simulation baseline</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f8fb;
+      --ink: #16253c;
+      --muted: #4c607b;
+      --line: #d9e2ef;
+      --blue: #264ebd;
+      font: 16px/1.58 system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    main, nav { width: min(1080px, calc(100% - 36px)); margin: auto; }
+    nav { display: flex; align-items: center; gap: 18px; min-height: 66px; }
+    nav span { color: var(--muted); font-size: .875rem; }
+    a { color: var(--blue); text-underline-offset: .18em; }
+    a:hover { color: #143383; }
+    a:focus-visible, video:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    header { padding: 30px 0 0; }
+    h1, h2, h3 { line-height: 1.19; letter-spacing: -.02em; }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 10px 0 15px; }
+    h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); margin: 0 0 12px; }
+    h3 { font-size: 1.02rem; margin: 0 0 9px; }
+    p { margin: 0 0 14px; }
+    header p, .section-intro { max-width: 72ch; color: var(--muted); }
+    section { margin: 34px 0 42px; }
+    .label { color: var(--blue); font-size: .875rem; font-weight: 750; }
+    .metrics, .pair { display: grid; gap: 14px; margin: 22px 0 0; }
+    .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metrics div, figure, .table { background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    .metrics div { padding: 16px 17px; }
+    dt { color: var(--muted); font-size: .84rem; }
+    dd { margin: 2px 0 0; font-size: clamp(1.16rem, 2.5vw, 1.5rem); font-weight: 720; }
+    figure { margin: 0; padding: 13px; }
+    figure a { display: block; border-radius: 7px; overflow: hidden; }
+    img, video { display: block; width: 100%; height: auto; }
+    video { background: #141b25; border-radius: 10px; aspect-ratio: 16 / 9; }
+    figcaption { padding: 9px 2px 0; color: var(--muted); font-size: .89rem; }
+    .table { overflow: hidden; }
+    table { border-collapse: collapse; width: 100%; }
+    caption { padding: 12px 16px; text-align: left; color: var(--muted); font-size: .875rem; }
+    th, td { text-align: left; vertical-align: top; border-top: 1px solid var(--line); padding: 10px 14px; }
+    thead th { background: #f0f4fa; font-size: .86rem; }
+    tbody th { white-space: nowrap; }
+    .downloads { display: flex; flex-wrap: wrap; gap: 11px 18px; padding: 0; list-style: none; }
+    footer { margin: 18px 0 46px; padding-top: 22px; border-top: 1px solid var(--line); }
+    footer p { color: var(--muted); }
+    @media (max-width: 680px) {
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pair { grid-template-columns: 1fr; }
+      th, td { padding: 9px; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Experiment navigation">
+    <a href="../../index.html#map/E01/setup">← Experiment map</a>
+    <span>MiniAloha · E01</span>
+  </nav>
+  <main>
+    <header>
+      <p class="label">E01 · Simulation baseline</p>
+      <h1>DovSG integration in Isaac Sim</h1>
+      <p>MiniAloha captured RGB and aligned depth in a procedural tabletop room. DovSG built an object graph, updated it after scene changes, and reloaded the saved memory in a fresh process.</p>
+      <dl class="metrics">
+        <div><dt>RGB-D observations</dt><dd>40</dd></div>
+        <div><dt>Scenarios executed</dt><dd>7</dd></div>
+        <div><dt>Scripted remote move</dt><dd>17.7 cm</dd></div>
+        <div><dt>Remote centroid error</dt><dd>≈14 mm</dd></div>
+      </dl>
+    </header>
+    <section aria-labelledby="replay">
+      <h2 id="replay">Remote relocation</h2>
+      <p class="section-intro">Six annotated views from the relocation scenario pair DovSG’s per-view detections with the fused graphs. Each recorded view is held for two seconds.</p>
+      <figure>
+        <video controls preload="metadata" playsinline poster="replay-poster.jpg" aria-label="Annotated DovSG relocation replay">
+          <source src="relocation-replay.mp4" type="video/mp4">
+          <a href="relocation-replay.mp4">Download the annotated replay</a>
+        </video>
+        <figcaption>Step 0 detected the remote as <code>remote_0</code>. Step 1 detected it at the new location as <code>remote_4</code>. The new ID shows that identity continuity failed.</figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="graphs">
+      <h2 id="graphs">Scene graphs before and after</h2>
+      <div class="pair">
+        <figure>
+          <h3>Step 0 · Four spatial instances</h3>
+          <a href="graph-before.png"><img src="graph-before.png" alt="DovSG graph before relocation, with remote_0 and three other object nodes linked to floor_0."></a>
+          <figcaption>The remote was 14.1 mm from its scripted center.</figcaption>
+        </figure>
+        <figure>
+          <h3>Step 1 · Five spatial instances</h3>
+          <a href="graph-after.png"><img src="graph-after.png" alt="DovSG graph after relocation, with remote_4 and four other object nodes linked to floor_0."></a>
+          <figcaption>The remote was 14.3 mm from its new scripted center. Both inferred floor support edges were incorrect for the tabletop fixture.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section aria-labelledby="cloud">
+      <h2 id="cloud">Where the graph placed the remote</h2>
+      <figure>
+        <a href="tabletop-centroids.png"><img src="tabletop-centroids.png" alt="Top-down view of the reconstructed tabletop point clouds before and after relocation, with DovSG and scripted remote centroids."></a>
+        <figcaption>Top-down crop of the saved DovSG voxel clouds. Height-filtered points give tabletop context. Centroid errors are measured in 3D.</figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="outcomes">
+      <h2 id="outcomes">Baseline outcomes</h2>
+      <div class="table">
+        <table>
+          <caption>Local benchmark IDs within tracker experiment E01</caption>
+          <thead><tr><th scope="col">Scenario</th><th scope="col">Observed outcome</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">E01 · Single view</th><td>Six spatial instances. Two of five visible labeled targets matched.</td></tr>
+            <tr><th scope="row">E02 · More views</th><td>The remote kept its ID. One of two matched objects changed ID.</td></tr>
+            <tr><th scope="row">E03 · Relocation</th><td>DovSG found the remote at the new position and assigned a new ID.</td></tr>
+            <tr><th scope="row">E04 · Occlusion</th><td>The hidden remote stayed in memory. DovSG assigned a new ID after reveal.</td></tr>
+            <tr><th scope="row">E05 · Removal</th><td>The removed remote’s previous ID was absent after the update.</td></tr>
+            <tr><th scope="row">E06 · Restart</th><td>The initial graph checksum and the remote ID were retained after a fresh process resumed.</td></tr>
+            <tr><th scope="row">E07 · Containment</th><td>The hidden remote was lost from the graph. Its motion with the closed box was not inferred.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="data">
+      <h2 id="data">Evidence files</h2>
+      <ul class="downloads">
+        <li><a href="relocation-metrics.csv">Relocation metrics CSV</a></li>
+        <li><a href="graph-before.json">Initial graph JSON</a></li>
+        <li><a href="graph-after.json">Updated graph JSON</a></li>
+        <li><a href="graph-delta.json">Graph delta JSON</a></li>
+        <li><a href="single-view-graph.png">Single-view baseline graph</a></li>
+        <li><a href="relocation-replay.mp4">Annotated replay MP4</a></li>
+      </ul>
+      <p class="section-intro">Isaac Sim 6.0.1 RC7 rendered a 640×480 D415-style camera with scripted base poses. The benchmark used simulator camera poses. On the separate six-view estimated-pose run, the largest relative pose errors were 6.6 mm and 0.52°. Driven navigation and real-world sensing remain to be validated.</p>
+    </section>
+    <footer>
+      <p>E02 tracks changes to the Isaac Sim environment and the comparison with this baseline.</p>
+      <a href="../../index.html#map/E02/setup">E02 · Isaac Sim 환경 업데이트 →</a>
+    </footer>
+  </main>
+</body>
+</html>

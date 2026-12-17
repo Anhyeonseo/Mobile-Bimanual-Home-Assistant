@@ -458,6 +458,7 @@ function bodyPanel(e){
  ${act('export',icon('down')+e.id+'.json','ghost mono',e.id,'메모가 포함된 '+e.id+'.json 저장')}
  </div></div>
  ${changed?'<details class="more"><summary>공유 메모 확인</summary><pre class="sharedText">'+esc(e.body||'')+'</pre></details>':''}
+ ${e.evidence?'<p><a href="'+esc(e.evidence)+'">검증 결과 · 영상 · 그래프 ↗</a></p>':''}
  <textarea id="noteBody" aria-label="실험 메모" placeholder="자유롭게 기록하세요. ‘변경:’과 ‘결과:’로 시작하는 줄은 카드에 표시됩니다." spellcheck="false"></textarea>
  <input type="file" hidden id="bodyFile" accept=".json,application/json">
  <small id="noteState" role="status">${esc(noteState(e))}</small>
@@ -526,6 +527,7 @@ function prepare(data,local=drafts){
      const root=x.id==='E00';
      if(!x.title||root!==(x.parent===null))throw Error('Incomplete setup');
      if(('layout' in x&&(root||!isFree(x)))||('body' in x&&typeof x.body!=='string')||['goal','status'].some(k=>k in x&&(typeof x[k]!=='string'||!x[k].trim())))throw Error('Invalid notes or status');
+     if('evidence' in x&&(root||!isFree(x)||x.evidence!==`evidence/${x.id}/index.html`))throw Error('Invalid experiment evidence path');
      for(const key of ['question','comparison','protocol','setup','metrics']){
        if(!root&&!(key in x))continue;
        const v=x[key];

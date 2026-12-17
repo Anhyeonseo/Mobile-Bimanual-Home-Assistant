@@ -1,0 +1,12 @@
+{
+  "type": "experiment",
+  "id": "E02",
+  "parent": "E01",
+  "relation": "derived",
+  "lane": "main",
+  "title": "Isaac Sim 환경 업데이트",
+  "status": "Planned",
+  "layout": "freeform",
+  "goal": "Isaac Sim 장면과 시점을 개선하고 E01의 기준 결과와 비교",
+  "body": "변경: Isaac Sim 환경 업데이트를 위한 후속 실험.\n\nE01의 작업대 환경과 초기 결과를 기준으로 방 구성, 물체 배치, 촬영 시점을 검토한다. 환경 조건을 기록하고 동일한 검출·위치 오차·객체 ID 지표로 비교한다.\n\n아직 실행 결과가 없다.\n"
+}

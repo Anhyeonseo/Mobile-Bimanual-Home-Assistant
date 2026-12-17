@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "step": 0,
+  "pose_source": "ground_truth",
+  "engine": "DovSG",
+  "upstream_revision": "b355987a1ca586f7756f025820fddc24166d75af",
+  "nodes": [
+    {
+      "id": "blue bottle_0",
+      "class_name": "blue bottle",
+      "center_m": [
+        0.7595348837209304,
+        -0.20093023255813958,
+        0.6744186046511625
+      ],
+      "bounds_m": [
+        [
+          0.75,
+          -0.2300000000000001,
+          0.6400000000000001
+        ],
+        [
+          0.8,
+          -0.18000000000000016,
+          0.72
+        ]
+      ]
+    },
+    {
+      "id": "floor_0",
+      "class_name": "floor",
+      "center_m": null,
+      "bounds_m": null
+    },
+    {
+      "id": "green container_3",
+      "class_name": "green container",
+      "center_m": [
+        0.556674816625919,
+        -0.1279706601466989,
+        0.688239608801956
+      ],
+      "bounds_m": [
+        [
+          0.53,
+          -0.2500000000000001,
+          0.6400000000000001
+        ],
+        [
+          0.6100000000000001,
+          -0.040000000000000036,
+          0.71
+        ]
+      ]
+    },
+    {
+      "id": "remote_0",
+      "class_name": "remote",
+      "center_m": [
+        0.5091025641025649,
+        0.06166666666666655,
+        0.6552564102564084
+      ],
+      "bounds_m": [
+        [
+          0.49000000000000005,
+          -0.030000000000000027,
+          0.6400000000000001
+        ],
+        [
+          0.54,
+          0.1499999999999999,
+          0.6599999999999999
+        ]
+      ]
+    },
+    {
+      "id": "yellow bottle_1",
+      "class_name": "yellow bottle",
+      "center_m": [
+        0.8002999999999983,
+        0.010599999999999905,
+        0.6735999999999999
+      ],
+      "bounds_m": [
+        [
+          0.79,
+          -0.020000000000000018,
+          0.6400000000000001
+        ],
+        [
+          0.8200000000000001,
+          0.039999999999999813,
+          0.71
+        ]
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "blue bottle_0",
+      "target": "floor_0",
+      "relation": "on"
+    },
+    {
+      "source": "green container_3",
+      "target": "floor_0",
+      "relation": "on"
+    },
+    {
+      "source": "remote_0",
+      "target": "floor_0",
+      "relation": "on"
+    },
+    {
+      "source": "yellow bottle_1",
+      "target": "floor_0",
+      "relation": "on"
+    }
+  ],
+  "runtime": {
+    "frames": 3,
+    "geometry_s": 1.5390213749997201,
+    "semantic_inference_s": 15.275662789998023,
+    "fusion_and_graph_s": 0.08019323000189615,
+    "processing_s": 16.894876934999047,
+    "processing_fps": 0.17756862104069354,
+    "process_peak_rss_mib": 8940.4296875,
+    "torch_peak_allocated_mib": 7778.423828125,
+    "removed_voxels": 0,
+    "voxel_count": 13857,
+    "instance_count": 4
+  },
+  "evidence_scope": "Graph topology and geometry exported from the saved simulation snapshot."
+}
