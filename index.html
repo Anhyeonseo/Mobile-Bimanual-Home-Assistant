@@ -53,31 +53,33 @@ main{height:calc(100dvh - 72px);display:grid;grid-template-columns:minmax(0,1fr)
 .card:hover{background:white;box-shadow:0 0 0 2px #839eef,0 6px 18px #2146901f}
 .card canvas{display:block;width:100%;height:147px;background:#101a32;pointer-events:none}
 .cardbody{display:block;padding:13px 17px 15px}
-.badge{display:inline-flex;align-items:center;gap:6px;color:#825612;font-weight:600;background:#fff5da;border-radius:20px;padding:3px 9px;font-size:12px;line-height:17px}
-.badge:before{content:"";height:6px;width:6px;border-radius:50%;background:#e99c1b}
+.badge{display:inline-flex;align-items:center;max-width:100%;overflow-wrap:anywhere;gap:6px;color:#825612;font-weight:600;background:#fff5da;border-radius:20px;padding:3px 9px;font-size:12px;line-height:17px}
+.badge:before{content:"";flex:none;height:6px;width:6px;border-radius:50%;background:#e99c1b}
 .badge.blue{background:#eaf0ff;color:#3653ab}.badge.blue:before{background:#446cdf}
 .badge.green{background:#ddf6ee;color:#106650}.badge.green:before{background:#11946c}
 .badge.gray{background:#eceff5;color:#55657c}.badge.gray:before{background:#79879c}
 .tag{display:inline-block;font:600 12px/1.4 var(--mono);letter-spacing:.01em;background:#eef2ff;color:#3556c7;border:1px solid #dbe4ff;padding:3px 8px;border-radius:6px;white-space:nowrap}
 .card .small{font-size:12px;color:#67768e;font-weight:500}
 .card strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:21px;letter-spacing:-.65px;margin-top:7px;font-weight:680}
-.compact .card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:13px 15px;border-radius:12px;box-shadow:var(--shadow)}
+.compact .card{display:flex;height:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:12px 14px;border-radius:12px;box-shadow:var(--shadow)}
 .compact.selected .card{border-color:#4768d8;box-shadow:0 0 0 1px #4768d8,0 0 0 5px #466cdf12,0 5px 16px #20437810}
 .compact .card:hover{border-color:#557adf}
 .compact .card>.spread{height:21px;flex:none;gap:6px}
 .compact .card .tag{font-size:11px;padding:2px 6px;max-width:85px;overflow:hidden;text-overflow:ellipsis}
-.compact .card .badge{font-size:11px;line-height:16px;padding:2px 8px;white-space:nowrap;overflow:hidden}
-.compact .card strong{font-size:17px;line-height:23px;letter-spacing:-.5px;margin:8px 0 10px;flex:none}
+.compact .card .badge{font-size:11px;line-height:16px;gap:4px;padding:2px 6px}
+.compact .card strong{font-size:17px;line-height:23px;letter-spacing:-.5px;margin:7px 0 8px;flex:none}
 .openCount{font-size:11px;color:#9d491a;white-space:nowrap}
 .facts{display:grid;gap:6px}
 .fact{display:grid;grid-template-columns:32px minmax(0,1fr);gap:7px;font-size:13px;line-height:18px;text-align:left}
 .factLabel{color:#65728b;font-size:12px;font-weight:600}
-.factValue{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-height:36px;overflow:hidden;overflow-wrap:anywhere;word-break:keep-all;font-weight:450;color:#2a3a51}
+.factValue{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;max-height:54px;min-width:0;overflow:hidden;overflow-wrap:anywhere;word-break:keep-all;font-weight:450;color:#2a3a51}
 .factValue.faint{color:#68778d}
-.node .card .spread{padding-right:32px;gap:6px}
-.node .card .spread>.row{min-width:0;overflow:hidden;gap:7px}
+.node .card .spread{padding-right:28px;gap:6px}
+.node .card .spread>.row{min-width:0;flex:none;max-width:68%;overflow:hidden;gap:7px}
 .node .card .spread>.row>.small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.node .card .spread>.badge{max-width:115px;flex:none;overflow:hidden}.node .card .spread>.row>.tag{min-width:0;max-width:82px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis}
+.node .card .spread>.badge{min-width:0;white-space:nowrap}
+.node .card .spread>.badge>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.node .card .spread>.row>.tag{min-width:0;max-width:82px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis}
 .node .branch{position:absolute;z-index:1;top:12px;right:12px;width:24px;height:24px;border:0;border-radius:6px;background:#f0f4fb;color:#43597b;padding:0}
 .node.root .branch{top:161px;right:16px}
 .branch .i{width:16px;height:16px;stroke-width:2}
@@ -411,7 +413,7 @@ const environment=x=>x==='real'?'Hardware':'Simulation';
 const latest=(id,target)=>runs.find(r=>r.experiment===id&&r.env===target);
 const isDraft=r=>drafts.includes(r);
 const available=id=>drafts.find(r=>r.id===id)||byID.get(id);
-const badge=(s,c='')=>`<span class="badge ${c}">${esc(s)}</span>`;
+const badge=(s,c='')=>`<span class="badge ${c}" title="${esc(s)}"><span>${esc(s)}</span></span>`;
 const mark=r=>isDraft(r)?act('record','Local draft','tag',r.id,'Review draft '+r.id):'';
 const label=e=>latest(e.id,'real')?badge('Hardware tested','green'):latest(e.id,'sim')?badge('Sim tested','blue'):e.status?badge(e.status,'blue'):badge('Planned');
 const currentIssue=i=>updates.find(u=>u.issue===i.id)?.status||'open';
@@ -474,7 +476,11 @@ function bindNotes(e){
  box.value=noteBody(e);
  box.oninput=()=>{
    saveNote(e,box.value);$('noteState').textContent=noteState(e);
-   const facts=$('facts-'+e.id);if(facts)facts.innerHTML=summaryMarkup(e)
+   const facts=$('facts-'+e.id);
+   if(facts){
+     facts.innerHTML=summaryMarkup(e);
+     if($('node-'+e.id).offsetHeight!==points.get(e.id)?.h)layoutGraph()
+   }
  };
  $('bodyFile').onchange=async ev=>{
    const input=ev.target,file=input.files?.[0];if(!file)return;
@@ -638,17 +644,20 @@ function connection(parent,child,kind,vertical){
  return arrow(kind,'edge',`M${start} ${parent.cy} C${mid} ${parent.cy} ${mid} ${child.cy} ${end} ${child.cy}`)
 }
 const rootSize={w:362,h:244},branchSize={w:286,h:164};
-function graph(){
+function layoutGraph(){
  const children=new Map(experiments.map(e=>[e.id,[]]));
  for(const e of experiments)if(e.parent)children.get(e.parent).push(e);
  for(const list of children.values())list.sort((a,b)=>Number(lanes.get(a.id)==='side')-Number(lanes.get(b.id)==='side')||a.id.localeCompare(b.id,undefined,{numeric:true}));
  const vertical=$('graph').clientWidth<620;
+ // Measure in unscaled CSS pixels before writing any positions.
+ const heights=new Map(experiments.map(e=>[e.id,e.parent?$('node-'+e.id).offsetHeight||branchSize.h:rootSize.h]));
+ const rowHeight=Math.max(branchSize.h,...experiments.filter(e=>e.parent).map(e=>heights.get(e.id)));
  points.clear();
  // Each subtree starts on its parent's line. Reserve the first row for the main sequence.
  let nextRow=1;
  function tree(e,level,row=0){
-   const {w,h}=e.parent?branchSize:rootSize;
-   const center=vertical?rootSize.w/2+row*(branchSize.w+56):rootSize.h/2+row*(branchSize.h+34);
+   const w=e.parent?branchSize.w:rootSize.w,h=heights.get(e.id);
+   const center=vertical?rootSize.w/2+row*(branchSize.w+56):rootSize.h/2+row*(rowHeight+34);
    const x=vertical?center-w/2:level,y=vertical?level:center-h/2;
    points.set(e.id,{x,y,w,h,cy:y+h/2});
    children.get(e.id).forEach((c,i)=>{
@@ -657,20 +666,29 @@ function graph(){
    })
  }
  tree(byID.get('E00'),0);
- let paths='<defs>'+Object.keys(relations).map(k=>marker(k,'edge')).join('')+'</defs>',cards='';
+ let paths='<defs>'+Object.keys(relations).map(k=>marker(k,'edge')).join('')+'</defs>';
  for(const e of experiments){
-   const box=points.get(e.id),{x,y,w,h}=box,p=points.get(e.parent);
+   const box=points.get(e.id),p=points.get(e.parent);
+   $('node-'+e.id).style.transform=`translate(${box.x}px,${box.y}px)`;
    const kind=e.relation||'derived';
    if(p)paths+=connection(p,box,kind,vertical);
+ }
+ $('lines').innerHTML=paths
+}
+function graph(){
+ let cards='';
+ for(const e of experiments){
+   const {w,h}=e.parent?branchSize:rootSize,p=e.parent;
    const open=openIssues().filter(i=>i.experiment===e.id).length;
    const issuesText=open?'<span class="openCount">이슈 '+open+'</span>':'';
    const top=`<span class="spread"><span class="row"><span class="tag" title="${esc(numberOf(e.id))}">${esc(numberOf(e.id))}</span>${isDraft(e)?'<span class="small">초안</span>':e.parent?'':'<span class="small">Root experiment</span>'}${issuesText}</span>${e.parent&&runs.some(r=>r.experiment===e.id)?'':label(e)}</span>`;
    const card=e.parent
       ? `${top}<strong title="${esc(e.title)}">${esc(e.title)}</strong><span class="facts" id="facts-${e.id}">${summaryMarkup(e)}</span>`
       : `<canvas aria-label="Concept illustration of the setup"></canvas><span class="cardbody">${top}<strong>${esc(e.title)}</strong></span>`;
-   cards+=`<div class="node ${e.parent?'compact':'root'} ${active===e.id?'selected':''}" style="width:${w}px;height:${h}px;transform:translate(${x}px,${y}px)"><button data-action="select" data-id="${e.id}" ${p?'aria-describedby="parent-'+e.id+'"':''} class="card" aria-pressed="${active===e.id}">${card}</button>${p?'<span hidden id="parent-'+e.id+'">'+esc(numberOf(e.parent))+'에서 파생된 실험</span>':''}${act('branch',icon('plus'),'branch',e.id,numberOf(e.id)+'에서 실험 분기')}</div>`
+   cards+=`<div id="node-${e.id}" class="node ${e.parent?'compact':'root'} ${active===e.id?'selected':''}" style="width:${w}px;${e.parent?'':'height:'+h+'px'}"><button data-action="select" data-id="${e.id}" ${p?'aria-describedby="parent-'+e.id+'"':''} class="card" style="min-height:${h}px" aria-pressed="${active===e.id}">${card}</button>${p?'<span hidden id="parent-'+e.id+'">'+esc(numberOf(e.parent))+'에서 파생된 실험</span>':''}${act('branch',icon('plus'),'branch',e.id,numberOf(e.id)+'에서 실험 분기')}</div>`
  }
- $('world').innerHTML='<svg id="lines" aria-hidden="true" fill="none" stroke-width="1.7">'+paths+'</svg>'+cards;
+ $('world').innerHTML='<svg id="lines" aria-hidden="true" fill="none" stroke-width="1.7"></svg>'+cards;
+ layoutGraph();
  const canvas=$('world').querySelectorAll('canvas')[0];
  if(canvas){
    if(!graph.sample){graph.sample=document.createElement('canvas');drawScene(graph.sample)}

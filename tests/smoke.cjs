@@ -52,7 +52,7 @@ assert(run('points.get("E00").cy===points.get("E01").cy'));
 assert(run('points.get("E01").w<points.get("E00").w && points.get("E01").h<points.get("E00").h'));
 assert(run('points.get("E00").h===244 && points.get("E01").h===164'));
 assert.match(el('world').innerHTML,/node compact selected/);
-assert.match(el('world').innerHTML,/marker-end="url\(#edge-derived\)"/);
+assert.match(el('lines').innerHTML,/marker-end="url\(#edge-derived\)"/);
 assert.match(el('legend').innerHTML,/marker-end="url\(#key-derived\)"/);
 assert.match(el('legend').innerHTML,/기준 실험.*파생 실험/);
 assert.equal(run("Object.keys(relations).length"),1);
@@ -95,7 +95,7 @@ submit({title:''});assert.match(el('err').textContent,/title/);
 save({title:'<script src=evil>'});
 assert.equal(run('active'),'E00a');assert.equal(run('points.get("E00a").x'),446);
 assert.equal(run('byID.get("E00a").relation'),'derived');
-assert.equal(el('world').innerHTML.match(/data-relation="derived"/g).length,2);
+assert.equal(el('lines').innerHTML.match(/data-relation="derived"/g).length,2);
 assert(run('points.get("E01").y+points.get("E01").h < points.get("E00a").y'));
 assert.equal(el('world').innerHTML.match(/<canvas/g).length,1);
 assert.equal(run('setupFor(byID.get("E00a")).protocol'),'box-search-v1');
@@ -233,3 +233,20 @@ assert.equal(run('byID.get("E02").lane'),'main');
 assert.equal(run('runs.filter(r=>r.experiment==="E02").length'),0);
 assert.throws(()=>run('prepare([published[0],{...published[1],evidence:"javascript:alert(1)"},published[2]])'),/evidence path/);
 console.log('Pass: E01 evidence link and E02 main-line follow-up load from shared records.');
+
+// Keep this check independent of later updates to the published experiment.
+run("prepare(published.map(r=>r.id==='E01'?{...r,status:'Simulation baseline recorded',body:'결과: 시뮬레이션 위치 오차 약 14 mm'}:r));graph()");
+assert.match(el('world').innerHTML,/title="Simulation baseline recorded"><span>Simulation baseline recorded<\/span>/);
+assert.match(el('world').innerHTML,/위치 오차 약 14 mm/);
+assert.match(html,/\.badge>span\{[^}]*text-overflow:ellipsis/);
+assert.match(html,/\.factValue\{[^}]*-webkit-line-clamp:3/);
+// The mock has no layout engine. Supply a measured height to exercise reflow.
+viewport={w:1000,h:760};el('node-E01').offsetHeight=199;run('graph()');
+assert.equal(run('points.get("E01").h'),199);
+assert(run('points.get("E00").cy===points.get("E01").cy&&points.get("E01").cy===points.get("E02").cy'));
+assert.equal(run('points.get("E02").h'),164);
+viewport={w:370,h:700};run('graph()');
+assert(run('points.get("E02").y===points.get("E01").y+199+54'));
+el('node-E01').offsetHeight=164;el('noteBody').value='변경: 수정';el('noteBody').oninput();
+assert(run('points.get("E02").y===points.get("E01").y+164+54'));
+console.log('Pass: status label, long summaries, main-line alignment and mobile reflow after editing.');
