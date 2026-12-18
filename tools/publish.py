@@ -14,7 +14,7 @@ REPO = 'Anhyeonseo/Mobile-Bimanual-Home-Assistant'
 BRANCH = 'tracker'
 
 # Only reviewed public assets belong in the initial branch. Never collect arbitrary
-# media, local uploads, or other files alongside the simulated E01 evidence.
+# media, local uploads, or other files alongside the reviewed simulation evidence.
 PUBLIC_FILES = (
     'index.html', 'records.json', '_config.yml', 'README.md', 'AGENTS.md',
     'tools/check.py', 'tools/publish.py', 'tools/standalone.py', 'tests/test_check.py', 'tests/test_publish.py',
@@ -24,6 +24,7 @@ PUBLIC_FILES = (
     'evidence/E01/graph-before.json', 'evidence/E01/graph-after.json', 'evidence/E01/graph-delta.json',
     'evidence/E01/single-view-graph.png', 'evidence/E01/tabletop-centroids.png',
     'evidence/E01/relocation-metrics.csv', 'evidence/E01/relocation-replay.mp4', 'evidence/E01/replay-poster.jpg',
+    'evidence/E02/living-room.mp4', 'evidence/E02/workshop.mp4', 'evidence/E02/break-room.mp4',
 )
 
 def github(path, payload=None):

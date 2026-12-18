@@ -1,6 +1,6 @@
 # MiniAloha experiment map
 
-The map opens on E01 with the DovSG replay, relocation graphs, point cloud, seven benchmark outcomes and data downloads. These are simulation results. E00 describes the remote-search protocol. E02 is its own planned experiment.
+The map opens on E01 with the DovSG replay, relocation graphs, point cloud, seven benchmark outcomes and data downloads. These are simulation results. E00 describes the remote-search protocol. E02 includes three rendered room videos covering nine staged scenarios. Its perception metrics are still unmeasured.
 
 ## Experiment pages
 

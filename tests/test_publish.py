@@ -28,6 +28,14 @@ class Publication(unittest.TestCase):
             self.assertEqual(base64.b64decode(tree[path]['content'], validate=True),
                              (publish.ROOT / path).read_bytes())
 
+    def test_e02_room_videos(self):
+        files = {item['path']: item for item in publish.files()}
+        for room in ('living-room', 'workshop', 'break-room'):
+            path = f'evidence/E02/{room}.mp4'
+            self.assertEqual(files[path]['encoding'], 'base64')
+            self.assertEqual(base64.b64decode(files[path]['content'], validate=True),
+                             (publish.ROOT / path).read_bytes())
+
     def test_allowlist_and_symlink_guard(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()

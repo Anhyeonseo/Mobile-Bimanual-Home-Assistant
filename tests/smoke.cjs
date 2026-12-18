@@ -240,6 +240,14 @@ assert.equal(run('byID.get("E02").lane'),'main');
 assert.equal(run('runs.filter(r=>r.experiment==="E02").length'),0);
 assert.throws(()=>run('prepare([published[0],{...published[1],evidence:"javascript:alert(1)"},published[2]])'),/evidence path/);
 console.log('Pass: E01 inline evidence and E02 main-line follow-up load from shared records.');
+run("route('map/E02/setup')");
+for (const room of ['living-room', 'workshop', 'break-room']) {
+  assert(el('side').innerHTML.includes('src="evidence/E02/'+room+'.mp4"'));
+}
+assert.doesNotMatch(el('side').innerHTML,/evidence\/E02\/index\.html/);
+run("route('map/E01/setup')");
+console.log('Pass: E02 room videos render inline on the shared Markdown page.');
+
 
 // Keep this check independent of later updates to the published experiment.
 run("prepare(published.map(r=>r.id==='E01'?{...r,status:'Simulation baseline recorded',body:'결과: 시뮬레이션 위치 오차 약 14 mm'}:r));graph()");
