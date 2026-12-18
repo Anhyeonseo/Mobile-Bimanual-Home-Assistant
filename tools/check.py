@@ -34,10 +34,10 @@ def check_fields(r):
     required = set(FIELDS[kind].split())
     optional = {"note"} if kind in ("run", "issue") else set()
     if kind == "experiment":
-        optional.update(("number", "lane"))
+        optional.update(("number", "lane", "body"))
         if r.get("id") != "E00":
             optional.update(("question", "setup", "comparison", "metrics", "protocol",
-                             "layout", "goal", "body", "status", "relation", "evidence"))
+                             "layout", "goal", "status", "relation", "evidence"))
             required -= optional
     elif kind == "run":
         optional.update(("method", "change", "config"))

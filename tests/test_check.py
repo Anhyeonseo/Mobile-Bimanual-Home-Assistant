@@ -18,6 +18,7 @@ class TrackerCheck(unittest.TestCase):
         self.root = json.loads((check.RECORDS / "E00.json").read_text(encoding="utf-8"))
         self.root.pop("number", None)
         self.root.pop("lane", None)
+        self.root.pop("body", None)
         event = dict(experiment="E01", at="2026-12-17T12:00:00Z", commit="a" * 40)
         self.rows = [
             self.root, dict(self.root, id="E01", parent="E00"),
@@ -113,9 +114,21 @@ class TrackerCheck(unittest.TestCase):
         for changes in ({"layout": "other"}, {"goal": " "}, {"status": ""}, {"body": None}):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 check.check_fields(dict(child, **changes))
-        for field in ("layout", "goal", "body", "status"):
+        for field in ("layout", "goal", "status"):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 check.check_fields(dict(self.root, **{field: child[field]}))
+
+    def test_markdown_body_for_all_experiments(self):
+        for experiment in self.rows[:2]:
+            self.write(dict(experiment, body="## 결과\n\n![장면](evidence/E01/graph-before.png)"))
+            check.check_fields(dict(experiment, body=""))
+            for value in (None, 12, [], {}):
+                with self.subTest(id=experiment["id"], value=value), self.assertRaises(ValueError):
+                    check.check_fields(dict(experiment, body=value))
+        self.assertEqual(check.validate(self.records), [])
+        for event in self.rows[2:]:
+            with self.assertRaises(ValueError):
+                check.check_fields(dict(event, body="experiment only"))
 
     def test_text_only_run(self):
         run = dict(type="run", id="R1", experiment="E01", at="2026-12-17T12:00:00Z",

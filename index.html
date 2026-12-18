@@ -174,13 +174,6 @@ main.full{grid-template-columns:1fr}main.full aside{display:none}
 @media(max-width:860px){header{height:106px;padding:0 16px;flex-wrap:wrap;gap:0;align-content:space-evenly}header nav{order:3;width:100%;height:41px;align-self:auto;justify-content:space-between}header nav button{font-size:13px;gap:6px}header nav button[aria-current=true]:after{bottom:-5px}header nav .i{width:16px}header nav .count{display:inline-block}.topactions .primary{font-size:13px;padding:7px 10px}.topactions .repo{padding:7px}.brand{font-size:18px;gap:7px}.brand svg{width:29px}main{height:auto;display:block}#graph{height:clamp(465px,61dvh,560px)}main.full #graph{height:calc(100dvh - 106px)}aside{border-left:0;border-top:1px solid var(--line)}#list{height:auto;padding:24px 17px}.tools{top:13px}.foottools{bottom:12px}.inner{padding:19px 21px 13px}.details{padding:18px 21px}.subnav{padding:0 21px}.sheet input{max-width:100%}.sheet .spread{flex-wrap:wrap}.sheet h1{font-size:23px}}
 @media(max-width:540px){.topactions{gap:5px}.topactions .primary{font-size:12px;gap:5px;padding:7px 8px}.repo{border:none!important;box-shadow:none!important}.topactions .primary .i{width:16px}.foottools{left:12px;right:12px}.tools{left:12px;right:12px}header nav{gap:8px}header nav .count{display:none}header nav button{font-size:12.5px}#searchbox{width:205px}.sheet select{max-width:100%}#nNodes{font-size:11px;padding:3px}dialog{padding:19px}.actions .btn{font-size:13px}}
 @media(max-width:370px){header nav button svg.i{display:none}.topactions .repo{display:none}.brand{font-size:16px}.controls button{padding:5px}}
-#noteBody{display:block;background:#fff;color:#182338;color-scheme:only light;border:1px solid #cad6ea;border-radius:10px;resize:vertical;padding:14px 15px;margin:10px 0 4px;line-height:1.75;width:100%;height:clamp(190px,30vh,385px);min-height:140px;font-size:15px;tab-size:2}
-#noteBody::placeholder{color:#6b7b96;opacity:1}
-#noteBody:focus{outline:2px solid #85a3f0;outline-offset:1px}
-.sharedText{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;background:#f2f6fd;max-height:200px;overflow:auto}
-#noteState{font-size:12px;line-height:1.45}
-#noteBody:focus-visible{outline-color:#5579db}
-@media(max-width:540px){#noteBody{font-size:16px}}
 #legend,.legendItem{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 #legend{padding:9px 14px;color:#354762;font-size:13px;font-weight:550;line-height:20px;white-space:nowrap}
 .legendItem{gap:9px;flex-wrap:nowrap}.legendItem svg{flex:none}
@@ -203,7 +196,9 @@ main.full{grid-template-columns:1fr}main.full aside{display:none}
 .renumber:hover{background:#dce6ff;border-color:#91aae1}
 .inner>.spread>.row:first-child{flex-wrap:wrap;min-width:0;gap:6px}
 .inner>.spread>.row:last-child{flex-shrink:0}
-</style></head>
+</style>
+<link rel="stylesheet" href="assets/page.css">
+</head>
 <body>
 <header>
 <a class="brand" href="#map" aria-label="MiniAloha map"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="10" fill="#3659db"/><g fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 13 10-5.5L28 13v10l-10 5.5L8 23zm0 0 10 5.5L28 13M18 18.5v10"/><path d="m13 10 10 6v6" opacity=".65"/></g></svg>MiniAloha</a>
@@ -215,16 +210,19 @@ main.full{grid-template-columns:1fr}main.full aside{display:none}
 <div id="world"></div>
 <div class="tools">
 <div id="searchbox" class="float"><div><span data-icon="search"></span><input autocomplete="off" id="search" type="search" placeholder="Find experiment…" aria-label="Find experiment"><kbd>/</kbd></div><div id="results" hidden class="float"></div></div>
-<div class="row"><button id="sync" class="float"></button><button id="full" class="icon float" title="Expand map" aria-label="Expand map"></button></div>
+<div class="row"><button id="sync" class="float"></button><button id="full" class="float" aria-controls="side" aria-expanded="true"></button></div>
 </div>
 <div class="foottools"><div class="controls float" id="zoom"></div><div id="legend" class="float" role="group" aria-label="실험 관계 범례"></div><span id="nNodes"></span></div>
 </section>
-<aside id="side" aria-label="Experiment details"></aside>
+<aside id="side" aria-label="Experiment page"></aside>
 </main>
 <section id="list" hidden></section>
 <dialog id="modal" aria-labelledby="modalTitle"><form id="form"><div class="spread"><h2 id="modalTitle"></h2><button type="button" class="icon ghost" id="close" title="Close" aria-label="Close"></button></div><div id="fields"></div><div role="alert" id="err"></div><div class="actions" id="actions"></div></form></dialog>
+<dialog id="lightbox" aria-label="Full image"><form method="dialog"><button aria-label="Close image" class="icon" data-icon="close"></button></form><img id="fullImage" alt=""></dialog>
 <div id="toast" hidden role="status"></div>
-<script id="seed" type="application/json">[{"type": "experiment", "id": "E00", "parent": null, "title": "3DGS object memory", "question": "Can the robot find a hidden remote after someone moves the box containing it?", "setup": ["Capture calibrated RGB-D views of two or three opaque boxes. Use 3D Gaussian Splatting (3DGS) to reconstruct the scene.", "Watch a remote go into one box, then move the box. Track containment in a 3D scene graph and keep inferred positions separate from observations.", "Ask the robot which box to inspect first. Repeat with an ambiguous hand movement and mark any unseen transfer as unknown."], "comparison": "Compare the last observed location, time-based confidence decay and event-triggered checks. Use the same scenes and inspection budget for each method.", "metrics": ["First-choice accuracy", "Extra checks per trial"], "protocol": "box-search-v1"}, {"type": "experiment", "id": "E01", "parent": "E00", "relation": "derived", "lane": "main", "title": "3DGS · DovSG 시뮬레이션 연동", "status": "Initializing", "layout": "freeform", "goal": "DovSG 공개 코드를 MiniAloha에 통합해 시뮬레이션에서 실행", "body": ""}]</script>
+<script id="seed" type="application/json">[{"type": "experiment", "id": "E00", "parent": null, "title": "3DGS object memory", "question": "Can the robot find a hidden remote after someone moves the box containing it?", "setup": ["Capture calibrated RGB-D views of two or three opaque boxes. Use 3D Gaussian Splatting (3DGS) to reconstruct the scene.", "Watch a remote go into one box, then move the box. Track containment in a 3D scene graph and keep inferred positions separate from observations.", "Ask the robot which box to inspect first. Repeat with an ambiguous hand movement and mark any unseen transfer as unknown."], "comparison": "Compare the last observed location, time-based confidence decay and event-triggered checks. Use the same scenes and inspection budget for each method.", "metrics": ["First-choice accuracy", "Extra checks per trial"], "protocol": "box-search-v1"}, {"type": "experiment", "id": "E01", "parent": "E00", "relation": "derived", "lane": "main", "title": "3DGS · DovSG 시뮬레이션 연동", "status": "Simulation baseline recorded", "layout": "freeform", "goal": "DovSG 공개 코드를 MiniAloha에 통합해 시뮬레이션에서 실행", "body": "변경: Isaac Sim의 RGB-D 기록을 DovSG의 객체 인식, 3D 융합, 씬 그래프 갱신에 연결.\n결과: 시뮬레이션 7개 시나리오와 RGB-D 관측 40개를 처리. 리모컨 이동 전후 위치 오차 약 14 mm.\n\n## 리모컨을 17.7 cm 옮기면 같은 물체로 인식할까?\n\nDovSG는 옮긴 리모컨을 새 위치에서 찾았지만 **같은 물체로 인식하지 못했다.** 이동 전에는 `remote_0`, 이동 후에는 `remote_4`로 기록했다.\n\n![여섯 시점의 검출 결과와 융합한 씬 그래프를 2초씩 보여 준다.](evidence/E01/relocation-replay.mp4 \"evidence/E01/replay-poster.jpg\")\n\n## 이동 전후 씬 그래프\n\n![이동 전 · 객체 4개, 리모컨 중심 오차 14.1 mm](evidence/E01/graph-before.png)\n![이동 후 · 객체 5개, 리모컨 중심 오차 14.3 mm](evidence/E01/graph-after.png)\n\n두 그래프 모두 작업대 위에 놓인 리모컨의 지지면을 바닥(`floor_0`)으로 잘못 추정했다.\n\n### 포인트 클라우드에서 본 위치 오차\n\n![작업대를 위에서 본 모습. 리모컨의 기준 위치와 DovSG가 추정한 중심을 비교했다.](evidence/E01/tabletop-centroids.png)\n\n저장한 복셀 포인트 클라우드에서 작업대 높이 주변의 점만 골라 표시했다. 중심 오차는 **3차원 거리**로 계산했다.\n\n## 시나리오별 결과\n\n아래 E01–E07은 트래커의 E01 통합 실험 안에서 실행한 일곱 가지 테스트 번호다.\n\n| 테스트 | 관찰 결과 |\n| --- | --- |\n| E01 · 단일 시점 | 그래프에 객체 6개를 기록했다. 화면에 보이는 정답 객체 5개 중 2개를 올바르게 연결했다. |\n| E02 · 시점 추가 | 리모컨 ID는 유지됐다. 두 시점에서 모두 확인한 객체 2개 중 1개의 ID가 바뀌었다. |\n| E03 · 이동 | 새 위치에서 리모컨을 검출하고 새 ID를 부여했다. |\n| E04 · 가림 | 가려진 동안 리모컨을 기억했지만 다시 보이자 새 ID를 부여했다. |\n| E05 · 제거 | 리모컨을 치운 뒤 그래프를 갱신하자 기존 ID가 사라졌다. |\n| E06 · 재시작 | 새 프로세스에서 저장한 그래프를 불러와 관측을 추가했다. 초기 그래프 체크섬과 리모컨 ID가 유지됐다. |\n| E07 · 상자 수납 | 상자를 닫자 리모컨이 그래프에서 사라졌다. 상자와 함께 이동한다고 추론하지 못했다. |\n\n![단일 시점 테스트에서 생성한 DovSG 씬 그래프](evidence/E01/single-view-graph.png)\n\n## 실험 조건과 한계\n\n- **환경** — Isaac Sim 6.0.1 RC7에서 절차적으로 생성한 실내 작업대를 사용했다. MiniAloha의 베이스를 미리 정한 위치에 두고 촬영했다.\n- **관측** — D415를 모사한 카메라로 640×480 RGB 영상과 여기에 정렬된 깊이 영상을 기록했다. 일곱 테스트에는 시뮬레이터가 제공한 카메라 위치와 자세를 사용했다.\n- **자세 추정** — 카메라 위치와 자세를 직접 추정한 별도의 6시점 실험에서 최대 상대 오차는 이동 6.6 mm, 회전 0.52°였다.\n- **미검증 범위** — 로봇이 직접 주행하면서 관측하는 경우와 실물 센서 입력은 아직 검증하지 않았다.\n\n## 실험 데이터\n\n- [이동 전후 측정값 CSV](evidence/E01/relocation-metrics.csv) · [검출 영상 MP4](evidence/E01/relocation-replay.mp4)\n- [이동 전 그래프 JSON](evidence/E01/graph-before.json) · [이동 후 그래프 JSON](evidence/E01/graph-after.json) · [그래프 변경 내역 JSON](evidence/E01/graph-delta.json)\n- [단일 시점 그래프 PNG](evidence/E01/single-view-graph.png)\n\n---\n\n다음 실험인 [E02 · Isaac Sim 환경 업데이트](#map/E02/setup)에서 방 구성과 촬영 시점을 바꿔 이 결과와 비교한다.\n"}, {"type": "experiment", "id": "E02", "parent": "E01", "relation": "derived", "lane": "main", "title": "Isaac Sim 환경 업데이트", "status": "Planned", "layout": "freeform", "goal": "Isaac Sim 장면과 시점을 개선하고 E01의 기준 결과와 비교", "body": "변경: Isaac Sim 환경 업데이트를 위한 후속 실험.\n\nE01의 작업대 환경과 초기 결과를 기준으로 방 구성, 물체 배치, 촬영 시점을 검토한다. 환경 조건을 기록하고 동일한 검출·위치 오차·객체 ID 지표로 비교한다.\n\n아직 실행 결과가 없다.\n"}]</script>
+<script src="assets/markdown-it.min.js"></script>
+<script src="assets/page.js"></script>
 <script>
 'use strict';
 // Procedural illustration of the proposed scene. No recorded RGB-D samples.
@@ -374,6 +372,13 @@ function drawScene(canvas) {
 const $ = id => document.getElementById(id);
 const esc = value => String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const shapes={
+  fold:'m5 6 6 6-6 6m8-12 6 6-6 6',unfold:'m19 6-6 6 6 6M11 6l-6 6 6 6',
+  more:'M4 12h.1m7.9 0h.1m7.9 0h.1',check:'M4 12l5 5L20 6',
+  list:'M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1',
+  task:'M3 3h18v18H3zM7 12l3 3 7-7',code:'m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',
+  table:'M3 4h18v16H3zM3 9h18M3 14h18M9 4v16',
+  media:'M3 4h18v16H3zM3 17l5-5 3 3 4-5 6 7M8 8h.4',
+  globe:'M3 12h18M12 3a9 9 0 1 0 .1 0M12 3c-5 4-5 14 0 18m0-18c5 4 5 14 0 18',
   edit:'M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4',
   map:'M12 7v5M5 16v-4h14v4M10 2h4v5h-4zM2.5 16H8v5H2.5zM16 16h5.5v5H16z',
   history:'M3 11a9 9 0 1 1 2.6 7.4M3 5v6h6M12 7v5l3 2',
@@ -437,7 +442,8 @@ function isFree(e){return e?.layout==='freeform'}
 function noteBody(e){return notes[e.id]?.body??e.body??''}
 function withNote(r){
  if(r.type!=='experiment')return r;
- const out=isFree(r)?{...r,body:noteBody(r)}:{...r};
+ const out={...r};
+ if(isFree(r)||notes[r.id]||r.body!==undefined)out.body=noteBody(r);
  if(numberOf(r.id)!==r.id)out.number=numberOf(r.id);else delete out.number;
  return out
 }
@@ -446,34 +452,71 @@ function saveNote(e,body){
  else notes[e.id]={base:notes[e.id]?.base??e.body??'',body};
  saveNotes()
 }
+let editingPage = null;
 function noteState(e){
- if(!notesSaved)return '메모리에서만 유지됨 · JSON으로 저장하세요';
+ if(!notesSaved)return 'In memory only · Export before closing';
  const n=notes[e.id];
  if(!n)return '';
- return n.base!==(e.body||'')?'공유 메모가 변경됨 · 로컬 메모 표시 중':'이 브라우저에 저장됨'
+ return n.base!==(e.body||'')?'Shared page changed · Showing local edits':'Saved in this browser'
+}
+function pageBar(e,rr,ii){
+ const editing=editingPage===e.id;
+ const menu=`<details id="pageMenu"><summary title="Page options" aria-label="Page options">${icon('more')}</summary>
+ <div class="float">
+ ${act('copy',icon('link')+'Copy page link')}
+ ${act('loadBody',icon('up')+'Import Markdown or JSON','ghost',e.id)}
+ ${act('exportMD',icon('doc')+'Export Markdown','ghost',e.id)}
+ ${act('export',icon('down')+'Export JSON','ghost',e.id)}
+ </div></details>`;
+ return `<div class="pageBar">
+ <button type="button" id="foldPage" data-action="fold" class="ghost icon" title="Collapse page (Esc)" aria-label="Collapse page" aria-controls="side" aria-expanded="true">${icon('fold')}</button>
+ <nav class="subnav" aria-label="Experiment">${tab('setup','Page',panel==='setup')+tab('runs','Runs '+count(rr.length),panel==='runs')+tab('bugs','Issues '+count(ii.length),panel==='bugs')}</nav>
+ <div class="pageControls">${panel==='setup'?act('editPage',icon(editing?'check':'edit')+(editing?'Done':'Edit'),editing?'primary editPage':'outline editPage',e.id,editing?'Done':'Edit Markdown')+menu:act('copy',icon('link'),'ghost icon',e.id,'Copy link to this view')}</div>
+ </div>`
 }
 function bodyPanel(e){
  const changed=notes[e.id]&&notes[e.id].base!==(e.body||'');
- return `<div class="spread"><h2 style="margin:0">실험 메모</h2>
- <div class="row" style="gap:3px">
- ${act('loadBody',icon('up'),'icon ghost',e.id,'JSON에서 메모 불러오기')}
- ${act('export',icon('down')+e.id+'.json','ghost mono',e.id,'메모가 포함된 '+e.id+'.json 저장')}
- </div></div>
- ${changed?'<details class="more"><summary>공유 메모 확인</summary><pre class="sharedText">'+esc(e.body||'')+'</pre></details>':''}
- ${e.evidence?'<p><a href="'+esc(e.evidence)+'">검증 결과 · 영상 · 그래프 ↗</a></p>':''}
- <textarea id="noteBody" aria-label="실험 메모" placeholder="자유롭게 기록하세요. ‘변경:’과 ‘결과:’로 시작하는 줄은 카드에 표시됩니다." spellcheck="false"></textarea>
- <input type="file" hidden id="bodyFile" accept=".json,application/json">
+ const editing=editingPage===e.id;
+ const style=(key,name,body)=>act('format',body,'ghost',key,name);
+ return `<div id="pageBody" class="${editing?'editing':''}">
+ <input type="file" hidden id="bodyFile" accept=".json,.md,.markdown,.txt,text/plain,text/markdown,application/json">
+ <input type="file" hidden multiple id="mediaFile" accept="${experimentPages.accept}">
  <small id="noteState" role="status">${esc(noteState(e))}</small>
- <div class="row mt wrap">${act('addRun',icon('plus')+'Log run','primary',e.id)}${act('branch',icon('split')+'Branch','outline',e.id)}${e.parent?act('select','← '+numberOf(e.parent),'ghost',e.parent):''}</div>`
+ ${changed?'<details class="more"><summary>Compare shared page</summary><div class="prose sharedText">'+experimentPages.render(e.body||'')+'</div>'+act('restorePage','Use shared page','outline',e.id)+'</details>':''}
+ <div class="sourceEditor" ${editing?'':'hidden'}>
+ <div class="formatBar" role="group" aria-label="Markdown formatting">
+ ${style('heading','Heading','H₂')+style('bold','Bold','<b>B</b>')+style('italic','Italic','<i>I</i>')+style('code','Inline code',icon('code'))+style('list','Bullet list',icon('list'))+style('task','Checklist',icon('task'))+style('table','Table',icon('table'))+style('link','Link',icon('link'))}
+ <span class="split"></span>
+ ${act('media',icon('media')+'Media','ghost',e.id,'Insert image, video or audio')}${act('mediaURL',icon('globe'),'ghost',e.id,'Embed media from URL')}
+ </div>
+ <textarea id="noteBody" aria-label="Page Markdown" placeholder="Write Markdown…  # Heading, **bold**, - [ ] task" spellcheck="false"></textarea>
+ <div class="editHint"><span>Drop or paste media · Stored in this browser</span><kbd>Ctrl ↵</kbd></div>
+ </div>
+ <div class="previewLabel" ${editing?'':'hidden'}>Preview</div>
+ <article id="preview" class="prose" aria-label="Experiment page">${pageMarkup(noteBody(e),editing)}</article>
+ </div>`
+}
+function pageMarkup(body,editing){
+ if(body.trim())return experimentPages.render(body);
+ return editing?'<p class="muted">Your page will appear here.</p>':
+   '<div class="startPage">'+act('editPage',icon('edit')+'Write Markdown','ghost',active)+act('media',icon('media')+'Add media','ghost',active)+'</div>'
 }
 function readBody(e,text){
  const r=JSON.parse(text);
  if(r.type!=='experiment'||r.id!==e.id||r.parent!==e.parent||typeof r.body!=='string')throw Error('Wrong record');
  return r.body
 }
+let previewTimer;
 function bindNotes(e){
- const box=$('noteBody');
+ const box=$('noteBody'),preview=$('preview');
  box.value=noteBody(e);
+ const update=()=>{
+   if(box!==$('noteBody'))return;
+   experimentPages.release();
+   preview.innerHTML=pageMarkup(box.value,editingPage===e.id);
+   experimentPages.hydrate($('pageBody'));
+ };
+ experimentPages.hydrate($('pageBody'));
  box.oninput=()=>{
    saveNote(e,box.value);$('noteState').textContent=noteState(e);
    const facts=$('facts-'+e.id);
@@ -481,19 +524,148 @@ function bindNotes(e){
      facts.innerHTML=summaryMarkup(e);
      if($('node-'+e.id).offsetHeight!==points.get(e.id)?.h)layoutGraph()
    }
+   clearTimeout(previewTimer);previewTimer=setTimeout(update,180)
+ };
+ preview.onchange=ev=>{
+   const line=ev.target.dataset.line;
+   if(line===undefined)return;
+   const lines=box.value.split(/\r?\n/);
+   lines[line]=lines[line].replace(/\[[ xX]\]/,ev.target.checked?'[x]':'[ ]');
+   box.value=lines.join('\n');
+   // Keep the scroll position, folds and current video time.
+   box.oninput();clearTimeout(previewTimer);
+ };
+ box.onkeydown=ev=>{
+   if(ev.ctrlKey||ev.metaKey){
+     const action={b:'bold',i:'italic',k:'link'}[ev.key.toLowerCase()];
+     if(action){ev.preventDefault();formatPage(action)}
+     if(ev.key==='Enter'){ev.preventDefault();toggleEdit()}
+   }
  };
  $('bodyFile').onchange=async ev=>{
    const input=ev.target,file=input.files?.[0];if(!file)return;
    input.value='';
    try{
-     const body=readBody(e,await file.text());
+     const text=await file.text();
+     const body=/\.json$/i.test(file.name)?readBody(e,text):text;
      if(active!==e.id||$('noteBody')!==box)return;
-     const apply=()=>{box.value=body;box.oninput();toast('메모를 불러왔습니다.')};
-     if(box.value&&box.value!==body){
-       dialog('메모를 바꿀까요?', '<p>현재 메모를 선택한 파일의 메모로 교체합니다.</p>',act('cancel','취소','outline')+'<button class="primary" type="submit">교체</button>',()=>{$('modal').close();apply()});
-     }else apply()
-   }catch{toast(e.id+'.json 파일을 확인하세요.')}
+     replacePage(body);
+   }catch{toast('Choose a Markdown file or a matching '+e.id+'.json.')}
+ };
+ const media=$('mediaFile');
+ media.onchange=()=>{addFiles([...media.files]);media.value=''};
+ const area=$('pageBody');
+ area.ondragover=ev=>{
+   if(!ev.dataTransfer.types.includes('Files'))return;
+   ev.preventDefault();area.classList.add('dropTarget');
+ };
+ area.ondragleave=ev=>{if(!area.contains(ev.relatedTarget))area.classList.remove('dropTarget')};
+ area.ondrop=ev=>{
+   ev.preventDefault();area.classList.remove('dropTarget');
+   if(ev.dataTransfer.files.length)addFiles([...ev.dataTransfer.files]);
+ };
+ box.onpaste=ev=>{
+   if(ev.clipboardData.files.length){ev.preventDefault();addFiles([...ev.clipboardData.files])}
+ };
+}
+function replacePage(body){
+ const box=$('noteBody');
+ const apply=async()=>{
+   try{
+     const next=await experimentPages.compact(body);
+     if($('noteBody')!==box)return;
+     box.value=next;box.oninput();
+     editingPage=null;inspector();$('side').scrollTop=0;toast('Page updated locally');
+   }catch{toast('Unable to import media. Check the file and browser storage.')}
+ };
+ if(box.value&&box.value!==body){
+   dialog('Replace this page?', '<p>The new content will replace the Markdown in this browser. Export your current page first if you need a copy.</p>',act('cancel','Cancel','outline')+'<button class="primary" type="submit">Replace</button>',()=>{$('modal').close();apply()});
+ }else apply()
+}
+function toggleEdit(){
+ editingPage=editingPage===active?null:active;
+ inspector();$('side').scrollTop=0;
+ if(editingPage)$('noteBody').focus({preventScroll:true});
+}
+function insertPage(text,select=0,length=0,block=false){
+ const box=$('noteBody'),a=box.selectionStart,b=box.selectionEnd;
+ const before=block&&a&&!box.value.slice(0,a).endsWith('\n\n')?'\n\n':'';
+ const after=block?'\n\n':'';
+ box.setRangeText(before+text+after,a,b,'end');
+ const start=a+before.length+select;
+ if(!block||length)box.setSelectionRange(start,start+length);
+ box.oninput();
+ if(editingPage)box.focus()
+}
+function formatPage(key){
+ const box=$('noteBody'),selection=box.value.slice(box.selectionStart,box.selectionEnd);
+ const opts={bold:['**','bold','**'],italic:['_','italic','_'],heading:['## ','Heading',''],
+  code:['`','code','`'],list:['- ','Item',''],task:['- [ ] ','Task','']};
+ if(key==='table')return insertPage('| Column | Value |\n| --- | --- |\n| Item |  |',2,6,true);
+ if(key==='link'){
+   const prefix='['+(selection||'Link')+'](';
+   return insertPage(prefix+'https://)',prefix.length,8);
  }
+ if(!Object.hasOwn(opts,key))return;
+ const [open,placeholder,end]=opts[key],text=selection||placeholder;
+ insertPage(open+text+end,open.length,text.length,!end);
+}
+function caption(text){return text.replace(/[\[\]\\\r\n]/g,' ').trim()}
+function insertURL(){
+ dialog('Embed media',field('url','Media URL or file path','evidence/E01/graph-before.png')+optional('caption','Caption','Describe this image, video or audio'),
+   act('cancel','Cancel','outline')+'<button class="primary" type="submit">Embed</button>',values=>{
+     const src=values.url.replace(/ /g,'%20').replace(/\(/g,'%28').replace(/\)/g,'%29');
+     if(!experimentPages.mediaURL(src)||/[<>]/.test(src)||/^(?:attachment|data):/i.test(src))throw Error('Use a direct web URL or relative media path.');
+     $('modal').close();insertPage('!['+caption(values.caption||'')+']('+src+')',0,0,true)
+   });
+}
+async function addFiles(files){
+ if(!files.length)return;
+ const box=$('noteBody'),record=byID.get(active),images=[];
+ const button=$('side').querySelector?.('.editPage');
+ if(button)button.disabled=true;
+ try{
+   for(const file of files){
+     const ext=experimentPages.extension(file.name);
+     if(!ext||!experimentPages.accept.split(',').includes('.'+ext)||!file.size){
+       toast('Unsupported or empty media file · '+file.name);continue;
+     }
+     const key=await experimentPages.attach(file,ext);
+     images.push('!['+caption(file.name.replace(/\.[^.]+$/,''))+']('+key+')');
+   }
+   if(!images.length)return;
+   const here=active===record.id&&panel==='setup'&&view==='map';
+   if(!here){
+     const original=byID.get(record.id);
+     if(!original||original.title!==record.title){toast('Page changed · Please attach the media again');return}
+     saveNote(original,[noteBody(original),images.join('\n')].filter(Boolean).join('\n\n'));
+     toast('Media added to '+numberOf(record.id));return
+   }
+   const target=$('noteBody');
+   if(!editingPage||box!==target)target.setSelectionRange(target.value.length,target.value.length);
+   insertPage(images.join('\n'),0,0,true);
+   if(!editingPage){
+     clearTimeout(previewTimer);inspector();
+     $('preview').lastElementChild?.scrollIntoView({block:'end'});
+   }
+   toast('Media added · Stored in this browser')
+ }catch{toast('Media could not be saved. Check browser storage or embed a URL.')}
+ finally{if(button)button.disabled=false}
+}
+async function exportPage(record,markdown=false){
+ try{
+   const copy=withNote(record);
+   const body=await experimentPages.portable(copy.body||'');
+   if(markdown)download(body,record.id,true);
+   else download(copy.body===undefined?copy:{...copy,body},record.id);
+ }catch{toast('Missing local media. Restore the file before exporting.')}
+}
+async function exportAll(){
+ try{
+   const records=[...byID.values()].map(withNote);
+   for(const r of records)if(r.body)r.body=await experimentPages.portable(r.body);
+   download(records,'MiniAloha-records')
+ }catch{toast('Missing local media. Restore the file before exporting.')}
 }
 function renameOldDraft(){
  // In the earlier single-node version, E01 could already be a browser-only draft.
@@ -560,12 +732,25 @@ function prepare(data,local=drafts){
  byID=ids;const group=t=>data.filter(r=>r.type===t).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)||b.id.localeCompare(a.id));
  experiments=group('experiment').sort((a,b)=>a.id.localeCompare(b.id));runs=group('run');issues=group('issue');updates=group('update')
 }
-function updateData(data){
+// A JSON export expands local files into portable media URLs. Match those
+// against the original compact draft without rewriting the editor's local copy.
+async function matchingAttachments(data){
+ const matches=new Map();
+ for(const x of data){
+   const body=notes[x.id]?.body;
+   if(x.type!=='experiment'||!body?.includes('attachment:')||!x.body?.includes('(data:'))continue;
+   try{if(await experimentPages.portable(body)===x.body)matches.set(x.id,body)}catch{}
+ }
+ return matches
+}
+function updateData(data,matches=new Map()){
  const same=(a,b)=>Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>JSON.stringify(a[k])===JSON.stringify(b[k]));
- const rest=drafts.filter(d=>!data.some(x=>x.id===d.id&&same(x,d)));
+ const matched=x=>matches.has(x.id)&&matches.get(x.id)===notes[x.id]?.body;
+ const rest=drafts.filter(d=>!data.some(x=>x.id===d.id && (same(x,d)||
+   d.type==='experiment'&&same(matched(x)?{...x,body:matches.get(x.id)}:x,withNote(d)))));
  prepare([...data,...rest],rest);shared=data;drafts=rest;storeDrafts();
  for(const x of data){
-   if(isFree(x)&&notes[x.id]?.body===x.body){delete notes[x.id];saveNotes()}
+   if(x.type==='experiment'&&notes[x.id]&&(notes[x.id].body===x.body||matched(x))){delete notes[x.id];saveNotes()}
    if(x.type==='experiment'&&localNumbers[x.id]===(x.number??x.id)){delete localNumbers[x.id];persistNumbers()}
  }
 }
@@ -583,8 +768,7 @@ function route(path,recenter=false){
 }
 function focusNode(id,tab='setup',target='',center=false){
  route('map/'+id+'/'+tab+(target?'/'+target:''),center);
- if($('map').classList.contains('full')&&tab!=='setup')toggleFull();
- if(innerWidth<=860&&!$('map').classList.contains('full'))$('side').scrollIntoView({block:'start',behavior:'smooth'})
+ if($('map').classList.contains('full'))toggleFull()
 }
 function draw(center=false){
  $('nav').innerHTML=tab('map',icon('map')+'Experiment map',view==='map')+tab('history',icon('history')+'Run history '+count(runs.length),view==='history')+tab('issues',icon('issue')+'Issues '+count(openIssues().length),view==='issues');
@@ -592,14 +776,14 @@ function draw(center=false){
  $('sync').classList.toggle('show',!!drafts.length||synced==='error');
  $('sync').textContent=synced==='error'?'Sync failed':drafts.length+' draft'+(drafts.length===1?'':'s');
  if(view==='map'){$('list').innerHTML='';graph();inspector();if(center)fit('auto');$('side').scrollTop=0}
- else {$('side').innerHTML='';drawList()}
+ else {clearTimeout(previewTimer);experimentPages.release();editingPage=null;$('side').innerHTML='';drawList()}
 }
 // Card text is a short view of a run or of explicitly labelled lines in the notes.
 // Untagged notes stay in the inspector.
 function summaryFor(e){
  const recent=runs.find(r=>r.experiment===e.id);
  let change='',result='';
- if(isFree(e)){
+ if(noteBody(e)){
    for(const line of noteBody(e).split(/\r?\n/)){
      const parts=line.match(/^\s*(?:[-*]\s*)?(변경(?:\s*사항)?|변동(?:\s*사항)?|changes?|(?:실험\s*)?결과|results?)\s*[:：]\s*(.+?)\s*$/i);
      if(parts){if(/결과|result/i.test(parts[1]))result=parts[2];else change=parts[2]}
@@ -648,7 +832,7 @@ function layoutGraph(){
  const children=new Map(experiments.map(e=>[e.id,[]]));
  for(const e of experiments)if(e.parent)children.get(e.parent).push(e);
  for(const list of children.values())list.sort((a,b)=>Number(lanes.get(a.id)==='side')-Number(lanes.get(b.id)==='side')||a.id.localeCompare(b.id,undefined,{numeric:true}));
- const vertical=$('graph').clientWidth<620;
+ const vertical=$('graph').clientWidth<620 || (!$('map').classList.contains('full') && innerWidth>860 && $('graph').clientWidth<870 && experiments.length>=3);
  // Measure in unscaled CSS pixels before writing any positions.
  const heights=new Map(experiments.map(e=>[e.id,e.parent?$('node-'+e.id).offsetHeight||branchSize.h:rootSize.h]));
  const rowHeight=Math.max(branchSize.h,...experiments.filter(e=>e.parent).map(e=>heights.get(e.id)));
@@ -710,7 +894,7 @@ function fit(all){
  const height=Math.max(...pts.map(p=>p.y+p.h))-top;
  const bottom=w<=415?106:72,topPad=w<=415?68:80;
  const k=Math.min(1,(w-34)/width,Math.max(1,h-topPad-bottom)/height);
- if(all==='auto'&&k<.74){
+ if(all==='auto'&&k<.70){
    const a=points.get(active),p=points.get(byID.get(active).parent);
    if(p){
      const width2=a.x+a.w-p.x,height2=Math.max(a.y+a.h,p.y+p.h)-Math.min(a.y,p.y);
@@ -728,28 +912,43 @@ function fit(all){
 function zoom(k,x=$('graph').clientWidth/2,y=$('graph').clientHeight/2){
  const s=Math.max(.1,Math.min(2.6,k));tx=x-(x-tx)*s/scale;ty=y-(y-ty)*s/scale;scale=s;transform()
 }
+function setFolded(folded){
+ const map=$('map'),button=$('full');
+ map.classList.toggle('full',folded);
+ button.innerHTML=icon('unfold')+'<span>'+esc(numberOf(active))+' · Open page</span>';
+ button.title='Open experiment page';button.setAttribute('aria-label',button.title);
+ button.setAttribute('aria-expanded',String(!folded));
+ if(folded){
+   for(const media of $('side').querySelectorAll('audio,video'))media.pause();
+   button.focus?.({preventScroll:true});
+ }
+}
 function toggleFull(){
- const on=$('map').classList.toggle('full');$('full').innerHTML=icon(on?'reduce':'expand');
- $('full').title=on?'Show details':'Expand map';$('full').setAttribute('aria-label',$('full').title);graph();fit(on?true:'auto')
+ const folded=!$('map').classList.contains('full');
+ setFolded(folded);graph();fit(folded?true:'auto');
+ if(!folded)$('foldPage')?.focus?.({preventScroll:true});
 }
 function inspector(){
  const record=byID.get(active),e=setupFor(record),rr=runs.filter(x=>x.experiment===active),ii=issues.filter(x=>x.experiment===active);
- const actions=act('copy',icon('link'),'ghost icon',e.id,'Copy link to this view')+(isFree(e)?'':act('export',icon('down'),'ghost icon',e.id,'Download setup JSON'));
- $('side').innerHTML=`<div class="inner"><div class="spread"><div class="row">${act('renumber','<span>'+esc(numberOf(e.id))+'</span>'+icon('edit'),'tag renumber',e.id,'실험 번호 수정 · '+numberOf(e.id))}${label(e)}${mark(record)}</div><div class="row" style="gap:1px">${actions}</div></div><h1>${esc(e.title)}</h1>${e.goal||e.question?'<p class="question">'+esc(e.goal||e.question)+'</p>':''}</div>
- <nav class="subnav" aria-label="Experiment">${tab('setup',isFree(e)?'Notes':'Setup',panel==='setup')+tab('runs','Runs '+count(rr.length),panel==='runs')+tab('bugs','Issues '+count(ii.length),panel==='bugs')}</nav>
- <div class="details">${panel==='setup'?isFree(e)?bodyPanel(e):`
- <h2>Experimental setup</h2>
- ${e.parent&&!record.setup?'<div class="row" style="margin:-6px 0 16px"><small>Inherited from</small>'+act('select',numberOf(e.parent),'tag',e.parent)+'</div>':''}
+ clearTimeout(previewTimer);experimentPages.release();
+ if(editingPage!==active||panel!=='setup')editingPage=null;
+ const protocol=isFree(e)?'':`<details class="protocol" ${!noteBody(record)&&!editingPage?'open':''}><summary>Experimental setup</summary>
+ ${e.parent&&!record.setup?'<div class="row"><small>Inherited from</small>'+act('select',numberOf(e.parent),'tag',e.parent)+'</div>':''}
  ${e.setup.map((s,n)=>'<div class="step"><div class="num">'+(n+1)+'</div><span>'+esc(s)+'</span></div>').join('')}
  <div class="rule"></div><h2>Comparison</h2><p>${esc(e.comparison)}</p>
  <div class="rule"></div><h2>Evaluation metrics</h2>
  ${e.metrics.map(m=>'<div class="metric">'+icon('metric')+esc(m)+'</div>').join('')}
- <div class="spread mt"><span class="muted">Protocol</span><span class="mono">${esc(e.protocol)}</span></div>
- <div class="row mt wrap">${act('addRun',icon('plus')+'Log run','primary',active)}${act('branch',icon('split')+'Branch','outline',active)}${e.parent?act('select','← '+numberOf(e.parent),'ghost',e.parent):''}</div>`
+ <div class="spread mt"><span class="muted">Protocol</span><span class="mono">${esc(e.protocol)}</span></div></details>`;
+ $('side').innerHTML=pageBar(e,rr,ii)+`<div class="paper"><div class="inner">
+ <div class="row pageMeta">${act('renumber','<span>'+esc(numberOf(e.id))+'</span>'+icon('edit'),'tag renumber',e.id,'실험 번호 수정 · '+numberOf(e.id))}${label(e)}${mark(record)}
+ ${e.parent?act('select',icon('split')+'From '+esc(numberOf(e.parent)),'ghost parentLink',e.parent):''}</div>
+ <h1>${esc(e.title)}</h1>${e.goal||e.question?'<p class="question">'+esc(e.goal||e.question)+'</p>':''}</div>
+ <div class="details">${panel==='setup'?protocol+bodyPanel(record)+`
+ <div class="pageFooter row wrap">${act('addRun',icon('plus')+'Log run','outline',active)}${act('branch',icon('split')+'Branch','ghost',active)}</div>`
  :panel==='runs'? `<div class="spread"><div class="row wrap">${envSelect()}${act('addRun',icon('plus')+'Log run','primary',active)}</div></div>${collection(rr.filter(x=>!env||x.env===env),true)}`
  :act('addIssue',icon('plus')+'Report issue','outline',active)+collection(ii,false)}
- </div>`;
- if(panel==='setup'&&isFree(e))bindNotes(e);
+ </div></div>`;
+ if(panel==='setup')bindNotes(record);
  if($('env'))$('env').onchange=ev=>route('map/'+active+'/runs/'+ev.target.value)
 }
 const commitLink=r=>!r.commit?act('record','Link commit','ghost',r.id):`<a class="mono" target="_blank" rel="noopener" href="${source}/commit/${r.commit}" title="${r.commit}">${esc(r.commit.slice(0,8))} ↗</a>`;
@@ -781,12 +980,12 @@ function drawList(){
 }
 function search(){
  const q=$('search').value.toLowerCase().trim();
- const hits=experiments.filter(e=>[numberOf(e.id),e.title,e.goal,setupFor(e).question,setupFor(e).protocol,summaryFor(e).change,summaryFor(e).result].join(' ').toLowerCase().includes(q));
+ const hits=experiments.filter(e=>[numberOf(e.id),e.title,e.goal,setupFor(e).question,setupFor(e).protocol,noteBody(e),summaryFor(e).change,summaryFor(e).result].join(' ').toLowerCase().includes(q));
  $('results').hidden=false;
  $('results').innerHTML=hits.map(e=>act('match','<span class="tag">'+esc(numberOf(e.id))+'</span>'+esc(e.title),'ghost',e.id)).join('')||'<div style="padding:10px">No matching experiment</div>'
 }
-function download(data,name){
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)
+function download(data,name,md=false){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md?data:JSON.stringify(data,null,2)+'\n'],{type:md?'text/markdown':'application/json'}));a.download=name+(md?'.md':'.json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)
 }
 function dialog(title,fields,actions,submit){
  $('modalTitle').textContent=title;$('fields').innerHTML=fields;$('actions').innerHTML=actions;$('err').textContent='';
@@ -1009,7 +1208,7 @@ function review(r){
  ${needsCommit?field('commit','Link a commit to share','Full Git SHA','maxlength="40" autocomplete="off"'):''}
  <details class="more"><summary>View JSON</summary><div class="mono mt" style="overflow-wrap:anywhere">${esc(dest)}</div><textarea aria-label="Record JSON" readonly style="width:100%;height:160px;font:12px/1.5 var(--mono)">${esc(data)}</textarea></details>
  <p class="muted">${hint}</p>`,
- act('remove','Discard','ghost',r.id)+act('export',icon('down')+'JSON','outline',r.id)+(needsCommit?'<button type="submit" class="primary">Link commit</button>':hosted&&!dependency&&link.length<7500?`<a class="btn primary" target="_blank" rel="noopener noreferrer" href="${esc(link)}">Open in GitHub ↗</a>`:act('cancel','Done','primary')),
+ act('remove','Discard','ghost',r.id)+act('export',icon('down')+'JSON','outline',r.id)+(needsCommit?'<button type="submit" class="primary">Link commit</button>':hosted&&!dependency&&!data.includes('attachment:')&&link.length<7500?`<a class="btn primary" target="_blank" rel="noopener noreferrer" href="${esc(link)}">Open in GitHub ↗</a>`:act('cancel','Done','primary')),
  d=>{
    if(!needsCommit)return;
    if(!/^[0-9a-f]{40}$/i.test(d.commit))throw Error('Use the full 40-character Git SHA.');
@@ -1019,13 +1218,20 @@ function review(r){
 function draftsDialog(){
  dialog('Drafts and sync', (synced==='error'?'<p>Could not load shared records. Check the deployed JSON and look for conflicting IDs. The last valid view is still available.</p>':'')+drafts.map(r=>act('record',esc(r.type)+' · '+esc(r.title||numberOf(r.experiment)||r.id),'wide outline mt',r.id)).join(''),act('cancel','Close','outline')+(location.protocol.startsWith('http')?act('refresh','Refresh','primary'):''))
 }
+function pageBusy(){
+ return editingPage||$('lightbox').open||$('modal').open||
+   Array.from($('side').querySelectorAll('video,audio')).some(m=>!m.paused)
+}
 async function refresh(force=false){
- if(!location.protocol.startsWith('http')||document.activeElement?.id==='noteBody'||document.hidden&&!force||$('modal').open&&!force)return;
+ if(!location.protocol.startsWith('http')||window.trackerFiles||pageBusy()||document.hidden&&!force)return;
  try{
    const response=await fetch('./records.json',{cache:'no-store'});if(!response.ok)throw Error();
    const obj=await response.json(),data=Object.values(obj);
    const changed=JSON.stringify(shared)!==JSON.stringify(data)||synced==='error';
-   if(changed){const before=active,initial=synced!==true;updateData(data);if(initial)urlState();synced=true;draw(initial||before!==active);if(force)toast('Shared records refreshed')}
+   const matches=changed?await matchingAttachments(data):null;
+   // Never discard an edit started while the network request was in flight.
+   if(pageBusy())return;
+   if(changed){const before=active,initial=synced!==true;updateData(data,matches);if(initial)urlState();synced=true;draw(initial||before!==active);if(force)toast('Shared records refreshed')}
    else{synced=true;if(force)toast('Already up to date')}
  }catch{synced='error';$('sync').classList.add('show');$('sync').textContent='Sync failed'}
 }
@@ -1036,6 +1242,8 @@ async function copyLink(){
 }
 document.addEventListener('click',event=>{
  if(!event.target.closest('#searchbox'))$('results').hidden=true;
+ const menu=$('pageMenu');
+ if(menu&&!event.target.closest('#pageMenu summary'))menu.open=false;
  const btn=event.target.closest('[data-action]');if(!btn)return;
  const {action:a,id}=btn.dataset;
  switch(a){
@@ -1052,14 +1260,28 @@ document.addEventListener('click',event=>{
    case 'update':editor('update',id);break;
    case 'copy':copyLink();break;
    case 'loadBody':$('bodyFile').click();break;
-   case 'export':download(withNote(available(id)),id);break;
-   case 'all':download([...byID.values()].map(withNote),'MiniAloha-records');break;
+   case 'fold':toggleFull();break;
+   case 'editPage':toggleEdit();break;
+   case 'restorePage':replacePage(byID.get(id).body||'');break;
+   case 'format':formatPage(id);break;
+   case 'media':$('mediaFile').click();break;
+   case 'mediaURL':insertURL();break;
+   case 'zoomImage':{
+     const img=btn.querySelector('img');
+     if(img.src){$('fullImage').src=img.src;$('fullImage').alt=img.alt;$('lightbox').showModal()}
+     break;
+   }
+   case 'exportMD':exportPage(available(id),true);break;
+   case 'export':if(available(id).type==='experiment')exportPage(available(id));else download(available(id),id);break;
+   case 'all':exportAll();break;
    case 'cancel':$('modal').close();break;
    case 'record':review(available(id));break;
    case 'remove':
      if([...byID.values(),...drafts].some(x=>[x.parent,x.experiment,x.issue].includes(id))){$('err').textContent='Discard dependent drafts first.';break}
      dialog('Discard local draft?','<p>Remove '+esc(id)+' from this browser? Shared records will stay unchanged.</p>',act('record','Keep','outline',id)+act('discard','Discard','primary',id));break;
-   case 'discard':delete localNumbers[id];persistNumbers();drafts=drafts.filter(r=>r.id!==id);storeDrafts();try{prepare([...shared,...drafts])}catch{prepare(shared);synced='error'};$('modal').close();route('map/'+(byID.has(active)?active:'E00'),true);break;
+   case 'discard':
+     if(!shared.some(x=>x.id===id)&&notes[id]){delete notes[id];saveNotes()}
+     delete localNumbers[id];persistNumbers();drafts=drafts.filter(r=>r.id!==id);storeDrafts();try{prepare([...shared,...drafts])}catch{prepare(shared);synced='error'};$('modal').close();route('map/'+(byID.has(active)?active:'E00'),true);break;
    case 'refresh':$('modal').close();refresh(true);break;
    case 'in':zoom(scale*1.18);break;
    case 'out':zoom(scale/1.18);break;
@@ -1082,21 +1304,26 @@ $('graph').addEventListener('wheel',e=>{
  zoom(scale*Math.exp(-e.deltaY*.0014),e.clientX-rect.left,e.clientY-rect.top)
 },{passive:false});
 window.onkeydown=e=>{
- if($('modal').open||e.target.closest('input,textarea,select')||view!=='map')return;
+ if($('modal').open||$('lightbox').open||e.target.closest('input,textarea,select,video,audio')||view!=='map')return;
  if(e.key==='/'){e.preventDefault();$('search').focus()}
- if(e.key==='Escape'&&$('map').classList.contains('full'))toggleFull()
+ if(e.key==='Escape'){
+   if($('pageMenu')?.open)$('pageMenu').open=false;
+   else if(!$('map').classList.contains('full'))toggleFull()
+ }
 };
-window.onpopstate=()=>{urlState();draw(true)};
+window.onpopstate=()=>{urlState();if(view==='map'&&location.hash.startsWith('#map/'))setFolded(false);draw(true)};
+$('lightbox').onclick=ev=>{if(ev.target===$('lightbox'))$('lightbox').close()};
+$('lightbox').onclose=()=>$('fullImage').removeAttribute('src');
 $('repo').href=hosted?siteRepo+'/tree/'+branch:source;
 $('repo').setAttribute('aria-label','GitHub repository');$('repo').innerHTML=icon('git')+'<span>GitHub ↗</span>';
 $('new').innerHTML=icon('plus')+'New experiment';$('new').onclick=()=>editor('experiment',active);
 $('zoom').innerHTML=act('out',icon('minus'),'icon','','Zoom out')+act('reset','<span id="pct">100%</span>','mono','','Reset zoom')+act('in',icon('plus'),'icon','','Zoom in')+'<span class="split"></span>'+act('fit',icon('fit'),'icon','','Fit all experiments')+act('focus',icon('pin'),'icon','','Center selected experiment');
 $('close').innerHTML=icon('close');$('close').onclick=()=>$('modal').close();
-$('full').innerHTML=icon('expand');$('full').onclick=toggleFull;$('sync').onclick=draftsDialog;
+$('full').onclick=toggleFull;$('sync').onclick=draftsDialog;
 document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon));
 drawLegend();renameOldDraft();
 try{prepare([...seed,...drafts])}catch{prepare(seed);synced='error'}
-urlState();draw(true);
+urlState();setFolded(false);draw(true);
 let resizeTimer;window.onresize=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(view==='map'){graph();fit('auto')}},90)};
 refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 </script>

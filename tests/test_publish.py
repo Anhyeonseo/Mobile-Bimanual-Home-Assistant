@@ -1,4 +1,7 @@
 """Use an in-memory stub. No credentials or network required."""
+import base64
+import shutil
+import tempfile
 import unittest
 from unittest.mock import patch
 import sys
@@ -9,6 +12,56 @@ import publish
 class Publication(unittest.TestCase):
     def setUp(self):
         self.meta = {'has_pages':False,'visibility':'public','permissions':{'admin':True}}
+
+    def test_public_bundle(self):
+        tree = {item['path']: item for item in publish.files()}
+        self.assertIn('_data/records/E01.json', tree)
+        self.assertIn('tests/pages.cjs', tree)
+        for filename in ('markdown-it.min.js', 'markdown-it.LICENSE.txt', 'page.css', 'page.js'):
+            self.assertIn('assets/' + filename, tree)
+        for filename in ('graph-before.json', 'graph-after.json', 'graph-delta.json', 'relocation-metrics.csv'):
+            self.assertIn('evidence/E01/' + filename, tree)
+        for filename in ('relocation-replay.mp4', 'replay-poster.jpg', 'graph-before.png',
+                         'graph-after.png', 'single-view-graph.png', 'tabletop-centroids.png'):
+            path = 'evidence/E01/' + filename
+            self.assertEqual(tree[path]['encoding'], 'base64')
+            self.assertEqual(base64.b64decode(tree[path]['content'], validate=True),
+                             (publish.ROOT / path).read_bytes())
+
+    def test_allowlist_and_symlink_guard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            shutil.copytree(publish.ROOT / '_data' / 'records', root / '_data' / 'records')
+            for name in publish.PUBLIC_FILES:
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                (root / name).touch()
+            private = ('assets/local.js', 'evidence/E01/raw.mp4', 'evidence/E01/private.json')
+            for name in private:
+                (root / name).write_text('private')
+            with patch.object(publish, 'ROOT', root):
+                self.assertTrue(set(private).isdisjoint(entry['path'] for entry in publish.files()))
+                (root / 'assets').rename(root / 'unreviewed')
+                (root / 'assets').symlink_to(root / 'unreviewed', target_is_directory=True)
+                with self.assertRaisesRegex(ValueError, 'regular package file'):
+                    publish.files()
+
+    def test_binary_files_uploaded_after_safety_checks(self):
+        text = dict(path='index.html', type='blob', mode='100644', content='실험')
+        video = dict(path='evidence/E01/relocation-replay.mp4', type='blob', mode='100644',
+                     encoding='base64', content='/wA=')
+        existing = [{'ref': 'refs/heads/tracker'}]
+        with patch.object(publish, 'github', side_effect=[self.meta, existing]) as api:
+            with self.assertRaises(ValueError):
+                publish.publish('example/demo', [text, video])
+            self.assertEqual(api.call_count, 2)
+        replies = [self.meta, [], {'sha':'binary'}, {'sha':'tree'}, {'sha':'new'}, {}, {}]
+        with patch.object(publish, 'github', side_effect=replies) as api, patch('builtins.print'):
+            publish.publish('example/demo', [text, video])
+        calls = [call.args for call in api.call_args_list]
+        self.assertEqual(calls[2], ('repos/example/demo/git/blobs', {'encoding':'base64', 'content':'/wA='}))
+        ref = dict(path=video['path'], type='blob', mode='100644', sha='binary')
+        self.assertEqual(calls[3], ('repos/example/demo/git/trees', {'tree':[text, ref]}))
+        self.assertEqual(video['content'], '/wA=')
 
     def test_first_site(self):
         with patch.object(publish, 'github', side_effect=[self.meta, [], {'sha':'tree'}, {'sha':'new'}, {}, {'html_url':'example'}]) as api:

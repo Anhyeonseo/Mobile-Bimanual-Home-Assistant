@@ -2,7 +2,10 @@
 // This tests the data and handlers, not browser layout.
 const {readFileSync}=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=readFileSync(path.resolve(__dirname,'../index.html'),'utf8');
-const seed=html.match(/<script id="seed"[^>]*>([^<]+)<\/script>/)[1];
+const snapshot=html.match(/<script id="seed"[^>]*>([^<]+)<\/script>/)[1];
+// Preserve the two-record legacy fixture for migration and numbering tests.
+const base=JSON.parse(snapshot);
+const seed=JSON.stringify([base[0],{...base[1],body:'',status:'Initializing'}]);
 const script=html.split('<script>')[1].split('</script>')[0];
 const simulationContext=new Proxy({measureText:t=>({width:t.length*10})},{get:(o,k)=>o[k]||(()=>({addColorStop(){}}))});
 let numbersCache=null,notesCache=null,draftCache=null,buttons={},els={},created={},viewport={w:900,h:800};
@@ -17,14 +20,14 @@ const el=id=>els[id]??=( {
   getContext(){return simulationContext}
 });
 const location={protocol:'file:',pathname:'/index.html',hash:''};
-const context={console,crypto:require('node:crypto').webcrypto,innerWidth:1280,
+const context={console,markdownit:require('../assets/markdown-it.min.js'),crypto:require('node:crypto').webcrypto,innerWidth:1280,
  location,history:{pushState(_a,_b,hash){location.hash=hash}},
  localStorage:{getItem(k){return k.endsWith(':numbers')?numbersCache:k.endsWith(':notes')?notesCache:draftCache},setItem(k,v){if(k.endsWith(':numbers'))numbersCache=v;else if(k.endsWith(':notes'))notesCache=v;else draftCache=v}},
  setTimeout(){},clearTimeout(){},setInterval(){},window:{},
  FormData:class{constructor(){return Object.entries(created)}},
  document:{getElementById:el,addEventListener(k,f){buttons[k]=f},querySelectorAll(){return []},createElement:el}
 };
-vm.createContext(context);vm.runInContext(script,context);
+vm.createContext(context);vm.runInContext(readFileSync(path.join(__dirname,'../assets/page.js'),'utf8'),context);vm.runInContext(script,context);
 const run=q=>vm.runInContext(q,context);
 const click=(action,id)=>buttons.click({target:{closest:q=>q==='[data-action]'?{dataset:{action,id}}:null}});
 function submit(values){created=values;el('form').onsubmit({preventDefault(){},currentTarget:el('form')})}
@@ -166,6 +169,7 @@ assert.equal(run('byID.get("I1").experiment'),'E02');assert.equal(run('byID.get(
 console.log('Pass: E01 initial state, notes round trip, freeform runs, old draft migration.');
 
 // Exercise the main line, sibling runs, renumbering, and manual branch selection.
+viewport={w:1100,h:770};
 run("drafts=[];shared=seed;prepare(seed);route('map/E01',true)");
 assert.equal(run('nextExperiment("E01")'),'E02');
 assert.equal(run('nextExperiment("E00")'),'E00a');
@@ -226,13 +230,16 @@ console.log('Pass: released numbers can be reused and synced labels follow the s
 const recordsDir=path.resolve(__dirname,'../_data/records');
 context.published=['E00','E01','E02'].map(id=>JSON.parse(readFileSync(path.join(recordsDir,id+'.json'),'utf8')));
 run("drafts=[];notes=Object.create(null);updateData(published);route('map/E01/setup')");
-assert.match(el('side').innerHTML,/href="evidence\/E01\/index\.html"/);
+assert.doesNotMatch(el('side').innerHTML,/evidence\/E01\/index\.html/);
+assert.match(el('side').innerHTML,/<video [^>]*relocation-replay\.mp4/);
+assert.match(el('side').innerHTML,/graph-after\.png/);
+assert.deepEqual(JSON.parse(snapshot),context.published);
 assert.match(el('noteBody').value,/40개/);
 assert.equal(run('byID.get("E02").parent'),'E01');
 assert.equal(run('byID.get("E02").lane'),'main');
 assert.equal(run('runs.filter(r=>r.experiment==="E02").length'),0);
 assert.throws(()=>run('prepare([published[0],{...published[1],evidence:"javascript:alert(1)"},published[2]])'),/evidence path/);
-console.log('Pass: E01 evidence link and E02 main-line follow-up load from shared records.');
+console.log('Pass: E01 inline evidence and E02 main-line follow-up load from shared records.');
 
 // Keep this check independent of later updates to the published experiment.
 run("prepare(published.map(r=>r.id==='E01'?{...r,status:'Simulation baseline recorded',body:'결과: 시뮬레이션 위치 오차 약 14 mm'}:r));graph()");
@@ -250,3 +257,40 @@ assert(run('points.get("E02").y===points.get("E01").y+199+54'));
 el('node-E01').offsetHeight=164;el('noteBody').value='변경: 수정';el('noteBody').oninput();
 assert(run('points.get("E02").y===points.get("E01").y+164+54'));
 console.log('Pass: status label, long summaries, main-line alignment and mobile reflow after editing.');
+
+// The page is available on structured experiments and new drafts too.
+const classes=new Set();
+el('map').classList={
+ contains:k=>classes.has(k),
+ toggle:(k,v)=>{if(v)classes.add(k);else classes.delete(k);return v}
+};
+el('noteBody').focus=()=>{};
+el('noteBody').setSelectionRange=function(a,b){this.selectionStart=a;this.selectionEnd=b};
+el('noteBody').setRangeText=function(t,a,b){this.value=this.value.slice(0,a)+t+this.value.slice(b)};
+click('fold');assert(classes.has('full'));assert.match(el('full').innerHTML,/Open page/);
+click('select','E00');assert(!classes.has('full'));
+assert.match(el('side').innerHTML,/Experimental setup/);
+click('editPage','E00');assert.equal(run('editingPage'),'E00');
+el('noteBody').value='Root';el('noteBody').setSelectionRange(0,4);click('format','bold');
+assert.equal(el('noteBody').value,'**Root**');
+click('editPage');assert.match(el('side').innerHTML,/<strong>Root<\/strong>/);
+assert.equal(run('withNote(byID.get("E00")).body'),'**Root**');
+assert.equal(run('withNote(byID.get("E00")).protocol'),'box-search-v1');
+click('select','E01');click('editPage');
+el('noteBody').value='- [ ] Check graph';el('noteBody').oninput();click('editPage');
+el('preview').onchange({target:{dataset:{line:'0'},checked:true}});
+assert.equal(run('noteBody(byID.get("E01"))'),'- [x] Check graph');
+click('select','E02');click('select','E01');
+assert.match(el('side').innerHTML,/data-line="0" checked/);
+click('branch','E02');save({title:'Draft page'});
+const publishedDraft=run('active');
+el('noteBody').value='## Trial\n\n![Image](test.png)';el('noteBody').oninput();
+run('updateData([...shared,withNote(byID.get(active))])');
+assert.equal(run('drafts.length'),0);
+assert.equal(run('byID.get(active).title'),'Draft page');
+assert.match(run('byID.get(active).body'),/test.png/);
+click('branch',publishedDraft);save({title:'Discard this'});
+const discarded=run('active');
+el('noteBody').value='Private scratch';el('noteBody').oninput();click('discard',discarded);
+assert(!JSON.parse(notesCache)[discarded]);
+console.log('Pass: page fold, structured and draft Markdown, formatting, tasks, published draft reconciliation and discard.');

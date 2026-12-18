@@ -17,10 +17,12 @@ Use `lane` set to `main` for the one continuation of a main experiment (E00 → 
 
 The display number defaults to `id`. When renumbering, edit only the optional `number` field. Keep the original ID, filename and all references. Preserve existing child numbers. Check uniqueness across display numbers ignoring case.
 
-## E01 · 3DGS / DovSG
+## Markdown experiment pages
 
-E01 is an initialization goal. Leave its body empty until there are actual notes. Do not inherit the E00 remote-search protocol, add a checklist, or imply that integration or simulation has succeeded.
+Read the latest record before editing its `body` Markdown. Preserve existing observations and reconcile any exported browser copy before replacing a shared page. The browser stores local text and attachments separately. Export Markdown or JSON to hand off local changes. Avoid publishing private files, `attachment:` tokens or base64 media. Put reviewed simulation media in `evidence/<id>/` and use `![caption](evidence/<id>/file.mp4)` or the equivalent image syntax. List new public assets in `tools/publish.py` for the offline bundle. Raw HTML is disabled.
 
-- For freeform notes, read the latest `_data/records/E01.json` first. Edit the `body` string as ordinary text, keeping the user's existing content. Reconcile an exported browser copy before replacing the shared file. The Notes panel loads this field from the shared feed. Optional lines starting with `변경:` and `결과:` appear on the card. Use the latest run's `change` and `result` fields for measured work. The latest run takes priority.
-- For a run use `type`, `id`, `experiment`, `at`, `commit`, `env`, `operator` and a brief `result` string. Omit protocol and counts. Simulation may use an empty operator. Do not enter results without evidence.
-- For offline handoff, return the updated E01.json so the user can import the body. A browser's local notes are available to agents only if exported. The tracker never launches robot code.
+Lines starting with `변경:` and `결과:` supply card summaries. The latest run's `change` and `result` take priority. Markdown is available for both structured and freeform experiments. Preserve the existing protocol, scoring and history independently of page edits.
+
+E01 contains the recorded Isaac Sim 6.0.1 RC7 DovSG baseline. Its seven scenario numbers are local test IDs. Tracker E02 is a separate follow-up. Keep the original evidence URL for existing bookmarks. For E01 runs use `type`, `id`, `experiment`, `at`, `commit`, `env`, `operator` and a brief `result` string. Omit protocol and counts. Simulation may use an empty operator. Do not enter results without evidence.
+
+After changing records, refresh the offline snapshot with `python3 -B tools/standalone.py --update-seed`. Validate with `python3 -B tools/check.py`, `python3 -B -m unittest discover -s tests`, `node tests/smoke.cjs` and `node tests/pages.cjs`.

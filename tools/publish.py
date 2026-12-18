@@ -1,5 +1,6 @@
 """Create a new tracker branch, optionally enabling Pages. Never replace existing refs."""
 import argparse
+import base64
 import json
 import re
 import shutil
@@ -12,6 +13,19 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = 'Anhyeonseo/Mobile-Bimanual-Home-Assistant'
 BRANCH = 'tracker'
 
+# Only reviewed public assets belong in the initial branch. Never collect arbitrary
+# media, local uploads, or other files alongside the simulated E01 evidence.
+PUBLIC_FILES = (
+    'index.html', 'records.json', '_config.yml', 'README.md', 'AGENTS.md',
+    'tools/check.py', 'tools/publish.py', 'tools/standalone.py', 'tests/test_check.py', 'tests/test_publish.py',
+    'tests/smoke.cjs', 'tests/pages.cjs',
+    'assets/markdown-it.min.js', 'assets/markdown-it.LICENSE.txt', 'assets/page.js', 'assets/page.css',
+    'evidence/E01/index.html', 'evidence/E01/graph-before.png', 'evidence/E01/graph-after.png',
+    'evidence/E01/graph-before.json', 'evidence/E01/graph-after.json', 'evidence/E01/graph-delta.json',
+    'evidence/E01/single-view-graph.png', 'evidence/E01/tabletop-centroids.png',
+    'evidence/E01/relocation-metrics.csv', 'evidence/E01/relocation-replay.mp4', 'evidence/E01/replay-poster.jpg',
+)
+
 def github(path, payload=None):
     cmd = ['gh', 'api', '--hostname', 'github.com', path]
     if payload is not None:
@@ -23,20 +37,36 @@ def github(path, payload=None):
     return json.loads(result.stdout or '{}')
 
 def files():
-    errors = check.validate()
+    records = ROOT / '_data' / 'records'
+    errors = check.validate(records)
     if errors:
         raise ValueError('\n'.join(errors))
-    paths = [ROOT / f for f in ['index.html', 'records.json', '_config.yml', 'README.md',
-             'AGENTS.md', 'tools/check.py', 'tools/publish.py', 'tests/test_check.py',
-             'tests/smoke.cjs', 'tests/test_publish.py']]
-    paths += sorted(check.RECORDS.glob('*.json'))
+    paths = [ROOT / f for f in PUBLIC_FILES]
+    paths += sorted(records.glob('*.json'))
     result = []
     for path in paths:
-        if not path.is_file() or path.is_symlink() or ROOT not in path.resolve().parents:
-            raise ValueError(f'Expected a regular package file: {path.name}')
-        result.append(dict(path=path.relative_to(ROOT).as_posix(), mode='100644', type='blob',
-                           content=path.read_text(encoding='utf-8')))
+        name = path.relative_to(ROOT).as_posix()
+        if not path.is_file() or path.resolve() != path:
+            raise ValueError(f'Expected a regular package file: {name}')
+        entry = dict(path=name, mode='100644', type='blob')
+        if path.suffix in {'.png', '.jpg', '.mp4'}:
+            entry.update(encoding='base64', content=base64.b64encode(path.read_bytes()).decode('ascii'))
+        else:
+            entry['content'] = path.read_text(encoding='utf-8')
+        result.append(entry)
     return result
+
+def create_tree(base, tree):
+    # The Git Trees endpoint only accepts inline UTF-8. Send binary files to
+    # Git Blobs and reference their SHAs, after all publication checks pass.
+    entries = []
+    for item in tree:
+        entry = item.copy()
+        if entry.get('encoding') == 'base64':
+            blob = {'encoding': entry.pop('encoding'), 'content': entry.pop('content')}
+            entry['sha'] = github(base + '/git/blobs', blob)['sha']
+        entries.append(entry)
+    return github(base + '/git/trees', {'tree': entries})['sha']
 
 def publish(repo, tree, *, prepare_branch=False):
     base = 'repos/' + repo
@@ -57,8 +87,8 @@ def publish(repo, tree, *, prepare_branch=False):
     refs = github(base + '/git/matching-refs/heads/' + BRANCH)
     if any(r['ref'] == 'refs/heads/' + BRANCH for r in refs):
         raise ValueError('The tracker branch already exists. Check Settings → Pages. No changes made.')
-    tree_sha = github(base + '/git/trees', {'tree': tree})['sha']
-    sha = github(base + '/git/commits', {'message':'Set up the MiniAloha experiment map with E00 and E01',
+    tree_sha = create_tree(base, tree)
+    sha = github(base + '/git/commits', {'message':'Set up the MiniAloha experiment map',
                                         'parents': [], 'tree': tree_sha})['sha']
     github(base + '/git/refs', {'ref': 'refs/heads/' + BRANCH, 'sha': sha})
     print('Created tracker at', sha)
