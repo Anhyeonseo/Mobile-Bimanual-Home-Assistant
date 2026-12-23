@@ -1,0 +1,6357 @@
+{
+  "python": "3.12.3",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "budget": 480,
+  "retries": 3,
+  "action_encoding": [
+    "viewpoint",
+    "alignment",
+    "pull_increment",
+    "support"
+  ],
+  "scenario_example": {
+    "height": 0.8913306221830058,
+    "depth": 0.3885340723822393,
+    "friction": 0.29149716874124365,
+    "grip": 0.6862483450410148,
+    "occlusion": 0.1431569219832104
+  },
+  "summary": {
+    "fixed": {
+      "solved": 1181,
+      "trials": 1600,
+      "recovered": 780,
+      "reused": 780,
+      "accepted": 10,
+      "legacy_solved": 400,
+      "mean_attempts": 160,
+      "mean_gate_executions": 890,
+      "registered": 0
+    },
+    "residual": {
+      "solved": 1180,
+      "trials": 1600,
+      "recovered": 779,
+      "reused": 778,
+      "accepted": 5,
+      "legacy_solved": 400,
+      "mean_attempts": 343.5,
+      "mean_gate_executions": 850.4,
+      "registered": 0
+    },
+    "always_new": {
+      "solved": 1311,
+      "trials": 1600,
+      "recovered": 910,
+      "reused": 729,
+      "accepted": 10,
+      "legacy_solved": 400,
+      "mean_attempts": 480,
+      "mean_gate_executions": 821,
+      "registered": 40
+    },
+    "selective": {
+      "solved": 1278,
+      "trials": 1600,
+      "recovered": 877,
+      "reused": 778,
+      "accepted": 9,
+      "legacy_solved": 400,
+      "mean_attempts": 343.5,
+      "mean_gate_executions": 823.7,
+      "registered": 18
+    }
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "mode": "fixed",
+      "attempts": 160,
+      "registration_candidates": [],
+      "accepted": true,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 116,
+        "recovered": 74,
+        "reused": 74,
+        "executions": 402,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 1,
+          "slip": 39
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 116,
+        "recovered": 74,
+        "reused": 74,
+        "executions": 402,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 1,
+          "slip": 39
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 119,
+        "recovered": 79,
+        "reused": 79,
+        "executions": 410,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 0,
+      "mode": "residual",
+      "attempts": 350,
+      "registration_candidates": [],
+      "accepted": true,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 76,
+        "reused": 76,
+        "executions": 365,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 1,
+          "slip": 39
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 116,
+        "recovered": 74,
+        "reused": 74,
+        "executions": 402,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 1,
+          "slip": 39
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 368,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            1,
+            0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 0,
+      "mode": "always_new",
+      "attempts": 480,
+      "registration_candidates": [
+        "reach",
+        "slip",
+        "stall",
+        "visibility"
+      ],
+      "accepted": true,
+      "registered": 4,
+      "gate": {
+        "trials": 160,
+        "solved": 138,
+        "recovered": 96,
+        "reused": 73,
+        "executions": 328,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 1,
+          "slip": 39
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 116,
+        "recovered": 74,
+        "reused": 74,
+        "executions": 402,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 1,
+          "slip": 39
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 132,
+        "recovered": 92,
+        "reused": 74,
+        "executions": 358,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            1
+          ]
+        ],
+        "stall": [
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            1
+          ]
+        ],
+        "slip": [
+          [
+            0,
+            1,
+            0.16,
+            1
+          ],
+          [
+            1,
+            0,
+            0.32,
+            1
+          ],
+          [
+            0,
+            0,
+            0.16,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 0,
+      "mode": "selective",
+      "attempts": 350,
+      "registration_candidates": [
+        "slip",
+        "stall"
+      ],
+      "accepted": true,
+      "registered": 2,
+      "gate": {
+        "trials": 160,
+        "solved": 140,
+        "recovered": 98,
+        "reused": 76,
+        "executions": 326,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 1,
+          "slip": 39
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 116,
+        "recovered": 74,
+        "reused": 74,
+        "executions": 402,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 1,
+          "slip": 39
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 127,
+        "recovered": 87,
+        "reused": 78,
+        "executions": 354,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            0,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            1
+          ]
+        ],
+        "slip": [
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            1
+          ],
+          [
+            0,
+            1,
+            0.32,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1,
+      "mode": "fixed",
+      "attempts": 160,
+      "registration_candidates": [],
+      "accepted": true,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 411,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 4,
+          "slip": 36
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 411,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 4,
+          "slip": 36
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 1,
+        "reused": 1,
+        "executions": 41,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 1,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 1,
+        "reused": 1,
+        "executions": 41,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 1,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 120,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 399,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1,
+      "mode": "residual",
+      "attempts": 285,
+      "registration_candidates": [],
+      "accepted": false,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 367,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 4,
+          "slip": 36
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 411,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 4,
+          "slip": 36
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 1,
+        "reused": 1,
+        "executions": 41,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 1,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 1,
+        "reused": 1,
+        "executions": 41,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 1,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 120,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 399,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1,
+      "mode": "always_new",
+      "attempts": 480,
+      "registration_candidates": [
+        "reach",
+        "slip",
+        "stall",
+        "visibility"
+      ],
+      "accepted": true,
+      "registered": 4,
+      "gate": {
+        "trials": 160,
+        "solved": 140,
+        "recovered": 100,
+        "reused": 75,
+        "executions": 330,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 4,
+          "slip": 36
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 411,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 4,
+          "slip": 36
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 1,
+        "reused": 0,
+        "executions": 41,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 1,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 1,
+        "reused": 1,
+        "executions": 41,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 1,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 133,
+        "recovered": 91,
+        "reused": 73,
+        "executions": 344,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            0.32,
+            1
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            0,
+            1,
+            0.16,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            0.16,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 1,
+      "mode": "selective",
+      "attempts": 285,
+      "registration_candidates": [
+        "slip"
+      ],
+      "accepted": false,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 367,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 4,
+          "slip": 36
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 411,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 4,
+          "slip": 36
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 1,
+        "reused": 1,
+        "executions": 41,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 1,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 1,
+        "reused": 1,
+        "executions": 41,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 1,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 120,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 399,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            0.0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 2,
+      "mode": "fixed",
+      "attempts": 160,
+      "registration_candidates": [],
+      "accepted": true,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 117,
+        "recovered": 75,
+        "reused": 75,
+        "executions": 403,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 7,
+          "slip": 33
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 117,
+        "recovered": 75,
+        "reused": 75,
+        "executions": 403,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 7,
+          "slip": 33
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 116,
+        "recovered": 75,
+        "reused": 75,
+        "executions": 412,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 2,
+      "mode": "residual",
+      "attempts": 350,
+      "registration_candidates": [],
+      "accepted": true,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 119,
+        "recovered": 77,
+        "reused": 77,
+        "executions": 365,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 7,
+          "slip": 33
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 117,
+        "recovered": 75,
+        "reused": 75,
+        "executions": 403,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 7,
+          "slip": 33
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 117,
+        "recovered": 76,
+        "reused": 76,
+        "executions": 373,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 2,
+      "mode": "always_new",
+      "attempts": 480,
+      "registration_candidates": [
+        "reach",
+        "slip",
+        "stall",
+        "visibility"
+      ],
+      "accepted": true,
+      "registered": 4,
+      "gate": {
+        "trials": 160,
+        "solved": 142,
+        "recovered": 100,
+        "reused": 72,
+        "executions": 334,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 7,
+          "slip": 33
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 117,
+        "recovered": 75,
+        "reused": 75,
+        "executions": 403,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 7,
+          "slip": 33
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 137,
+        "recovered": 96,
+        "reused": 68,
+        "executions": 351,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            0,
+            1,
+            0.32,
+            1
+          ],
+          [
+            0,
+            0,
+            0.32,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 2,
+      "mode": "selective",
+      "attempts": 350,
+      "registration_candidates": [
+        "slip",
+        "stall"
+      ],
+      "accepted": true,
+      "registered": 2,
+      "gate": {
+        "trials": 160,
+        "solved": 142,
+        "recovered": 100,
+        "reused": 77,
+        "executions": 333,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 7,
+          "slip": 33
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 117,
+        "recovered": 75,
+        "reused": 75,
+        "executions": 403,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 7,
+          "slip": 33
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 137,
+        "recovered": 96,
+        "reused": 76,
+        "executions": 351,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            0.32,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            0,
+            1,
+            0.16,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            1
+          ],
+          [
+            1,
+            1,
+            0.16,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 3,
+      "mode": "fixed",
+      "attempts": 160,
+      "registration_candidates": [],
+      "accepted": true,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 117,
+        "recovered": 76,
+        "reused": 76,
+        "executions": 406,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 4,
+          "slip": 36
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 117,
+        "recovered": 76,
+        "reused": 76,
+        "executions": 406,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 4,
+          "slip": 36
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 1,
+        "reused": 1,
+        "executions": 41,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 1,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 1,
+        "reused": 1,
+        "executions": 41,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 1,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 119,
+        "recovered": 79,
+        "reused": 79,
+        "executions": 401,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 3,
+      "mode": "residual",
+      "attempts": 350,
+      "registration_candidates": [],
+      "accepted": true,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 119,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 364,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 4,
+          "slip": 36
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 117,
+        "recovered": 76,
+        "reused": 76,
+        "executions": 406,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 4,
+          "slip": 36
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 1,
+        "reused": 0,
+        "executions": 43,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 1,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 1,
+        "reused": 1,
+        "executions": 41,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 1,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 120,
+        "recovered": 80,
+        "reused": 80,
+        "executions": 362,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 3,
+      "mode": "always_new",
+      "attempts": 480,
+      "registration_candidates": [
+        "reach",
+        "slip",
+        "stall",
+        "visibility"
+      ],
+      "accepted": true,
+      "registered": 4,
+      "gate": {
+        "trials": 160,
+        "solved": 140,
+        "recovered": 99,
+        "reused": 75,
+        "executions": 331,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 4,
+          "slip": 36
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 117,
+        "recovered": 76,
+        "reused": 76,
+        "executions": 406,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 4,
+          "slip": 36
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 1,
+        "reused": 1,
+        "executions": 43,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 1,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 1,
+        "reused": 1,
+        "executions": 41,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 1,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 132,
+        "recovered": 92,
+        "reused": 78,
+        "executions": 342,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 3,
+      "mode": "selective",
+      "attempts": 350,
+      "registration_candidates": [
+        "slip",
+        "stall"
+      ],
+      "accepted": true,
+      "registered": 2,
+      "gate": {
+        "trials": 160,
+        "solved": 140,
+        "recovered": 99,
+        "reused": 78,
+        "executions": 329,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 4,
+          "slip": 36
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 117,
+        "recovered": 76,
+        "reused": 76,
+        "executions": 406,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 4,
+          "slip": 36
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 1,
+        "reused": 0,
+        "executions": 41,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 1,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 1,
+        "reused": 1,
+        "executions": 41,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 1,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 132,
+        "recovered": 92,
+        "reused": 80,
+        "executions": 342,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            0,
+            0,
+            0.32,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            1
+          ]
+        ],
+        "slip": [
+          [
+            0,
+            1,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 4,
+      "mode": "fixed",
+      "attempts": 160,
+      "registration_candidates": [],
+      "accepted": true,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 77,
+        "reused": 77,
+        "executions": 401,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 37,
+          "stall": 6,
+          "slip": 36
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 77,
+        "reused": 77,
+        "executions": 401,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 37,
+          "stall": 6,
+          "slip": 36
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 116,
+        "recovered": 76,
+        "reused": 76,
+        "executions": 410,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 4,
+      "mode": "residual",
+      "attempts": 350,
+      "registration_candidates": [],
+      "accepted": true,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 119,
+        "recovered": 78,
+        "reused": 76,
+        "executions": 366,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 37,
+          "stall": 6,
+          "slip": 36
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 77,
+        "reused": 77,
+        "executions": 401,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 37,
+          "stall": 6,
+          "slip": 36
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 116,
+        "recovered": 76,
+        "reused": 76,
+        "executions": 373,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 4,
+      "mode": "always_new",
+      "attempts": 480,
+      "registration_candidates": [
+        "reach",
+        "slip",
+        "stall",
+        "visibility"
+      ],
+      "accepted": true,
+      "registered": 4,
+      "gate": {
+        "trials": 160,
+        "solved": 147,
+        "recovered": 106,
+        "reused": 75,
+        "executions": 312,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 37,
+          "stall": 6,
+          "slip": 36
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 77,
+        "reused": 77,
+        "executions": 401,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 37,
+          "stall": 6,
+          "slip": 36
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 129,
+        "recovered": 89,
+        "reused": 71,
+        "executions": 350,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            0,
+            0.32,
+            1
+          ],
+          [
+            1,
+            1,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            0.16,
+            1
+          ]
+        ],
+        "slip": [
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 4,
+      "mode": "selective",
+      "attempts": 350,
+      "registration_candidates": [
+        "slip",
+        "stall"
+      ],
+      "accepted": true,
+      "registered": 2,
+      "gate": {
+        "trials": 160,
+        "solved": 148,
+        "recovered": 107,
+        "reused": 76,
+        "executions": 308,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 37,
+          "stall": 6,
+          "slip": 36
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 77,
+        "reused": 77,
+        "executions": 401,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 37,
+          "stall": 6,
+          "slip": 36
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 130,
+        "recovered": 90,
+        "reused": 76,
+        "executions": 350,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            0,
+            1,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            1
+          ],
+          [
+            1,
+            1,
+            0.16,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 5,
+      "mode": "fixed",
+      "attempts": 160,
+      "registration_candidates": [],
+      "accepted": true,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 115,
+        "recovered": 74,
+        "reused": 74,
+        "executions": 410,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 3,
+          "slip": 37
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 115,
+        "recovered": 74,
+        "reused": 74,
+        "executions": 410,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 3,
+          "slip": 37
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 119,
+        "recovered": 80,
+        "reused": 80,
+        "executions": 408,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 1,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 5,
+      "mode": "residual",
+      "attempts": 350,
+      "registration_candidates": [],
+      "accepted": true,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 77,
+        "reused": 77,
+        "executions": 367,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 3,
+          "slip": 37
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 115,
+        "recovered": 74,
+        "reused": 74,
+        "executions": 410,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 3,
+          "slip": 37
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 117,
+        "recovered": 78,
+        "reused": 77,
+        "executions": 371,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 1,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 5,
+      "mode": "always_new",
+      "attempts": 480,
+      "registration_candidates": [
+        "reach",
+        "slip",
+        "stall",
+        "visibility"
+      ],
+      "accepted": true,
+      "registered": 4,
+      "gate": {
+        "trials": 160,
+        "solved": 133,
+        "recovered": 92,
+        "reused": 73,
+        "executions": 337,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 3,
+          "slip": 37
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 115,
+        "recovered": 74,
+        "reused": 74,
+        "executions": 410,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 3,
+          "slip": 37
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 131,
+        "recovered": 92,
+        "reused": 75,
+        "executions": 341,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 1,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.16,
+            0
+          ],
+          [
+            1,
+            0,
+            0.16,
+            1
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            0,
+            1,
+            0.16,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 5,
+      "mode": "selective",
+      "attempts": 350,
+      "registration_candidates": [
+        "slip",
+        "stall"
+      ],
+      "accepted": true,
+      "registered": 2,
+      "gate": {
+        "trials": 160,
+        "solved": 133,
+        "recovered": 92,
+        "reused": 77,
+        "executions": 337,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 3,
+          "slip": 37
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 115,
+        "recovered": 74,
+        "reused": 74,
+        "executions": 410,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 3,
+          "slip": 37
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 131,
+        "recovered": 92,
+        "reused": 77,
+        "executions": 341,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 1,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            1,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            0.32,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 6,
+      "mode": "fixed",
+      "attempts": 160,
+      "registration_candidates": [],
+      "accepted": true,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 120,
+        "recovered": 81,
+        "reused": 81,
+        "executions": 407,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 6,
+          "slip": 35
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 120,
+        "recovered": 81,
+        "reused": 81,
+        "executions": 407,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 6,
+          "slip": 35
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 117,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 411,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 1,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 6,
+      "mode": "residual",
+      "attempts": 350,
+      "registration_candidates": [],
+      "accepted": false,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 79,
+        "reused": 78,
+        "executions": 367,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 6,
+          "slip": 35
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 120,
+        "recovered": 81,
+        "reused": 81,
+        "executions": 407,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 6,
+          "slip": 35
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 117,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 411,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 1,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            1,
+            0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 6,
+      "mode": "always_new",
+      "attempts": 480,
+      "registration_candidates": [
+        "reach",
+        "slip",
+        "stall",
+        "visibility"
+      ],
+      "accepted": true,
+      "registered": 4,
+      "gate": {
+        "trials": 160,
+        "solved": 136,
+        "recovered": 97,
+        "reused": 71,
+        "executions": 368,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 6,
+          "slip": 35
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 120,
+        "recovered": 81,
+        "reused": 81,
+        "executions": 407,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 6,
+          "slip": 35
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 126,
+        "recovered": 87,
+        "reused": 69,
+        "executions": 380,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 1,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            -0.16,
+            1
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            1
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.16,
+            0
+          ],
+          [
+            0,
+            1,
+            0.16,
+            1
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 6,
+      "mode": "selective",
+      "attempts": 350,
+      "registration_candidates": [
+        "slip",
+        "stall"
+      ],
+      "accepted": true,
+      "registered": 2,
+      "gate": {
+        "trials": 160,
+        "solved": 122,
+        "recovered": 83,
+        "reused": 78,
+        "executions": 366,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 6,
+          "slip": 35
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 120,
+        "recovered": 81,
+        "reused": 81,
+        "executions": 407,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 6,
+          "slip": 35
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 117,
+        "recovered": 78,
+        "reused": 77,
+        "executions": 370,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 1,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            0,
+            1,
+            0.32,
+            1
+          ],
+          [
+            1,
+            0,
+            0.32,
+            1
+          ],
+          [
+            1,
+            1,
+            0.16,
+            1
+          ]
+        ],
+        "slip": [
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            0.0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 7,
+      "mode": "fixed",
+      "attempts": 160,
+      "registration_candidates": [],
+      "accepted": true,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 120,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 396,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 1,
+          "slip": 39
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 120,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 396,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 1,
+          "slip": 39
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 405,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 7,
+      "mode": "residual",
+      "attempts": 350,
+      "registration_candidates": [],
+      "accepted": false,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 120,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 360,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 1,
+          "slip": 39
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 120,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 396,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 1,
+          "slip": 39
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 405,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 7,
+      "mode": "always_new",
+      "attempts": 480,
+      "registration_candidates": [
+        "reach",
+        "slip",
+        "stall",
+        "visibility"
+      ],
+      "accepted": true,
+      "registered": 4,
+      "gate": {
+        "trials": 160,
+        "solved": 135,
+        "recovered": 93,
+        "reused": 76,
+        "executions": 334,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 1,
+          "slip": 39
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 120,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 396,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 1,
+          "slip": 39
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 129,
+        "recovered": 89,
+        "reused": 74,
+        "executions": 349,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            1
+          ]
+        ],
+        "slip": [
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 7,
+      "mode": "selective",
+      "attempts": 350,
+      "registration_candidates": [
+        "slip",
+        "stall"
+      ],
+      "accepted": true,
+      "registered": 2,
+      "gate": {
+        "trials": 160,
+        "solved": 135,
+        "recovered": 93,
+        "reused": 78,
+        "executions": 334,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 1,
+          "slip": 39
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 120,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 396,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 1,
+          "slip": 39
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 129,
+        "recovered": 89,
+        "reused": 78,
+        "executions": 349,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            0,
+            1,
+            0.16,
+            1
+          ],
+          [
+            1,
+            0,
+            0.32,
+            1
+          ],
+          [
+            0,
+            0,
+            0.16,
+            1
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 8,
+      "mode": "fixed",
+      "attempts": 160,
+      "registration_candidates": [],
+      "accepted": true,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 119,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 409,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 3,
+          "slip": 37
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 119,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 409,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 3,
+          "slip": 37
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 119,
+        "recovered": 79,
+        "reused": 79,
+        "executions": 408,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 8,
+      "mode": "residual",
+      "attempts": 350,
+      "registration_candidates": [],
+      "accepted": false,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 119,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 365,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 3,
+          "slip": 37
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 119,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 409,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 3,
+          "slip": 37
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 119,
+        "recovered": 79,
+        "reused": 79,
+        "executions": 408,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 8,
+      "mode": "always_new",
+      "attempts": 480,
+      "registration_candidates": [
+        "reach",
+        "slip",
+        "stall",
+        "visibility"
+      ],
+      "accepted": true,
+      "registered": 4,
+      "gate": {
+        "trials": 160,
+        "solved": 130,
+        "recovered": 89,
+        "reused": 74,
+        "executions": 345,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 3,
+          "slip": 37
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 119,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 409,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 3,
+          "slip": 37
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 126,
+        "recovered": 86,
+        "reused": 73,
+        "executions": 354,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            0,
+            0.32,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            1
+          ]
+        ],
+        "slip": [
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 8,
+      "mode": "selective",
+      "attempts": 350,
+      "registration_candidates": [
+        "slip",
+        "stall"
+      ],
+      "accepted": true,
+      "registered": 2,
+      "gate": {
+        "trials": 160,
+        "solved": 130,
+        "recovered": 89,
+        "reused": 78,
+        "executions": 343,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 3,
+          "slip": 37
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 119,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 409,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 39,
+          "stall": 3,
+          "slip": 37
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 126,
+        "recovered": 86,
+        "reused": 79,
+        "executions": 354,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            1,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            1
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            1,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 9,
+      "mode": "fixed",
+      "attempts": 160,
+      "registration_candidates": [],
+      "accepted": true,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 76,
+        "reused": 76,
+        "executions": 403,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 2,
+          "slip": 38
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 76,
+        "reused": 76,
+        "executions": 403,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 2,
+          "slip": 38
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 412,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 9,
+      "mode": "residual",
+      "attempts": 350,
+      "registration_candidates": [],
+      "accepted": false,
+      "registered": 0,
+      "gate": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 76,
+        "reused": 76,
+        "executions": 364,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 2,
+          "slip": 38
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 76,
+        "reused": 76,
+        "executions": 403,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 2,
+          "slip": 38
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 78,
+        "reused": 78,
+        "executions": 412,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            1,
+            -0.16,
+            0
+          ],
+          [
+            1,
+            1,
+            -0.08,
+            0
+          ],
+          [
+            1,
+            1,
+            0.08,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 9,
+      "mode": "always_new",
+      "attempts": 480,
+      "registration_candidates": [
+        "reach",
+        "slip",
+        "stall",
+        "visibility"
+      ],
+      "accepted": true,
+      "registered": 4,
+      "gate": {
+        "trials": 160,
+        "solved": 136,
+        "recovered": 94,
+        "reused": 74,
+        "executions": 337,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 2,
+          "slip": 38
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 76,
+        "reused": 76,
+        "executions": 403,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 2,
+          "slip": 38
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 136,
+        "recovered": 96,
+        "reused": 74,
+        "executions": 343,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            1,
+            0,
+            0.32,
+            1
+          ],
+          [
+            1,
+            1,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            0.32,
+            1
+          ]
+        ],
+        "slip": [
+          [
+            0,
+            0,
+            0.16,
+            1
+          ],
+          [
+            0,
+            1,
+            0.16,
+            1
+          ],
+          [
+            1,
+            0,
+            0.16,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 9,
+      "mode": "selective",
+      "attempts": 350,
+      "registration_candidates": [
+        "slip",
+        "stall"
+      ],
+      "accepted": true,
+      "registered": 2,
+      "gate": {
+        "trials": 160,
+        "solved": 129,
+        "recovered": 87,
+        "reused": 76,
+        "executions": 342,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 2,
+          "slip": 38
+        }
+      },
+      "gate_fixed": {
+        "trials": 160,
+        "solved": 118,
+        "recovered": 76,
+        "reused": 76,
+        "executions": 403,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 38,
+          "stall": 2,
+          "slip": 38
+        }
+      },
+      "legacy": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "legacy_fixed": {
+        "trials": 40,
+        "solved": 40,
+        "recovered": 0,
+        "reused": 0,
+        "executions": 40,
+        "original_failures": {
+          "visibility": 0,
+          "reach": 0,
+          "stall": 0,
+          "slip": 0
+        }
+      },
+      "transfer": {
+        "trials": 160,
+        "solved": 129,
+        "recovered": 89,
+        "reused": 79,
+        "executions": 347,
+        "original_failures": {
+          "visibility": 40,
+          "reach": 40,
+          "stall": 0,
+          "slip": 40
+        }
+      },
+      "rules": {
+        "visibility": [
+          [
+            1,
+            0,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            0,
+            1,
+            0.0,
+            0
+          ]
+        ],
+        "reach": [
+          [
+            0,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            1,
+            0.0,
+            0
+          ],
+          [
+            1,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "stall": [
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            0.0,
+            0
+          ]
+        ],
+        "slip": [
+          [
+            1,
+            1,
+            0.16,
+            1
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            0
+          ],
+          [
+            0,
+            0,
+            -0.16,
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}
