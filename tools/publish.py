@@ -25,6 +25,7 @@ PUBLIC_FILES = (
     'evidence/E01/single-view-graph.png', 'evidence/E01/tabletop-centroids.png',
     'evidence/E01/relocation-metrics.csv', 'evidence/E01/relocation-replay.mp4', 'evidence/E01/replay-poster.jpg',
     'evidence/E02/living-room.mp4', 'evidence/E02/workshop.mp4', 'evidence/E02/break-room.mp4',
+    'evidence/E02/alohamini-remote-grasp-20261218.mp4', 'evidence/E02/alohamini-remote-grasp-20261218.json',
 )
 
 def github(path, payload=None):
