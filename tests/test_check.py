@@ -114,9 +114,18 @@ class TrackerCheck(unittest.TestCase):
         for changes in ({"layout": "other"}, {"goal": " "}, {"status": ""}, {"body": None}):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 check.check_fields(dict(child, **changes))
-        for field in ("layout", "goal", "status"):
+        for field in ("layout", "goal"):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 check.check_fields(dict(self.root, **{field: child[field]}))
+
+    def test_independent_drawer_root(self):
+        root = json.loads((check.RECORDS / "R0.json").read_text(encoding="utf-8"))
+        self.write(root)
+        self.assertEqual(check.validate(self.records), [])
+        for changes in ({"parent": "E00"}, {"lane": "side"}, {"relation": "derived"},
+                        {"status": ""}, {"setup": []}, {"layout": "freeform"}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                check.check_fields(dict(root, **changes))
 
     def test_markdown_body_for_all_experiments(self):
         for experiment in self.rows[:2]:

@@ -220,13 +220,13 @@ main.full{grid-template-columns:1fr}main.full aside{display:none}
 <dialog id="modal" aria-labelledby="modalTitle"><form id="form"><div class="spread"><h2 id="modalTitle"></h2><button type="button" class="icon ghost" id="close" title="Close" aria-label="Close"></button></div><div id="fields"></div><div role="alert" id="err"></div><div class="actions" id="actions"></div></form></dialog>
 <dialog id="lightbox" aria-label="Full image"><form method="dialog"><button aria-label="Close image" class="icon" data-icon="close"></button></form><img id="fullImage" alt=""></dialog>
 <div id="toast" hidden role="status"></div>
-<script id="seed" type="application/json">[{"type": "experiment", "id": "E00", "parent": null, "title": "3DGS object memory", "question": "Can the robot find a hidden remote after someone moves the box containing it?", "setup": ["Capture calibrated RGB-D views of two or three opaque boxes. Use 3D Gaussian Splatting (3DGS) to reconstruct the scene.", "Watch a remote go into one box, then move the box. Track containment in a 3D scene graph and keep inferred positions separate from observations.", "Ask the robot which box to inspect first. Repeat with an ambiguous hand movement and mark any unseen transfer as unknown."], "comparison": "Compare the last observed location, time-based confidence decay and event-triggered checks. Use the same scenes and inspection budget for each method.", "metrics": ["First-choice accuracy", "Extra checks per trial"], "protocol": "box-search-v1"}, {"type": "experiment", "id": "E01", "parent": "E00", "relation": "derived", "lane": "main", "title": "3DGS · DovSG 시뮬레이션 연동", "status": "Simulation baseline recorded", "layout": "freeform", "goal": "DovSG 공개 코드를 MiniAloha에 통합해 시뮬레이션에서 실행", "body": "변경: Isaac Sim의 RGB-D 기록을 DovSG의 객체 인식, 3D 융합, 씬 그래프 갱신에 연결.\n결과: 시뮬레이션 7개 시나리오와 RGB-D 관측 40개를 처리. 리모컨 이동 전후 위치 오차 약 14 mm.\n\n## 리모컨을 17.7 cm 옮기면 같은 물체로 인식할까?\n\nDovSG는 옮긴 리모컨을 새 위치에서 찾았지만 **같은 물체로 인식하지 못했다.** 이동 전에는 `remote_0`, 이동 후에는 `remote_4`로 기록했다.\n\n![여섯 시점의 검출 결과와 융합한 씬 그래프를 2초씩 보여 준다.](evidence/E01/relocation-replay.mp4 \"evidence/E01/replay-poster.jpg\")\n\n## 이동 전후 씬 그래프\n\n![이동 전 · 객체 4개, 리모컨 중심 오차 14.1 mm](evidence/E01/graph-before.png)\n![이동 후 · 객체 5개, 리모컨 중심 오차 14.3 mm](evidence/E01/graph-after.png)\n\n두 그래프 모두 작업대 위에 놓인 리모컨의 지지면을 바닥(`floor_0`)으로 잘못 추정했다.\n\n### 포인트 클라우드에서 본 위치 오차\n\n![작업대를 위에서 본 모습. 리모컨의 기준 위치와 DovSG가 추정한 중심을 비교했다.](evidence/E01/tabletop-centroids.png)\n\n저장한 복셀 포인트 클라우드에서 작업대 높이 주변의 점만 골라 표시했다. 중심 오차는 **3차원 거리**로 계산했다.\n\n## 시나리오별 결과\n\n아래 E01–E07은 트래커의 E01 통합 실험 안에서 실행한 일곱 가지 테스트 번호다.\n\n| 테스트 | 관찰 결과 |\n| --- | --- |\n| E01 · 단일 시점 | 그래프에 객체 6개를 기록했다. 화면에 보이는 정답 객체 5개 중 2개를 올바르게 연결했다. |\n| E02 · 시점 추가 | 리모컨 ID는 유지됐다. 두 시점에서 모두 확인한 객체 2개 중 1개의 ID가 바뀌었다. |\n| E03 · 이동 | 새 위치에서 리모컨을 검출하고 새 ID를 부여했다. |\n| E04 · 가림 | 가려진 동안 리모컨을 기억했지만 다시 보이자 새 ID를 부여했다. |\n| E05 · 제거 | 리모컨을 치운 뒤 그래프를 갱신하자 기존 ID가 사라졌다. |\n| E06 · 재시작 | 새 프로세스에서 저장한 그래프를 불러와 관측을 추가했다. 초기 그래프 체크섬과 리모컨 ID가 유지됐다. |\n| E07 · 상자 수납 | 상자를 닫자 리모컨이 그래프에서 사라졌다. 상자와 함께 이동한다고 추론하지 못했다. |\n\n![단일 시점 테스트에서 생성한 DovSG 씬 그래프](evidence/E01/single-view-graph.png)\n\n## 실험 조건과 한계\n\n- **환경** — Isaac Sim 6.0.1 RC7에서 절차적으로 생성한 실내 작업대를 사용했다. MiniAloha의 베이스를 미리 정한 위치에 두고 촬영했다.\n- **관측** — D415를 모사한 카메라로 640×480 RGB 영상과 여기에 정렬된 깊이 영상을 기록했다. 일곱 테스트에는 시뮬레이터가 제공한 카메라 위치와 자세를 사용했다.\n- **자세 추정** — 카메라 위치와 자세를 직접 추정한 별도의 6시점 실험에서 최대 상대 오차는 이동 6.6 mm, 회전 0.52°였다.\n- **미검증 범위** — 로봇이 직접 주행하면서 관측하는 경우와 실물 센서 입력은 아직 검증하지 않았다.\n\n## 실험 데이터\n\n- [이동 전후 측정값 CSV](evidence/E01/relocation-metrics.csv) · [검출 영상 MP4](evidence/E01/relocation-replay.mp4)\n- [이동 전 그래프 JSON](evidence/E01/graph-before.json) · [이동 후 그래프 JSON](evidence/E01/graph-after.json) · [그래프 변경 내역 JSON](evidence/E01/graph-delta.json)\n- [단일 시점 그래프 PNG](evidence/E01/single-view-graph.png)\n\n---\n\n다음 실험인 [E02 · Isaac Sim 환경 업데이트](#map/E02/setup)에서 방 구성과 촬영 시점을 바꿔 이 결과와 비교한다.\n"}, {"type": "experiment", "id": "E02", "parent": "E01", "relation": "derived", "lane": "main", "title": "Isaac Sim 환경 업데이트", "status": "Scene videos ready", "layout": "freeform", "goal": "Isaac Sim 장면과 시점을 개선하고 E01의 기준 결과와 비교", "body": "변경: Isaac Sim 환경 업데이트를 위한 후속 실험.\n\nE01의 작업대 환경과 초기 결과를 기준으로 방 구성, 물체 배치, 촬영 시점을 검토한다. 환경 조건을 기록하고 동일한 검출·위치 오차·객체 ID 지표로 비교한다.\n\n## 2026-12-18 · 세 공간에서 리모컨을 다시 찾는 장면 구성\n\n변경: Isaac Sim 6.2.0 RC14에서 거실·작업실·휴게실의 물체 배치와 카메라 시점을 구성했다. 리모컨과 수납함에 텍스처가 있는 3D 모델을 적용했다.\n결과: 시나리오 9개를 영상 3편으로 렌더링했다. 검출률, 3차원 위치 오차, 객체 ID 유지율은 아직 측정하지 않았다.\n\n[기준 실험 E01](#map/E01/setup)에서는 리모컨이 이동하거나 가려진 뒤 ID가 바뀌었다. 이번에는 **가려진 물체와 실제로 사라진 물체를 구분할 수 있는지** 비교할 장면을 만들었다. 영상은 미리 정한 카메라 경로로 촬영한 합성 RGB다. 자막은 장면에서 일어나는 사건과 확인할 항목을 설명한다.\n\n### 거실\n\n![0초 장을 열어 같은 선반 재확인 · 6초 닫힌 상자 이동 · 12초 비슷한 리모컨 두 개의 위치 교환](evidence/E02/living-room.mp4)\n\n상자가 닫힌 채 이동하면 안에 있던 리모컨의 예상 위치도 바뀌는가? 다시 열었을 때 기존 ID를 유지하는가?\n\n### 작업실\n\n![0초 낮은 시점에서 탁자 아래 확인 · 6초 가림막 뒤에서 리모컨 이동 · 12초 물체 제거 후 빈 작업대 재확인](evidence/E02/workshop.mp4)\n\n시야를 가린 경우와 실제로 물체를 치운 경우에 기존 위치에 대한 확신이 어떻게 달라지는가?\n\n### 휴게실\n\n![0초 서랍에서 조리대로 이동 · 6초 빈 수납함 확인 · 12초 두 번째 시점에서 후보 구별](evidence/E02/break-room.mp4)\n\n수납함 한 곳이 비어 있음을 확인한 후에도 열어 보지 않은 수납함은 후보로 남는가?\n\n### 검증 범위와 실패 기록\n\n- **렌더링** — Isaac Sim RTX, OpenUSD 25.11, RTX 4070 SUPER. 영상은 각각 18초, 12 fps, H.264다. 세 영상의 648프레임을 모두 디코딩했다.\n- **장면 구성** — 세 공간에서 54개 단계의 마지막 프레임을 검사했다. 각 단계의 물체 변환이 설정한 기준값과 일치했다. 거실과 휴게실에서 상자만 대상으로 시선을 검사했다. 선택한 6프레임에서는 프레임당 표본 21개가 모두 차단됐고 다른 6프레임에서는 모두 통과했다. 이 검사는 장면의 기하 조건만 확인한다.\n- **로봇 카메라 기록** — 같은 버전에서 기존 E01 시뮬레이션 캡처를 별도로 시도했다. 첫 실행은 160초 후 시간 초과로 종료됐다(124). 재시도에서는 리프트가 목표 100.0 mm에 도달하지 못하고 50.3 mm에 머물러 중단됐다(1).\n- **재현성** — 장면 제작과 렌더링 코드에 미커밋 변경이 있다. 검증된 단일 커밋과 연결할 수 없어 별도 실행 기록은 보류했다.\n\n### 다음 실험\n\n리프트 정착 실패를 재현하고 수정한 뒤 캡처를 재검증한다. 보정된 RGB-D와 카메라 자세를 기록하고 장면의 정답 데이터는 평가기에만 전달한다. E01과 같은 조건으로 검출률, 위치 오차, 가림 전후 ID 유지율을 비교한다. 이후 관측 횟수를 동일하게 제한하고 마지막 관측 위치를 유지하는 방식, 시간에 따라 신뢰도를 낮추는 방식, 재관측 근거로 갱신하는 방식을 비교한다.\n\n### 3D 에셋과 변경 사항\n\n- [TV Remote Control by Mint (converted to USD, rescaled, and adapted with a charcoal finish and raised keys)](https://mint.gg/free-3d-models/tv-remote-control) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)\n- [Plastic Container by PierreB3D on Poly Haven (split and refitted for the animated lid)](https://polyhaven.com/a/plastic_container) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)\n- [Oak Veneer 01 by Jenelle van Heerden on Poly Haven](https://polyhaven.com/a/oak_veneer_01) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)\n- [Ai2 MolmoSpaces THOR Remote_3 and household props (fitted and reoriented, with keycap alignment corrected)](https://huggingface.co/datasets/allenai/molmospaces/blob/5f802a46816ffc3520e59b5ef49fa8dafee8eeca/README.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)\n\n## 2026-12-18 · 거실 탁자에서 AlohaMini 리모컨 집기\n\n변경: 텍스처가 적용된 E02 거실에 AlohaMini를 불러오고 리모컨을 자유 강체로 놓아 왼손 집기를 시험했다.\n결과: 관절 16개가 로드됐다. 기본 그리퍼 충돌 모델에서는 리모컨이 미끄러졌고, 손가락 두 개의 충돌 형상을 볼록 분해한 뒤 두 번의 리프트가 통과했다.\n\n![AlohaMini의 리모컨 접근, 집기, 리프트와 유지](evidence/E02/alohamini-remote-grasp-20261218.mp4)\n\n- Isaac Sim 6.2.0 RC14, OpenUSD 25.11, PhysX 110.4.4 CPU 120 Hz, 재생 12 fps. 베이스를 고정하고 시뮬레이터의 리모컨 위치에서 계산한 역기구학 궤적으로 왼손을 제어했다. 그리퍼 토크 상한은 0.55 N·m이다. 85 g 리모컨은 190 × 54 × 36 mm 직사각형 충돌체로 모델링했다. 별도의 부착 없이 접촉과 마찰로 들어 올렸다.\n- **기본 convex hull, 종료 1** — 그리퍼를 닫기 전에 리모컨이 5.63 mm 밀렸다. 최대 8.37 mm 상승 후 미끄러졌고, 50 mm 이상에서 양쪽 손가락이 접촉한 유지 시간은 0.00초였다.\n- **convex decomposition, 종료 0 및 0** — 두 실행 모두 최대 78.77 mm 상승했고 50 mm 이상에서 양쪽 접촉을 2.00초 유지했다. 마지막 접촉력은 고정 손가락 10.36 N, 움직이는 손가락 10.34 N이었다. 접근 중 평면 이동과 유지 중 그리퍼 기준 이동은 각각 0.01 mm 미만이었다. 실제 하드웨어 정밀도는 별도 측정이 필요하다.\n- 통과 기준은 높이 50 mm 이상에서 각 손가락 접촉력 0.10 N 이상을 0.75초 이상 유지하고 실행 종료까지 잡는 것이다. 유지 중 상대 이동은 15 mm 이하, 접근 중 평면 이동은 4 mm 이하다.\n- 초기 실행은 USD 최상위 레이어에 길이 단위와 위쪽 축이 빠졌고 재생률도 24 fps로 기록돼 비교에서 제외했다. 위 결과는 미터 단위와 Z축을 명시하고 다시 실행한 값이다.\n- 이 시험은 정해진 물체 배치와 시뮬레이터 위치를 사용했다. RGB-D 검출, 이동 베이스, 실제 로봇 집기 성능은 평가하지 않았다. 다음에는 물체 위치와 자세, 마찰 조건을 바꾸어 접촉 민감도를 확인한다.\n- 기반 커밋 `7c2fcd67` 위의 미커밋 장면·집기 코드로 실행했다. 단일 깨끗한 테스트 커밋에 연결하는 별도 실행 레코드는 보류했다.\n\n[실행 명령과 측정값 JSON](evidence/E02/alohamini-remote-grasp-20261218.json)\n"}, {"type": "experiment", "id": "R0", "parent": "E00", "relation": "derived", "lane": "side", "title": "서랍 열기 RL 오케스트레이션 파일럿", "layout": "freeform", "status": "CPU 파일럿 완료", "goal": "재계획, 잔차 보정, 신규 정책 학습 중 무엇을 선택할지 같은 예산에서 비교한다.", "body": "## 2026-12-23 · 서랍 열기 CPU 파일럿\n\n변경: 가림, 도달 한계, 당김 정체, 미끄러짐을 재현하고 실패 후 재계획·잔차 보정·신규 정책 학습을 선택하는 방식을 비교했다.\n결과: 선택적 학습은 실패 유형마다 새 정책을 학습하는 방식보다 학습 실행을 28.4% 줄였고, 미학습 배치 성공률은 79.88% 대 81.94%로 2.06%p 낮았다.\n\n### 비교 조건\n\n- Python 3.12.3에서 축약된 서랍 동역학 모델을 실행했다. 시드 0–9마다 학습, 채택 검증, 미학습 배치를 각각 160건, 기존 배치를 40건 생성했다. 네 비교군의 초기 상태와 재시도 난수를 맞췄다.\n- 시드당 학습 실행 상한은 진단과 행동 선택 비용을 포함해 480회다. 초기 실패 후 최대 3회 재시도한다. 모델에서 2초 내 0.16 m 이상 열면 성공으로 집계했다.\n- 선택군은 재관측·정렬, 당김 잔차, 보조 지지를 포함한 새 행동 집합 순으로 탐색했다. 현재 집합의 최고 성공률이 80% 미만이면 다음 집합으로 넘어갔다. 별도 검증 배치에서 고정 재계획보다 성공 건수가 늘고 기존 배치 성능을 유지하면 채택했다. 미학습 배치에서는 깊이와 파지 여유를 바꿨다.\n\n### 측정 결과\n\n| 비교군 | 미학습 배치 성공 | 평균 학습 실행/시드 | 평균 채택 검증 실행/시드 | 신규 정책 등록 | 기존 행동 재사용/복구 |\n| --- | --- | --- | --- | --- | --- |\n| 고정 재계획 | 1,181/1,600 (73.81%) | 160.0 | 890.0 | 0 | 780/780 |\n| 재계획 + 잔차 | 1,180/1,600 (73.75%) | 343.5 | 850.4 | 0 | 778/779 |\n| 실패 유형별 신규 정책 | 1,311/1,600 (81.94%) | 480.0 | 821.0 | 40 | 729/910 |\n| 선택적 승격 | 1,278/1,600 (79.88%) | 343.5 | 823.7 | 18 | 778/877 |\n\n- 선택적 승격은 고정 재계획보다 97건을 더 해결했다. 신규 정책 대비 시드별 차이는 1승, 5동률, 4패였다. 같은 학습 상한에서 미학습 성공률도 더 높다는 가설은 이번 결과에서 지지되지 않았다.\n- 네 비교군은 기존 배치 400건을 모두 해결했다. 기존 배치가 쉬워 회귀 검출력은 제한적이다. 재사용률은 초기 실패 복구 중 기존 행동을 쓴 비율이다. 다른 작업에서의 재사용은 평가가 남아 있다.\n- 모델이 실패 레이블을 직접 제공하고 접촉과 보조 지지를 임계값으로 근사했다. 손잡이 형상 전이, RGB-D 진단 정확도, 다중 스텝 전신 제어는 Isaac Lab에서 측정해야 한다.\n\n### 실행 및 다음 실험\n\n- `python3 tools/rl/r0_drawer.py --output .scene-graph/runs/r0/results.json` 종료 0. 두 번째 실행도 종료 0이며 JSON이 바이트 단위로 일치했다. [시드별 결과와 설정 JSON](evidence/R0/drawer-pilot-results.json)\n- `make test-isaac RUN_DIR=.scene-graph/runs/r0/isaac-retry` 종료 2. Isaac Sim 6.0.1 RC7의 RGB-D 스모크 테스트는 첫 실행과 재시도에서 CUDA 장치를 찾지 못했고 RGB 및 깊이 캡처가 실패했다. Isaac Lab 서랍 학습은 실행 대기 중이다.\n- 기반 커밋 `7c2fcd6`의 수정된 작업트리에서 실행했으므로 깨끗한 리비전에 연결하는 별도 실행 레코드는 보류했다.\n- 다음에는 센서 기반 실패 진단, 접촉과 실제 손잡이 형상을 포함한 Isaac Lab 서랍에서 비교한다. 동일 상한과 실제 사용량을 맞춘 비교를 함께 실행하고, 기존 배치에 경계 조건을 추가한다.\n"}]</script>
+<script id="seed" type="application/json">[{"type": "experiment", "id": "E00", "parent": null, "title": "3DGS object memory", "question": "Can the robot find a hidden remote after someone moves the box containing it?", "setup": ["Capture calibrated RGB-D views of two or three opaque boxes. Use 3D Gaussian Splatting (3DGS) to reconstruct the scene.", "Watch a remote go into one box, then move the box. Track containment in a 3D scene graph and keep inferred positions separate from observations.", "Ask the robot which box to inspect first. Repeat with an ambiguous hand movement and mark any unseen transfer as unknown."], "comparison": "Compare the last observed location, time-based confidence decay and event-triggered checks. Use the same scenes and inspection budget for each method.", "metrics": ["First-choice accuracy", "Extra checks per trial"], "protocol": "box-search-v1"}, {"type": "experiment", "id": "E01", "parent": "E00", "relation": "derived", "lane": "main", "title": "3DGS · DovSG 시뮬레이션 연동", "status": "Simulation baseline recorded", "layout": "freeform", "goal": "DovSG 공개 코드를 MiniAloha에 통합해 시뮬레이션에서 실행", "body": "변경: Isaac Sim의 RGB-D 기록을 DovSG의 객체 인식, 3D 융합, 씬 그래프 갱신에 연결.\n결과: 시뮬레이션 7개 시나리오와 RGB-D 관측 40개를 처리. 리모컨 이동 전후 위치 오차 약 14 mm.\n\n## 리모컨을 17.7 cm 옮기면 같은 물체로 인식할까?\n\nDovSG는 옮긴 리모컨을 새 위치에서 찾았지만 **같은 물체로 인식하지 못했다.** 이동 전에는 `remote_0`, 이동 후에는 `remote_4`로 기록했다.\n\n![여섯 시점의 검출 결과와 융합한 씬 그래프를 2초씩 보여 준다.](evidence/E01/relocation-replay.mp4 \"evidence/E01/replay-poster.jpg\")\n\n## 이동 전후 씬 그래프\n\n![이동 전 · 객체 4개, 리모컨 중심 오차 14.1 mm](evidence/E01/graph-before.png)\n![이동 후 · 객체 5개, 리모컨 중심 오차 14.3 mm](evidence/E01/graph-after.png)\n\n두 그래프 모두 작업대 위에 놓인 리모컨의 지지면을 바닥(`floor_0`)으로 잘못 추정했다.\n\n### 포인트 클라우드에서 본 위치 오차\n\n![작업대를 위에서 본 모습. 리모컨의 기준 위치와 DovSG가 추정한 중심을 비교했다.](evidence/E01/tabletop-centroids.png)\n\n저장한 복셀 포인트 클라우드에서 작업대 높이 주변의 점만 골라 표시했다. 중심 오차는 **3차원 거리**로 계산했다.\n\n## 시나리오별 결과\n\n아래 E01–E07은 트래커의 E01 통합 실험 안에서 실행한 일곱 가지 테스트 번호다.\n\n| 테스트 | 관찰 결과 |\n| --- | --- |\n| E01 · 단일 시점 | 그래프에 객체 6개를 기록했다. 화면에 보이는 정답 객체 5개 중 2개를 올바르게 연결했다. |\n| E02 · 시점 추가 | 리모컨 ID는 유지됐다. 두 시점에서 모두 확인한 객체 2개 중 1개의 ID가 바뀌었다. |\n| E03 · 이동 | 새 위치에서 리모컨을 검출하고 새 ID를 부여했다. |\n| E04 · 가림 | 가려진 동안 리모컨을 기억했지만 다시 보이자 새 ID를 부여했다. |\n| E05 · 제거 | 리모컨을 치운 뒤 그래프를 갱신하자 기존 ID가 사라졌다. |\n| E06 · 재시작 | 새 프로세스에서 저장한 그래프를 불러와 관측을 추가했다. 초기 그래프 체크섬과 리모컨 ID가 유지됐다. |\n| E07 · 상자 수납 | 상자를 닫자 리모컨이 그래프에서 사라졌다. 상자와 함께 이동한다고 추론하지 못했다. |\n\n![단일 시점 테스트에서 생성한 DovSG 씬 그래프](evidence/E01/single-view-graph.png)\n\n## 실험 조건과 한계\n\n- **환경** — Isaac Sim 6.0.1 RC7에서 절차적으로 생성한 실내 작업대를 사용했다. MiniAloha의 베이스를 미리 정한 위치에 두고 촬영했다.\n- **관측** — D415를 모사한 카메라로 640×480 RGB 영상과 여기에 정렬된 깊이 영상을 기록했다. 일곱 테스트에는 시뮬레이터가 제공한 카메라 위치와 자세를 사용했다.\n- **자세 추정** — 카메라 위치와 자세를 직접 추정한 별도의 6시점 실험에서 최대 상대 오차는 이동 6.6 mm, 회전 0.52°였다.\n- **미검증 범위** — 로봇이 직접 주행하면서 관측하는 경우와 실물 센서 입력은 아직 검증하지 않았다.\n\n## 실험 데이터\n\n- [이동 전후 측정값 CSV](evidence/E01/relocation-metrics.csv) · [검출 영상 MP4](evidence/E01/relocation-replay.mp4)\n- [이동 전 그래프 JSON](evidence/E01/graph-before.json) · [이동 후 그래프 JSON](evidence/E01/graph-after.json) · [그래프 변경 내역 JSON](evidence/E01/graph-delta.json)\n- [단일 시점 그래프 PNG](evidence/E01/single-view-graph.png)\n\n---\n\n다음 실험인 [E02 · Isaac Sim 환경 업데이트](#map/E02/setup)에서 방 구성과 촬영 시점을 바꿔 이 결과와 비교한다.\n"}, {"type": "experiment", "id": "E02", "parent": "E01", "relation": "derived", "lane": "main", "title": "Isaac Sim 환경 업데이트", "status": "Scene videos ready", "layout": "freeform", "goal": "Isaac Sim 장면과 시점을 개선하고 E01의 기준 결과와 비교", "body": "변경: Isaac Sim 환경 업데이트를 위한 후속 실험.\n\nE01의 작업대 환경과 초기 결과를 기준으로 방 구성, 물체 배치, 촬영 시점을 검토한다. 환경 조건을 기록하고 동일한 검출·위치 오차·객체 ID 지표로 비교한다.\n\n## 2026-12-18 · 세 공간에서 리모컨을 다시 찾는 장면 구성\n\n변경: Isaac Sim 6.2.0 RC14에서 거실·작업실·휴게실의 물체 배치와 카메라 시점을 구성했다. 리모컨과 수납함에 텍스처가 있는 3D 모델을 적용했다.\n결과: 시나리오 9개를 영상 3편으로 렌더링했다. 검출률, 3차원 위치 오차, 객체 ID 유지율은 아직 측정하지 않았다.\n\n[기준 실험 E01](#map/E01/setup)에서는 리모컨이 이동하거나 가려진 뒤 ID가 바뀌었다. 이번에는 **가려진 물체와 실제로 사라진 물체를 구분할 수 있는지** 비교할 장면을 만들었다. 영상은 미리 정한 카메라 경로로 촬영한 합성 RGB다. 자막은 장면에서 일어나는 사건과 확인할 항목을 설명한다.\n\n### 거실\n\n![0초 장을 열어 같은 선반 재확인 · 6초 닫힌 상자 이동 · 12초 비슷한 리모컨 두 개의 위치 교환](evidence/E02/living-room.mp4)\n\n상자가 닫힌 채 이동하면 안에 있던 리모컨의 예상 위치도 바뀌는가? 다시 열었을 때 기존 ID를 유지하는가?\n\n### 작업실\n\n![0초 낮은 시점에서 탁자 아래 확인 · 6초 가림막 뒤에서 리모컨 이동 · 12초 물체 제거 후 빈 작업대 재확인](evidence/E02/workshop.mp4)\n\n시야를 가린 경우와 실제로 물체를 치운 경우에 기존 위치에 대한 확신이 어떻게 달라지는가?\n\n### 휴게실\n\n![0초 서랍에서 조리대로 이동 · 6초 빈 수납함 확인 · 12초 두 번째 시점에서 후보 구별](evidence/E02/break-room.mp4)\n\n수납함 한 곳이 비어 있음을 확인한 후에도 열어 보지 않은 수납함은 후보로 남는가?\n\n### 검증 범위와 실패 기록\n\n- **렌더링** — Isaac Sim RTX, OpenUSD 25.11, RTX 4070 SUPER. 영상은 각각 18초, 12 fps, H.264다. 세 영상의 648프레임을 모두 디코딩했다.\n- **장면 구성** — 세 공간에서 54개 단계의 마지막 프레임을 검사했다. 각 단계의 물체 변환이 설정한 기준값과 일치했다. 거실과 휴게실에서 상자만 대상으로 시선을 검사했다. 선택한 6프레임에서는 프레임당 표본 21개가 모두 차단됐고 다른 6프레임에서는 모두 통과했다. 이 검사는 장면의 기하 조건만 확인한다.\n- **로봇 카메라 기록** — 같은 버전에서 기존 E01 시뮬레이션 캡처를 별도로 시도했다. 첫 실행은 160초 후 시간 초과로 종료됐다(124). 재시도에서는 리프트가 목표 100.0 mm에 도달하지 못하고 50.3 mm에 머물러 중단됐다(1).\n- **재현성** — 장면 제작과 렌더링 코드에 미커밋 변경이 있다. 검증된 단일 커밋과 연결할 수 없어 별도 실행 기록은 보류했다.\n\n### 다음 실험\n\n리프트 정착 실패를 재현하고 수정한 뒤 캡처를 재검증한다. 보정된 RGB-D와 카메라 자세를 기록하고 장면의 정답 데이터는 평가기에만 전달한다. E01과 같은 조건으로 검출률, 위치 오차, 가림 전후 ID 유지율을 비교한다. 이후 관측 횟수를 동일하게 제한하고 마지막 관측 위치를 유지하는 방식, 시간에 따라 신뢰도를 낮추는 방식, 재관측 근거로 갱신하는 방식을 비교한다.\n\n### 3D 에셋과 변경 사항\n\n- [TV Remote Control by Mint (converted to USD, rescaled, and adapted with a charcoal finish and raised keys)](https://mint.gg/free-3d-models/tv-remote-control) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)\n- [Plastic Container by PierreB3D on Poly Haven (split and refitted for the animated lid)](https://polyhaven.com/a/plastic_container) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)\n- [Oak Veneer 01 by Jenelle van Heerden on Poly Haven](https://polyhaven.com/a/oak_veneer_01) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)\n- [Ai2 MolmoSpaces THOR Remote_3 and household props (fitted and reoriented, with keycap alignment corrected)](https://huggingface.co/datasets/allenai/molmospaces/blob/5f802a46816ffc3520e59b5ef49fa8dafee8eeca/README.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)\n\n## 2026-12-18 · 거실 탁자에서 AlohaMini 리모컨 집기\n\n변경: 텍스처가 적용된 E02 거실에 AlohaMini를 불러오고 리모컨을 자유 강체로 놓아 왼손 집기를 시험했다.\n결과: 관절 16개가 로드됐다. 기본 그리퍼 충돌 모델에서는 리모컨이 미끄러졌고, 손가락 두 개의 충돌 형상을 볼록 분해한 뒤 두 번의 리프트가 통과했다.\n\n![AlohaMini의 리모컨 접근, 집기, 리프트와 유지](evidence/E02/alohamini-remote-grasp-20261218.mp4)\n\n- Isaac Sim 6.2.0 RC14, OpenUSD 25.11, PhysX 110.4.4 CPU 120 Hz, 재생 12 fps. 베이스를 고정하고 시뮬레이터의 리모컨 위치에서 계산한 역기구학 궤적으로 왼손을 제어했다. 그리퍼 토크 상한은 0.55 N·m이다. 85 g 리모컨은 190 × 54 × 36 mm 직사각형 충돌체로 모델링했다. 별도의 부착 없이 접촉과 마찰로 들어 올렸다.\n- **기본 convex hull, 종료 1** — 그리퍼를 닫기 전에 리모컨이 5.63 mm 밀렸다. 최대 8.37 mm 상승 후 미끄러졌고, 50 mm 이상에서 양쪽 손가락이 접촉한 유지 시간은 0.00초였다.\n- **convex decomposition, 종료 0 및 0** — 두 실행 모두 최대 78.77 mm 상승했고 50 mm 이상에서 양쪽 접촉을 2.00초 유지했다. 마지막 접촉력은 고정 손가락 10.36 N, 움직이는 손가락 10.34 N이었다. 접근 중 평면 이동과 유지 중 그리퍼 기준 이동은 각각 0.01 mm 미만이었다. 실제 하드웨어 정밀도는 별도 측정이 필요하다.\n- 통과 기준은 높이 50 mm 이상에서 각 손가락 접촉력 0.10 N 이상을 0.75초 이상 유지하고 실행 종료까지 잡는 것이다. 유지 중 상대 이동은 15 mm 이하, 접근 중 평면 이동은 4 mm 이하다.\n- 초기 실행은 USD 최상위 레이어에 길이 단위와 위쪽 축이 빠졌고 재생률도 24 fps로 기록돼 비교에서 제외했다. 위 결과는 미터 단위와 Z축을 명시하고 다시 실행한 값이다.\n- 이 시험은 정해진 물체 배치와 시뮬레이터 위치를 사용했다. RGB-D 검출, 이동 베이스, 실제 로봇 집기 성능은 평가하지 않았다. 다음에는 물체 위치와 자세, 마찰 조건을 바꾸어 접촉 민감도를 확인한다.\n- 기반 커밋 `7c2fcd67` 위의 미커밋 장면·집기 코드로 실행했다. 단일 깨끗한 테스트 커밋에 연결하는 별도 실행 레코드는 보류했다.\n\n[실행 명령과 측정값 JSON](evidence/E02/alohamini-remote-grasp-20261218.json)\n"}, {"type": "experiment", "id": "R0", "parent": null, "title": "서랍 열기 RL 오케스트레이션 파일럿", "status": "CPU 파일럿 완료", "question": "서랍 열기에 반복해서 실패할 때, 재계획·잔차 보정·신규 정책 학습을 선택하면 같은 예산에서 더 많은 미학습 배치를 해결하고 기존 작업의 성공률을 유지할 수 있을까?", "setup": ["서랍의 높이, 깊이, 마찰, 파지 여유와 가림 정도를 바꾼다. 접근 → 파지 → 당기기 순서를 고정하고 첫 실패를 가림, 도달 한계, 당김 정체, 미끄러짐으로 분류한다.", "네 방법에 같은 초기 배치와 난수를 적용한다. 시드마다 진단과 탐색을 포함해 학습 실행을 480회로 제한하고 평가 시 최대 3회 재시도한다.", "별도 검증에서 고정 재계획보다 성공 건수가 늘고 기존 배치 성능을 유지한 후보만 채택한다. 더 깊고 파지 여유가 작은 미학습 배치에서 추가 학습 없이 2초 내 16 cm 이상 여는지 평가한다."], "comparison": "고정 재계획, 재계획과 잔차 보정, 실패 유형별 신규 정책 학습, 세 방법을 순서대로 시험하는 선택적 학습을 비교한다. 선택적 학습은 현재 행동 집합의 최고 탐색 성공률이 80% 미만이면 다음 집합으로 넘어간다.", "metrics": ["미학습 배치 성공률", "시드당 학습 실행 수와 채택 검증 실행 수", "신규 정책 등록 수", "실패 복구 중 기존 행동 재사용률", "기존 배치 성공률 변화"], "protocol": "drawer-orchestration-v1", "body": "## 2026-12-23 · 서랍 열기 CPU 파일럿\n\n변경: 가림, 도달 한계, 당김 정체, 미끄러짐을 재현하고 실패 후 재계획·잔차 보정·신규 정책 학습을 선택하는 방식을 비교했다.\n결과: 선택적 학습은 실패 유형마다 새 정책을 학습하는 방식보다 학습 실행을 28.4% 줄였고, 미학습 배치 성공률은 79.88% 대 81.94%로 2.06%p 낮았다.\n\n### 비교 조건\n\n- Python 3.12.3에서 축약된 서랍 동역학 모델을 실행했다. 시드 0–9마다 학습, 채택 검증, 미학습 배치를 각각 160건, 기존 배치를 40건 생성했다. 네 비교군의 초기 상태와 재시도 난수를 맞췄다.\n- 시드당 학습 실행 상한은 진단과 행동 선택 비용을 포함해 480회다. 초기 실패 후 최대 3회 재시도한다. 모델에서 2초 내 0.16 m 이상 열면 성공으로 집계했다.\n- 선택군은 재관측·정렬, 당김 잔차, 보조 지지를 포함한 새 행동 집합 순으로 탐색했다. 현재 집합의 최고 성공률이 80% 미만이면 다음 집합으로 넘어갔다. 별도 검증 배치에서 고정 재계획보다 성공 건수가 늘고 기존 배치 성능을 유지하면 채택했다. 미학습 배치에서는 깊이와 파지 여유를 바꿨다.\n\n### 측정 결과\n\n| 비교군 | 미학습 배치 성공 | 평균 학습 실행/시드 | 평균 채택 검증 실행/시드 | 신규 정책 등록 | 기존 행동 재사용/복구 |\n| --- | --- | --- | --- | --- | --- |\n| 고정 재계획 | 1,181/1,600 (73.81%) | 160.0 | 890.0 | 0 | 780/780 |\n| 재계획 + 잔차 | 1,180/1,600 (73.75%) | 343.5 | 850.4 | 0 | 778/779 |\n| 실패 유형별 신규 정책 | 1,311/1,600 (81.94%) | 480.0 | 821.0 | 40 | 729/910 |\n| 선택적 승격 | 1,278/1,600 (79.88%) | 343.5 | 823.7 | 18 | 778/877 |\n\n- 선택적 승격은 고정 재계획보다 97건을 더 해결했다. 신규 정책 대비 시드별 차이는 1승, 5동률, 4패였다. 같은 학습 상한에서 미학습 성공률도 더 높다는 가설은 이번 결과에서 지지되지 않았다.\n- 네 비교군은 기존 배치 400건을 모두 해결했다. 기존 배치가 쉬워 회귀 검출력은 제한적이다. 재사용률은 초기 실패 복구 중 기존 행동을 쓴 비율이다. 다른 작업에서의 재사용은 평가가 남아 있다.\n- 모델이 실패 레이블을 직접 제공하고 접촉과 보조 지지를 임계값으로 근사했다. 손잡이 형상 전이, RGB-D 진단 정확도, 다중 스텝 전신 제어는 Isaac Lab에서 측정해야 한다.\n\n### 실행 및 다음 실험\n\n- `python3 tools/rl/r0_drawer.py --output .scene-graph/runs/r0/results.json` 종료 0. 두 번째 실행도 종료 0이며 JSON이 바이트 단위로 일치했다. [시드별 결과와 설정 JSON](evidence/R0/drawer-pilot-results.json)\n- `make test-isaac RUN_DIR=.scene-graph/runs/r0/isaac-retry` 종료 2. Isaac Sim 6.0.1 RC7의 RGB-D 스모크 테스트는 첫 실행과 재시도에서 CUDA 장치를 찾지 못했고 RGB 및 깊이 캡처가 실패했다. Isaac Lab 서랍 학습은 실행 대기 중이다.\n- 기반 커밋 `7c2fcd6`의 수정된 작업트리에서 실행했으므로 깨끗한 리비전에 연결하는 별도 실행 레코드는 보류했다.\n- 다음에는 센서 기반 실패 진단, 접촉과 실제 손잡이 형상을 포함한 Isaac Lab 서랍에서 비교한다. 동일 상한과 실제 사용량을 맞춘 비교를 함께 실행하고, 기존 배치에 경계 조건을 추가한다.\n"}]</script>
 <script src="assets/markdown-it.min.js"></script>
 <script src="assets/page.js"></script>
 <script>
 'use strict';
 // Procedural illustration of the proposed scene. No recorded RGB-D samples.
-function drawScene(canvas) {
+function drawScene(canvas, rootId) {
   const c = canvas.getContext("2d");
   canvas.width = 1080;
   canvas.height = 450;
@@ -271,6 +271,31 @@ function drawScene(canvas) {
   }
   for (let i = 0; i < 530; i++)
     dot(random() * 360, 75 + jitter() * 64, 0.15 + random() * 0.43, "#73c8ff", random() * 0.58);
+
+  if (rootId === "R0") {
+    // Isometric drawer and pull direction on the same grid as the memory setup.
+    const cyan = "#70dfff", violet = "#b69aff", orange = "#ffb452";
+    glow(192, 81, 124, 71, "#4669ff52");
+    glow(144, 118, 119, 23, "#060e25");
+    path([[112, 39], [190, 9], [306, 32], [228, 62]], "#225993", cyan);
+    path([[228, 62], [306, 32], [306, 92], [228, 122]], "#122e58", cyan);
+    path([[112, 39], [228, 62], [228, 122], [112, 99]], "#153863", cyan);
+    path([[120, 48], [220, 68], [220, 109], [120, 89]], "#080f24", "#3b82bf");
+    path([[120, 56], [217, 75], [165, 95], [68, 76]], "#281e57", violet);
+    path([[120, 56], [120, 77], [84, 91], [68, 76]], "#6345ae", violet);
+    path([[165, 95], [217, 75], [217, 108], [165, 128]], "#41378a", violet);
+    path([[65, 74], [168, 94], [168, 134], [65, 114]], "#5943a9", violet, 1.6);
+    const handle = [[97, 99], [88, 103], [129, 111], [138, 107]];
+    path(handle, null, "#180f3a", 7);
+    path(handle, null, orange, 4);
+    path([[103, 111], [47, 133]], null, orange, 2);
+    path([[55, 124], [44, 134], [60, 135]], orange);
+    for (const [x, y] of [[112,39], [190,9], [306,32], [228,62], [65,74], [168,94], [168,134]]) {
+      glow(x, y, 8, 8, "#8cdfff99");
+      dot(x, y, 1.3, "#ffffff", 1);
+    }
+    return;
+  }
 
   // Project samples on each visible face, then add brighter splats along its rim.
   function bin(x, y, s, [lit, side, dark, light, tint]) {
@@ -702,7 +727,7 @@ function prepare(data,local=drafts){
  for(const x of data){
    if(x.type==='experiment'){
      if('relation' in x&&(!x.parent||typeof x.relation!=='string'||!Object.hasOwn(relations,x.relation)))throw Error('Unknown relationship');
-     const root=x.id==='E00';
+     const root=x.id==='E00'||x.id==='R0';
      if(!x.title||root!==(x.parent===null))throw Error('Incomplete setup');
      if(('layout' in x&&(root||!isFree(x)))||('body' in x&&typeof x.body!=='string')||['goal','status'].some(k=>k in x&&(typeof x[k]!=='string'||!x[k].trim())))throw Error('Invalid notes or status');
      if('evidence' in x&&(root||!isFree(x)||x.evidence!==`evidence/${x.id}/index.html`))throw Error('Invalid experiment evidence path');
@@ -835,13 +860,13 @@ function layoutGraph(){
  const vertical=$('graph').clientWidth<620 || (!$('map').classList.contains('full') && innerWidth>860 && $('graph').clientWidth<870 && experiments.length>=3);
  // Measure in unscaled CSS pixels before writing any positions.
  const heights=new Map(experiments.map(e=>[e.id,e.parent?$('node-'+e.id).offsetHeight||branchSize.h:rootSize.h]));
- const rowHeight=Math.max(branchSize.h,...experiments.filter(e=>e.parent).map(e=>heights.get(e.id)));
+ const rowHeight=Math.max(...heights.values());
  points.clear();
- // Each subtree starts on its parent's line. Reserve the first row for the main sequence.
- let nextRow=1;
- function tree(e,level,row=0){
+ // Allocate a fresh lane after the previous root's entire subtree.
+ let nextRow=0;
+ function tree(e,level,row){
    const w=e.parent?branchSize.w:rootSize.w,h=heights.get(e.id);
-   const center=vertical?rootSize.w/2+row*(branchSize.w+56):rootSize.h/2+row*(rowHeight+34);
+   const center=vertical?rootSize.w/2+row*(rootSize.w+56):rootSize.h/2+row*(rowHeight+34);
    const x=vertical?center-w/2:level,y=vertical?level:center-h/2;
    points.set(e.id,{x,y,w,h,cy:y+h/2});
    children.get(e.id).forEach((c,i)=>{
@@ -849,7 +874,7 @@ function layoutGraph(){
      tree(c,level+(vertical?h+54:w+84),sameLine?row:nextRow++)
    })
  }
- tree(byID.get('E00'),0);
+ for(const root of experiments.filter(e=>!e.parent))tree(root,0,nextRow++);
  let paths='<defs>'+Object.keys(relations).map(k=>marker(k,'edge')).join('')+'</defs>';
  for(const e of experiments){
    const box=points.get(e.id),p=points.get(e.parent);
@@ -859,6 +884,7 @@ function layoutGraph(){
  }
  $('lines').innerHTML=paths
 }
+const rootScenes=new Map();
 function graph(){
  let cards='';
  for(const e of experiments){
@@ -873,11 +899,16 @@ function graph(){
  }
  $('world').innerHTML='<svg id="lines" aria-hidden="true" fill="none" stroke-width="1.7"></svg>'+cards;
  layoutGraph();
- const canvas=$('world').querySelectorAll('canvas')[0];
- if(canvas){
-   if(!graph.sample){graph.sample=document.createElement('canvas');drawScene(graph.sample)}
-   canvas.width=724;canvas.height=294;canvas.getContext('2d').drawImage(graph.sample,0,0,724,294)
- }
+ const roots=experiments.filter(e=>!e.parent);
+ $('world').querySelectorAll('canvas').forEach((canvas,index)=>{
+   const id=roots[index].id;
+   if(!rootScenes.has(id)){
+     const sample=document.createElement('canvas');
+     drawScene(sample,id);
+     rootScenes.set(id,sample)
+   }
+   canvas.width=724;canvas.height=294;canvas.getContext('2d').drawImage(rootScenes.get(id),0,0,724,294)
+ })
  $('nNodes').textContent=experiments.length+' experiment'+(experiments.length!==1?'s':'');
  transform()
 }
@@ -932,7 +963,7 @@ function inspector(){
  const record=byID.get(active),e=setupFor(record),rr=runs.filter(x=>x.experiment===active),ii=issues.filter(x=>x.experiment===active);
  clearTimeout(previewTimer);experimentPages.release();
  if(editingPage!==active||panel!=='setup')editingPage=null;
- const protocol=isFree(e)?'':`<details class="protocol" ${!noteBody(record)&&!editingPage?'open':''}><summary>Experimental setup</summary>
+ const protocol=isFree(e)?'':`<details class="protocol" ${(!record.parent||!noteBody(record))&&!editingPage?'open':''}><summary>Experimental setup</summary>
  ${e.parent&&!record.setup?'<div class="row"><small>Inherited from</small>'+act('select',numberOf(e.parent),'tag',e.parent)+'</div>':''}
  ${e.setup.map((s,n)=>'<div class="step"><div class="num">'+(n+1)+'</div><span>'+esc(s)+'</span></div>').join('')}
  <div class="rule"></div><h2>Comparison</h2><p>${esc(e.comparison)}</p>
@@ -958,7 +989,7 @@ function collection(items,run,filtered=false){
  const related=updates.filter(u=>u.issue===r.id),state=currentIssue(r);
  return `<article class="box"><div class="spread"><div class="row">${act('select',numberOf(r.experiment),'tag',r.experiment)}${run?badge(environment(r.env),r.env==='sim'?'blue':'green'):badge(state,state==='verified'?'green':state==='retest'?'blue':'')}${mark(r)}</div><small>${esc(stamp(r.at))}</small></div>
  <p><b>${esc(run?r.method||byID.get(r.experiment).title:r.title)}</b></p>
- ${run&&r.result?(r.change?'<p>'+esc(r.change)+'</p>':'')+'<p>'+esc(r.result)+'</p>'+(r.operator?'<p class="mono">'+esc(r.operator)+'</p>':''):run?`${r.change?'<p>'+esc(r.change)+'</p>':''}<p><b>${r.successes}/${r.trials}</b> first choices correct (${fmt(100*r.successes/r.trials)}%)${r.checks===undefined?'':'<br><b>'+fmt(r.checks/r.trials)+'</b> extra checks per trial'}</p><p class="mono">${esc(r.protocol)}${r.config?' · '+esc(r.config):''}${r.operator?' · '+esc(r.operator):''}</p>`:''}
+ ${run&&r.result?(r.change?'<p>'+esc(r.change)+'</p>':'')+'<p>'+esc(r.result)+'</p>'+(r.operator?'<p class="mono">'+esc(r.operator)+'</p>':''):run?`${r.change?'<p>'+esc(r.change)+'</p>':''}<p><b>${r.successes}/${r.trials}</b> ${r.protocol==='drawer-orchestration-v1'?'drawers opened':'first choices correct'} (${fmt(100*r.successes/r.trials)}%)${r.checks===undefined?'':'<br><b>'+fmt(r.checks/r.trials)+'</b> extra checks per trial'}</p><p class="mono">${esc(r.protocol)}${r.config?' · '+esc(r.config):''}${r.operator?' · '+esc(r.operator):''}</p>`:''}
  ${r.note?'<p>'+esc(r.note)+'</p>':''}
  <div class="spread mt">${commitLink(r)}<span class="row">${act('export',icon('down'),'icon ghost',r.id,'Download record')}${run?'':act('update','Update issue','outline',r.id)}</span></div>
  ${run?'':related.map(u=>`<div class="note"><div class="spread"><b>${esc(u.status)}</b>${commitLink(u)}${mark(u)}</div>${esc(u.note)}<br><small>${esc(stamp(u.at))}</small></div>`).join('')}
@@ -1048,7 +1079,7 @@ function indexNumbers(data,local){
    const continuation=main&&(explicit[0]||kids.find(c=>!c.lane&&/^E\d+$/i.test(c.id)));
    for(const child of kids)visit(child.id,child===continuation)
  }
- visit('E00',true);
+ for(const root of children.get(null))visit(root.id,true);
  numbers=values;lanes=paths
 }
 function canContinue(parent){
@@ -1063,7 +1094,7 @@ function nextExperiment(parent,lane=canContinue(parent)?'main':'side'){
  const base=numberOf(parent),taken=new Set([...numbers.values()].map(lowerNumber));
  if(lane==='main'){
    const m=base.match(/^(.*?)(\d+)$/);
-   const prefix=m?m[1]:'E',width=m?Math.max(2,m[2].length):2;
+   const prefix=m?m[1]:'E',width=m?m[2].length:2;
    let n=m?BigInt(m[2]):BigInt(experiments.filter(e=>lanes.get(e.id)==='main').length-1);
    for(;;){
      const code=prefix+String(++n).padStart(width,'0');
@@ -1151,8 +1182,8 @@ function editor(type,id){
          if(d.change)r.change=d.change;
        }else{
        const score=/^(\d+)\s*\/\s*(\d+)$/.exec(d.score||'');
-       if(!score||!Number.isSafeInteger(+score[1])||!Number.isSafeInteger(+score[2])||+score[2]<1)throw Error('Enter correct choices / total trials, e.g. 7/10.');
-       if(+score[1]>+score[2])throw Error('Correct choices cannot exceed total trials.');
+       if(!score||!Number.isSafeInteger(+score[1])||!Number.isSafeInteger(+score[2])||+score[2]<1)throw Error('Enter successes / total trials, e.g. 7/10.');
+       if(+score[1]>+score[2])throw Error('Successes cannot exceed total trials.');
        r={...meta,env:d.env,protocol:setupFor(byID.get(experiment)).protocol,successes:+score[1],trials:+score[2],operator:d.env==='real'?d.operator:''};
        if(d.checks){
          if(!Number.isSafeInteger(+d.checks)||+d.checks<0)throw Error('Extra checks must be a nonnegative integer.');
@@ -1184,9 +1215,10 @@ function editor(type,id){
  if(isRun){
    const f=$('form').elements;
    function renderResult(experiment){
-     const free=isFree(setupFor(byID.get(experiment)));
-     $('resultFields').innerHTML=free?field('result','실행 결과','한 줄로 기록하세요.','maxlength="1200"'):field('score','Correct / trials','e.g. 7/10','maxlength="25" autocomplete="off"');
-     $('runOptions').innerHTML=free?optional('change','변경 사항'):optional('checks','Extra checks across all trials','Leave blank if unmeasured','type="number" min="0" step="1"')+
+     const plan=setupFor(byID.get(experiment)),free=isFree(plan);
+     const drawer=plan.protocol==='drawer-orchestration-v1';
+     $('resultFields').innerHTML=free?field('result','실행 결과','한 줄로 기록하세요.','maxlength="1200"'):field('score',drawer?'Opened / trials':'Correct / trials','e.g. 7/10','maxlength="25" autocomplete="off"');
+     $('runOptions').innerHTML=free?optional('change','변경 사항'):(drawer?'':optional('checks','Extra checks across all trials','Leave blank if unmeasured','type="number" min="0" step="1"'))+
        optional('method','Method')+optional('config','Config or checkpoint')+optional('change','What changed?');
    }
    renderResult(target.id);

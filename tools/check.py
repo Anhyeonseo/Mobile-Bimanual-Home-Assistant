@@ -9,6 +9,7 @@ from pathlib import Path
 
 RECORDS = Path(__file__).resolve().parents[1] / "_data" / "records"
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}")
+ROOT_IDS = {"E00", "R0"}
 EVENT = "type id experiment at commit "
 FIELDS = {
     "experiment": "type id parent title question setup comparison metrics protocol",
@@ -34,10 +35,10 @@ def check_fields(r):
     required = set(FIELDS[kind].split())
     optional = {"note"} if kind in ("run", "issue") else set()
     if kind == "experiment":
-        optional.update(("number", "lane", "body"))
-        if r.get("id") != "E00":
+        optional.update(("number", "lane", "body", "status"))
+        if r.get("id") not in ROOT_IDS:
             optional.update(("question", "setup", "comparison", "metrics", "protocol",
-                             "layout", "goal", "status", "relation", "evidence"))
+                             "layout", "goal", "relation", "evidence"))
             required -= optional
     elif kind == "run":
         optional.update(("method", "change", "config"))
@@ -51,17 +52,17 @@ def check_fields(r):
         raise ValueError(f"missing fields {sorted(missing)}, unexpected fields {sorted(extra)}")
 
     for key, value in r.items():
-        if key == "parent" and r["id"] == "E00":
+        if key == "parent" and r["id"] in ROOT_IDS:
             if value is not None:
-                raise ValueError("E00 must have a null parent")
+                raise ValueError(f"{r['id']} must have a null parent")
         elif key == "number":
             if not isinstance(value, str) or not ID.fullmatch(value):
                 raise ValueError("number must be a valid display ID")
         elif key == "lane":
             if value not in ("main", "side"):
                 raise ValueError("lane must be main or side")
-            if r["id"] == "E00" and value != "main":
-                raise ValueError("E00 must be on the main lane")
+            if r["id"] in ROOT_IDS and value != "main":
+                raise ValueError(f"{r['id']} must be on the main lane")
         elif key == "relation":
             if value != "derived":
                 raise ValueError("unknown experiment relation")
