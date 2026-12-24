@@ -1,6 +1,7 @@
 {
   "type": "experiment",
   "id": "R0",
+  "number": "R00",
   "parent": null,
   "title": "서랍 열기 RL 오케스트레이션 파일럿",
   "status": "CPU 파일럿 완료",
