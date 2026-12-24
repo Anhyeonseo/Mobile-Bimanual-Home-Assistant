@@ -1,0 +1,2106 @@
+{
+  "simulation_only": true,
+  "hardware_tested": false,
+  "scope": "Offline G474 parity simulation only. Deterministic injected conditions, not a field failure rate. Identical host/fixture with pre-change and final C libraries for the 72 link cases. Paired old and new host/controller probes for the prior audit.",
+  "sha256": {
+    "prior_mcu_host_build": "4b261cc13bd12deb2b9e4e02b519762b327bc08893bfb032309a06742ef27442",
+    "new_mcu_host_build": "b9f876646134c3aa9456b351a5e4ac05e37e7124a252a5f9494aae36fe07ab3a",
+    "arm_sil": "439efc5b72cbaae823a397f2d2ebee6c481e10050a500bd65d1efdea1e88d04f",
+    "verification_report": "9fb9d103c6b25a933fb64df39096f6b5cc7b39f4eda7db8bada337cc9cf18e28"
+  },
+  "isolated_reads": {
+    "before": {
+      "fault": 54
+    },
+    "after": {
+      "continued": 21,
+      "cancelled": 33
+    },
+    "cancelled_meaning": "Motion queue discarded, verified rest, no automatic restart. Continued cases later stopped by an explicit test command."
+  },
+  "repeated_reads": {
+    "before_latched": 18,
+    "after_latched": 18,
+    "after_worst_detection_ms": 35
+  },
+  "tests": {
+    "parity": "344 passed",
+    "additional_python": "746 passed",
+    "legacy_c": "17 passed",
+    "cortex_m4_same_transport_events": 20945,
+    "fault_events": 2331,
+    "mixed_events": 2115
+  },
+  "soak": {
+    "backend": "registers",
+    "minutes": 30,
+    "cycles": 90000,
+    "confirmed_endpoints": 90000,
+    "receipt_flush_cycles": 2,
+    "outstanding_policy_points": 0,
+    "switches": 179,
+    "oldest_motor_ms": 30,
+    "moving_axes": 18,
+    "state": "STOPPED",
+    "counts": {
+      "ready": 1,
+      "admitted": 40500,
+      "cycles": 90002,
+      "switch": 179,
+      "hold": 2
+    }
+  },
+  "raised_pick": {
+    "request_mm": 332,
+    "mass_g": 40,
+    "alignment_ms": 65600,
+    "reached_mm": 330.1978,
+    "lift_span_mm": 0.0409,
+    "peak_rise_mm": 56.954,
+    "horizontal_mm": 98.546,
+    "re_reads": 1,
+    "contact_before_release": true,
+    "confirmation_ms": 200,
+    "state": "STOPPED"
+  },
+  "warnings": [
+    "friction_drop_payload_loss",
+    "friction_drop_stop_unconfirmed_at_1500ms"
+  ],
+  "friction_drop": {
+    "after_stop_ms": 1500,
+    "feedback_ms": 9550,
+    "age_us_at_feedback": [
+      19400,
+      18400,
+      17400
+    ],
+    "speed_raw": [
+      -2,
+      1,
+      0
+    ],
+    "moving": [
+      1,
+      1,
+      0
+    ],
+    "encoder_delta_raw": [
+      -3,
+      2,
+      -2
+    ],
+    "last_goal_raw": [
+      0,
+      0,
+      0
+    ],
+    "base_delta_mm_mrad": [
+      0.203032,
+      -0.019959,
+      -0.43696
+    ]
+  },
+  "hard_faults": {
+    "power": {
+      "elapsed_ms": 5,
+      "reason": "FEEDBACK"
+    },
+    "wrong_mode": {
+      "elapsed_ms": 5,
+      "reason": "FEEDBACK"
+    },
+    "torque": {
+      "elapsed_ms": 5,
+      "reason": "FEEDBACK"
+    },
+    "left": {
+      "elapsed_ms": 5,
+      "reason": "FEEDBACK"
+    },
+    "right": {
+      "elapsed_ms": 5,
+      "reason": "FEEDBACK"
+    },
+    "drive": {
+      "elapsed_ms": 5,
+      "reason": "FEEDBACK"
+    },
+    "elbow_11": {
+      "elapsed_ms": 10,
+      "reason": "FEEDBACK"
+    },
+    "wheel_current": {
+      "elapsed_ms": 5,
+      "reason": "FEEDBACK"
+    },
+    "arm_load": {
+      "elapsed_ms": 110,
+      "reason": "FEEDBACK"
+    },
+    "jaw_current": {
+      "elapsed_ms": 120,
+      "reason": "FEEDBACK"
+    },
+    "stuck_lift": {
+      "elapsed_ms": 545,
+      "reason": "FEEDBACK"
+    },
+    "stuck_arm": {
+      "elapsed_ms": 250,
+      "reason": "TRACKING"
+    }
+  },
+  "unloaded_rack": {
+    "trials": 9,
+    "before_tracking_faults": 9,
+    "after_tracking_faults": 0,
+    "peak_overshoot_mm": 1.7233
+  },
+  "transport_cases": [
+    {
+      "axis": "left_shoulder_pan",
+      "bus": 0,
+      "id": 1,
+      "injection": "drop",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "left_shoulder_pan",
+      "bus": 0,
+      "id": 1,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "left_shoulder_pan",
+      "bus": 0,
+      "id": 1,
+      "injection": "late",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "left_shoulder_pan",
+      "bus": 0,
+      "id": 1,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 1,
+      "detected_ms": 20,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "left_shoulder_lift",
+      "bus": 0,
+      "id": 2,
+      "injection": "drop",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "left_shoulder_lift",
+      "bus": 0,
+      "id": 2,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "left_shoulder_lift",
+      "bus": 0,
+      "id": 2,
+      "injection": "late",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "left_shoulder_lift",
+      "bus": 0,
+      "id": 2,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 0,
+      "detected_ms": 30,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "left_elbow",
+      "bus": 0,
+      "id": 3,
+      "injection": "drop",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "left_elbow",
+      "bus": 0,
+      "id": 3,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "left_elbow",
+      "bus": 0,
+      "id": 3,
+      "injection": "late",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "left_elbow",
+      "bus": 0,
+      "id": 3,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 0,
+      "detected_ms": 30,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "left_elbow_roll",
+      "bus": 0,
+      "id": 11,
+      "injection": "drop",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "left_elbow_roll",
+      "bus": 0,
+      "id": 11,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "left_elbow_roll",
+      "bus": 0,
+      "id": 11,
+      "injection": "late",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "left_elbow_roll",
+      "bus": 0,
+      "id": 11,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 1,
+      "detected_ms": 20,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "left_wrist_pitch",
+      "bus": 0,
+      "id": 4,
+      "injection": "drop",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "left_wrist_pitch",
+      "bus": 0,
+      "id": 4,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "left_wrist_pitch",
+      "bus": 0,
+      "id": 4,
+      "injection": "late",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "left_wrist_pitch",
+      "bus": 0,
+      "id": 4,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 0,
+      "detected_ms": 30,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "left_wrist_roll",
+      "bus": 0,
+      "id": 5,
+      "injection": "drop",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "left_wrist_roll",
+      "bus": 0,
+      "id": 5,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "left_wrist_roll",
+      "bus": 0,
+      "id": 5,
+      "injection": "late",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "left_wrist_roll",
+      "bus": 0,
+      "id": 5,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 1,
+      "detected_ms": 5,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "left_gripper",
+      "bus": 0,
+      "id": 6,
+      "injection": "drop",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "left_gripper",
+      "bus": 0,
+      "id": 6,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "left_gripper",
+      "bus": 0,
+      "id": 6,
+      "injection": "late",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "left_gripper",
+      "bus": 0,
+      "id": 6,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 0,
+      "detected_ms": 30,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "right_shoulder_pan",
+      "bus": 1,
+      "id": 1,
+      "injection": "drop",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "right_shoulder_pan",
+      "bus": 1,
+      "id": 1,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "right_shoulder_pan",
+      "bus": 1,
+      "id": 1,
+      "injection": "late",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "right_shoulder_pan",
+      "bus": 1,
+      "id": 1,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 1,
+      "detected_ms": 15,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "right_shoulder_lift",
+      "bus": 1,
+      "id": 2,
+      "injection": "drop",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "right_shoulder_lift",
+      "bus": 1,
+      "id": 2,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "right_shoulder_lift",
+      "bus": 1,
+      "id": 2,
+      "injection": "late",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "right_shoulder_lift",
+      "bus": 1,
+      "id": 2,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 0,
+      "detected_ms": 30,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "right_elbow",
+      "bus": 1,
+      "id": 3,
+      "injection": "drop",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "right_elbow",
+      "bus": 1,
+      "id": 3,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "right_elbow",
+      "bus": 1,
+      "id": 3,
+      "injection": "late",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "right_elbow",
+      "bus": 1,
+      "id": 3,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 0,
+      "detected_ms": 30,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "right_elbow_roll",
+      "bus": 1,
+      "id": 11,
+      "injection": "drop",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "right_elbow_roll",
+      "bus": 1,
+      "id": 11,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "right_elbow_roll",
+      "bus": 1,
+      "id": 11,
+      "injection": "late",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "right_elbow_roll",
+      "bus": 1,
+      "id": 11,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 1,
+      "detected_ms": 20,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "right_wrist_pitch",
+      "bus": 1,
+      "id": 4,
+      "injection": "drop",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "right_wrist_pitch",
+      "bus": 1,
+      "id": 4,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "right_wrist_pitch",
+      "bus": 1,
+      "id": 4,
+      "injection": "late",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "right_wrist_pitch",
+      "bus": 1,
+      "id": 4,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 0,
+      "detected_ms": 30,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "right_wrist_roll",
+      "bus": 1,
+      "id": 5,
+      "injection": "drop",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "right_wrist_roll",
+      "bus": 1,
+      "id": 5,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "right_wrist_roll",
+      "bus": 1,
+      "id": 5,
+      "injection": "late",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "right_wrist_roll",
+      "bus": 1,
+      "id": 5,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 1,
+      "detected_ms": 5,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "right_gripper",
+      "bus": 1,
+      "id": 6,
+      "injection": "drop",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "right_gripper",
+      "bus": 1,
+      "id": 6,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "right_gripper",
+      "bus": 1,
+      "id": 6,
+      "injection": "late",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 180
+    },
+    {
+      "axis": "right_gripper",
+      "bus": 1,
+      "id": 6,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 0,
+      "detected_ms": 30,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "wheel_0",
+      "bus": 0,
+      "id": 7,
+      "injection": "drop",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "wheel_0",
+      "bus": 0,
+      "id": 7,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "wheel_0",
+      "bus": 0,
+      "id": 7,
+      "injection": "late",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "wheel_0",
+      "bus": 0,
+      "id": 7,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 0,
+      "detected_ms": 35,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "wheel_1",
+      "bus": 0,
+      "id": 8,
+      "injection": "drop",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "wheel_1",
+      "bus": 0,
+      "id": 8,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "wheel_1",
+      "bus": 0,
+      "id": 8,
+      "injection": "late",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "wheel_1",
+      "bus": 0,
+      "id": 8,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 0,
+      "detected_ms": 35,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "wheel_2",
+      "bus": 0,
+      "id": 9,
+      "injection": "drop",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "wheel_2",
+      "bus": 0,
+      "id": 9,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "wheel_2",
+      "bus": 0,
+      "id": 9,
+      "injection": "late",
+      "before": "fault",
+      "after": "cancelled",
+      "retry": 0,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "wheel_2",
+      "bus": 0,
+      "id": 9,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 0,
+      "detected_ms": 35,
+      "stop_confirm_ms": null
+    },
+    {
+      "axis": "lift",
+      "bus": 0,
+      "id": 10,
+      "injection": "drop",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "lift",
+      "bus": 0,
+      "id": 10,
+      "injection": "checksum",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "lift",
+      "bus": 0,
+      "id": 10,
+      "injection": "late",
+      "before": "fault",
+      "after": "continued",
+      "retry": 1,
+      "detected_ms": null,
+      "stop_confirm_ms": 200
+    },
+    {
+      "axis": "lift",
+      "bus": 0,
+      "id": 10,
+      "injection": "repeated",
+      "before": "fault",
+      "after": "fault",
+      "retry": 1,
+      "detected_ms": 5,
+      "stop_confirm_ms": null
+    }
+  ],
+  "earlier_audit": {
+    "active": {
+      "before": [
+        {
+          "test": "900us",
+          "axis": "all",
+          "method": null,
+          "offset": 0,
+          "values": [],
+          "slot_response_us": 900,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "901us",
+          "axis": "all",
+          "method": null,
+          "offset": 0,
+          "values": [],
+          "slot_response_us": 901,
+          "firmware": "FAULT",
+          "reason": "FEEDBACK",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "sample",
+            "tick_ms": 205,
+            "bus": 0,
+            "motor_id": 7,
+            "name": "wheel_0",
+            "read_code": 6,
+            "servo_status": 0,
+            "raw": "000000000000000000000000000000",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "one_drop",
+          "axis": "right_elbow_roll",
+          "method": "drop",
+          "offset": 0,
+          "values": [],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "FEEDBACK",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "sample",
+            "tick_ms": 210,
+            "bus": 1,
+            "motor_id": 11,
+            "name": "right_elbow_roll",
+            "read_code": 2,
+            "servo_status": 0,
+            "raw": "000000000000000000000000000000",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "one_checksum",
+          "axis": "right_elbow_roll",
+          "method": "checksum",
+          "offset": 0,
+          "values": [],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "FEEDBACK",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "sample",
+            "tick_ms": 210,
+            "bus": 1,
+            "motor_id": 11,
+            "name": "right_elbow_roll",
+            "read_code": 3,
+            "servo_status": 0,
+            "raw": "000000000000000000000000000000",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "temp_33_90_33",
+          "axis": "wheel_1",
+          "method": null,
+          "offset": 7,
+          "values": [
+            33,
+            90,
+            33
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "FEEDBACK",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "sample",
+            "tick_ms": 225,
+            "bus": 0,
+            "motor_id": 8,
+            "name": "wheel_1",
+            "read_code": 5,
+            "servo_status": 0,
+            "raw": "000800000c00785a00000000000600",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "wheel_single_50",
+          "axis": "wheel_2",
+          "method": null,
+          "offset": 2,
+          "values": [
+            50,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "wheel_opposite_50",
+          "axis": "wheel_2",
+          "method": null,
+          "offset": 2,
+          "values": [
+            50,
+            -50,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "TRACKING",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "tracking",
+            "tick_ms": 225,
+            "bus": 0,
+            "motor_id": 9,
+            "name": "wheel_2",
+            "read_code": 0,
+            "servo_status": 0,
+            "raw": "000832800e00782000000100000700",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "wheel_two_30",
+          "axis": "wheel_2",
+          "method": null,
+          "offset": 2,
+          "values": [
+            30,
+            -30,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "wheel_two_31",
+          "axis": "wheel_2",
+          "method": null,
+          "offset": 2,
+          "values": [
+            31,
+            -31,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "TRACKING",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "tracking",
+            "tick_ms": 225,
+            "bus": 0,
+            "motor_id": 9,
+            "name": "wheel_2",
+            "read_code": 0,
+            "servo_status": 0,
+            "raw": "00081f800e00782000000100000700",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "arm_one_78",
+          "axis": "left_elbow_roll",
+          "method": null,
+          "offset": 0,
+          "values": [
+            78,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "arm_one_79",
+          "axis": "left_elbow_roll",
+          "method": null,
+          "offset": 0,
+          "values": [
+            79,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "TRACKING",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "tracking",
+            "tick_ms": 210,
+            "bus": 0,
+            "motor_id": 11,
+            "name": "left_elbow_roll",
+            "read_code": 0,
+            "servo_status": 0,
+            "raw": "4f0800000c04782000000000000680",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "jaw_168",
+          "axis": "left_gripper",
+          "method": null,
+          "offset": 0,
+          "values": [
+            168,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "jaw_170",
+          "axis": "left_gripper",
+          "method": null,
+          "offset": 0,
+          "values": [
+            170,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "TRACKING",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "tracking",
+            "tick_ms": 220,
+            "bus": 0,
+            "motor_id": 6,
+            "name": "left_gripper",
+            "read_code": 0,
+            "servo_status": 0,
+            "raw": "c80b00000604782000000000000380",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "load_short",
+          "axis": "left_elbow_roll",
+          "method": null,
+          "offset": 4,
+          "values": [
+            950,
+            950,
+            950,
+            950,
+            950,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "load_sustained",
+          "axis": "left_elbow_roll",
+          "method": null,
+          "offset": 4,
+          "values": [
+            950,
+            950,
+            950,
+            950,
+            950,
+            950
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "FEEDBACK",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "sample",
+            "tick_ms": 310,
+            "bus": 0,
+            "motor_id": 11,
+            "name": "left_elbow_roll",
+            "read_code": 5,
+            "servo_status": 0,
+            "raw": "00080000b603782000000000000680",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "wheel_overcurrent",
+          "axis": "wheel_0",
+          "method": null,
+          "offset": 13,
+          "values": [
+            321,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "FEEDBACK",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "sample",
+            "tick_ms": 205,
+            "bus": 0,
+            "motor_id": 7,
+            "name": "wheel_0",
+            "read_code": 5,
+            "servo_status": 0,
+            "raw": "000800000a00782000000000004101",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "temp_at_limit",
+          "axis": "wheel_1",
+          "method": null,
+          "offset": 7,
+          "values": [
+            70,
+            32
+          ],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "temp_over_limit",
+          "axis": "wheel_1",
+          "method": null,
+          "offset": 7,
+          "values": [
+            71,
+            32
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "FEEDBACK",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "sample",
+            "tick_ms": 205,
+            "bus": 0,
+            "motor_id": 8,
+            "name": "wheel_1",
+            "read_code": 5,
+            "servo_status": 0,
+            "raw": "000800000c00784700000000000600",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "wheel_at_limit",
+          "axis": "wheel_0",
+          "method": null,
+          "offset": 13,
+          "values": [
+            320,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "wheel_same_sign_50",
+          "axis": "wheel_2",
+          "method": null,
+          "offset": 2,
+          "values": [
+            50,
+            50,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "TRACKING",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "tracking",
+            "tick_ms": 225,
+            "bus": 0,
+            "motor_id": 9,
+            "name": "wheel_2",
+            "read_code": 0,
+            "servo_status": 0,
+            "raw": "000832000e00782000000100000700",
+            "lift_fault": 0
+          }
+        }
+      ],
+      "after": [
+        {
+          "test": "900us",
+          "axis": "all",
+          "method": null,
+          "offset": 0,
+          "values": [],
+          "slot_response_us": 900,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "901us",
+          "axis": "all",
+          "method": null,
+          "offset": 0,
+          "values": [],
+          "slot_response_us": 901,
+          "firmware": "FAULT",
+          "reason": "FEEDBACK",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "sample",
+            "tick_ms": 205,
+            "bus": 1,
+            "motor_id": 1,
+            "name": "right_shoulder_pan",
+            "read_code": 6,
+            "servo_status": 0,
+            "raw": "000800000404782000000000000280",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "one_drop",
+          "axis": "right_elbow_roll",
+          "method": "drop",
+          "offset": 0,
+          "values": [],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "one_checksum",
+          "axis": "right_elbow_roll",
+          "method": "checksum",
+          "offset": 0,
+          "values": [],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "temp_33_90_33",
+          "axis": "wheel_1",
+          "method": null,
+          "offset": 7,
+          "values": [
+            33,
+            90,
+            33
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "FEEDBACK",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "sample",
+            "tick_ms": 225,
+            "bus": 0,
+            "motor_id": 8,
+            "name": "wheel_1",
+            "read_code": 5,
+            "servo_status": 0,
+            "raw": "000800000c00785a00000000000600",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "wheel_single_50",
+          "axis": "wheel_2",
+          "method": null,
+          "offset": 2,
+          "values": [
+            50,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "wheel_opposite_50",
+          "axis": "wheel_2",
+          "method": null,
+          "offset": 2,
+          "values": [
+            50,
+            -50,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "wheel_two_30",
+          "axis": "wheel_2",
+          "method": null,
+          "offset": 2,
+          "values": [
+            30,
+            -30,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "wheel_two_31",
+          "axis": "wheel_2",
+          "method": null,
+          "offset": 2,
+          "values": [
+            31,
+            -31,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "TRACKING",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "tracking",
+            "tick_ms": 225,
+            "bus": 0,
+            "motor_id": 9,
+            "name": "wheel_2",
+            "read_code": 0,
+            "servo_status": 0,
+            "raw": "00081f800e00782000000100000700",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "arm_one_78",
+          "axis": "left_elbow_roll",
+          "method": null,
+          "offset": 0,
+          "values": [
+            78,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "arm_one_79",
+          "axis": "left_elbow_roll",
+          "method": null,
+          "offset": 0,
+          "values": [
+            79,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "TRACKING",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "tracking",
+            "tick_ms": 210,
+            "bus": 0,
+            "motor_id": 11,
+            "name": "left_elbow_roll",
+            "read_code": 0,
+            "servo_status": 0,
+            "raw": "4f0800000c04782000000000000680",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "jaw_168",
+          "axis": "left_gripper",
+          "method": null,
+          "offset": 0,
+          "values": [
+            168,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "jaw_170",
+          "axis": "left_gripper",
+          "method": null,
+          "offset": 0,
+          "values": [
+            170,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "TRACKING",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "tracking",
+            "tick_ms": 220,
+            "bus": 0,
+            "motor_id": 6,
+            "name": "left_gripper",
+            "read_code": 0,
+            "servo_status": 0,
+            "raw": "c80b00000604782000000000000380",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "load_short",
+          "axis": "left_elbow_roll",
+          "method": null,
+          "offset": 4,
+          "values": [
+            950,
+            950,
+            950,
+            950,
+            950,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "load_sustained",
+          "axis": "left_elbow_roll",
+          "method": null,
+          "offset": 4,
+          "values": [
+            950,
+            950,
+            950,
+            950,
+            950,
+            950
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "FEEDBACK",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "sample",
+            "tick_ms": 310,
+            "bus": 0,
+            "motor_id": 11,
+            "name": "left_elbow_roll",
+            "read_code": 5,
+            "servo_status": 0,
+            "raw": "00080000b603782000000000000680",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "wheel_overcurrent",
+          "axis": "wheel_0",
+          "method": null,
+          "offset": 13,
+          "values": [
+            321,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "FEEDBACK",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "sample",
+            "tick_ms": 205,
+            "bus": 0,
+            "motor_id": 7,
+            "name": "wheel_0",
+            "read_code": 5,
+            "servo_status": 0,
+            "raw": "000800000a00782000000000004101",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "temp_at_limit",
+          "axis": "wheel_1",
+          "method": null,
+          "offset": 7,
+          "values": [
+            70,
+            32
+          ],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "temp_over_limit",
+          "axis": "wheel_1",
+          "method": null,
+          "offset": 7,
+          "values": [
+            71,
+            32
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "FEEDBACK",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "sample",
+            "tick_ms": 205,
+            "bus": 0,
+            "motor_id": 8,
+            "name": "wheel_1",
+            "read_code": 5,
+            "servo_status": 0,
+            "raw": "000800000c00784700000000000600",
+            "lift_fault": 0
+          }
+        },
+        {
+          "test": "wheel_at_limit",
+          "axis": "wheel_0",
+          "method": null,
+          "offset": 13,
+          "values": [
+            320,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "ACTIVE",
+          "reason": "OK",
+          "after_100ms_good": null,
+          "first_failure": null
+        },
+        {
+          "test": "wheel_same_sign_50",
+          "axis": "wheel_2",
+          "method": null,
+          "offset": 2,
+          "values": [
+            50,
+            50,
+            0
+          ],
+          "slot_response_us": 440,
+          "firmware": "FAULT",
+          "reason": "TRACKING",
+          "after_100ms_good": "FAULT",
+          "first_failure": {
+            "source": "tracking",
+            "tick_ms": 225,
+            "bus": 0,
+            "motor_id": 9,
+            "name": "wheel_2",
+            "read_code": 0,
+            "servo_status": 0,
+            "raw": "000832000e00782000000100000700",
+            "lift_fault": 0
+          }
+        }
+      ]
+    },
+    "stop": {
+      "before": [
+        {
+          "axis": "wheel_0",
+          "perturbation": "none",
+          "perturbation_end_ms": 2000,
+          "transition_ms_and_state": [
+            [
+              20,
+              "STOPPING"
+            ],
+            [
+              180,
+              "STOPPED"
+            ]
+          ]
+        },
+        {
+          "axis": "left_shoulder_pan",
+          "perturbation": "count",
+          "perturbation_end_ms": 2000,
+          "transition_ms_and_state": [
+            [
+              20,
+              "STOPPING"
+            ],
+            [
+              200,
+              "UNCONFIRMED"
+            ],
+            [
+              2160,
+              "STOPPED"
+            ]
+          ]
+        },
+        {
+          "axis": "wheel_0",
+          "perturbation": "count",
+          "perturbation_end_ms": 2000,
+          "transition_ms_and_state": [
+            [
+              20,
+              "STOPPING"
+            ],
+            [
+              200,
+              "UNCONFIRMED"
+            ],
+            [
+              2140,
+              "STOPPED"
+            ]
+          ]
+        },
+        {
+          "axis": "wheel_0",
+          "perturbation": "speed",
+          "perturbation_end_ms": 2000,
+          "transition_ms_and_state": [
+            [
+              20,
+              "STOPPING"
+            ],
+            [
+              200,
+              "UNCONFIRMED"
+            ],
+            [
+              2180,
+              "STOPPED"
+            ]
+          ]
+        },
+        {
+          "axis": "wheel_0",
+          "perturbation": "slow_drift",
+          "perturbation_end_ms": 2500,
+          "transition_ms_and_state": [
+            [
+              20,
+              "STOPPING"
+            ],
+            [
+              200,
+              "UNCONFIRMED"
+            ]
+          ]
+        }
+      ],
+      "after": [
+        {
+          "axis": "wheel_0",
+          "perturbation": "none",
+          "perturbation_end_ms": 2000,
+          "transition_ms_and_state": [
+            [
+              20,
+              "STOPPING"
+            ],
+            [
+              180,
+              "STOPPED"
+            ]
+          ]
+        },
+        {
+          "axis": "left_shoulder_pan",
+          "perturbation": "count",
+          "perturbation_end_ms": 2000,
+          "transition_ms_and_state": [
+            [
+              20,
+              "STOPPING"
+            ],
+            [
+              200,
+              "UNCONFIRMED"
+            ],
+            [
+              520,
+              "STOPPED"
+            ]
+          ]
+        },
+        {
+          "axis": "wheel_0",
+          "perturbation": "count",
+          "perturbation_end_ms": 2000,
+          "transition_ms_and_state": [
+            [
+              20,
+              "STOPPING"
+            ],
+            [
+              200,
+              "UNCONFIRMED"
+            ],
+            [
+              500,
+              "STOPPED"
+            ]
+          ]
+        },
+        {
+          "axis": "wheel_0",
+          "perturbation": "speed",
+          "perturbation_end_ms": 2000,
+          "transition_ms_and_state": [
+            [
+              20,
+              "STOPPING"
+            ],
+            [
+              200,
+              "UNCONFIRMED"
+            ],
+            [
+              2160,
+              "STOPPED"
+            ]
+          ]
+        },
+        {
+          "axis": "wheel_0",
+          "perturbation": "slow_drift",
+          "perturbation_end_ms": 2500,
+          "transition_ms_and_state": [
+            [
+              20,
+              "STOPPING"
+            ],
+            [
+              200,
+              "UNCONFIRMED"
+            ]
+          ]
+        }
+      ]
+    },
+    "lift_one_downward_count": {
+      "before": [
+        {
+          "request_mm": 212,
+          "staged": false,
+          "downward_counts": 1,
+          "reported_um": 210015,
+          "reason": "FEEDBACK",
+          "first_failure": {
+            "source": "sample",
+            "tick_ms": 8955,
+            "bus": 0,
+            "motor_id": 10,
+            "name": "lift",
+            "read_code": 5,
+            "servo_status": 0,
+            "raw": "ab0e00000000782000000000000000",
+            "lift_fault": 1
+          },
+          "after": "FAULT"
+        },
+        {
+          "request_mm": 332,
+          "staged": false,
+          "downward_counts": 0,
+          "reported_um": 330014,
+          "reason": "OK",
+          "first_failure": null,
+          "after": "ACTIVE"
+        },
+        {
+          "request_mm": 332,
+          "staged": false,
+          "downward_counts": 1,
+          "reported_um": 330014,
+          "reason": "FEEDBACK",
+          "first_failure": {
+            "source": "sample",
+            "tick_ms": 65255,
+            "bus": 0,
+            "motor_id": 10,
+            "name": "lift",
+            "read_code": 5,
+            "servo_status": 0,
+            "raw": "ac0800000000782000000000000000",
+            "lift_fault": 1
+          },
+          "after": "FAULT"
+        },
+        {
+          "request_mm": 330,
+          "staged": true,
+          "downward_counts": 1,
+          "reported_um": 330014,
+          "reason": "OK",
+          "first_failure": null,
+          "after": "ACTIVE"
+        },
+        {
+          "request_mm": 330,
+          "staged": true,
+          "downward_counts": 0,
+          "reported_um": 330014,
+          "reason": "OK",
+          "first_failure": null,
+          "after": "ACTIVE"
+        }
+      ],
+      "after": [
+        {
+          "request_mm": 212,
+          "staged": false,
+          "downward_counts": 1,
+          "reported_um": 210207,
+          "reason": "OK",
+          "first_failure": null,
+          "after": "ACTIVE"
+        },
+        {
+          "request_mm": 332,
+          "staged": false,
+          "downward_counts": 0,
+          "reported_um": 330205,
+          "reason": "OK",
+          "first_failure": null,
+          "after": "ACTIVE"
+        },
+        {
+          "request_mm": 332,
+          "staged": false,
+          "downward_counts": 1,
+          "reported_um": 330205,
+          "reason": "OK",
+          "first_failure": null,
+          "after": "ACTIVE"
+        },
+        {
+          "request_mm": 330,
+          "staged": true,
+          "downward_counts": 1,
+          "reported_um": 330014,
+          "reason": "OK",
+          "first_failure": null,
+          "after": "ACTIVE"
+        },
+        {
+          "request_mm": 330,
+          "staged": true,
+          "downward_counts": 0,
+          "reported_um": 330014,
+          "reason": "OK",
+          "first_failure": null,
+          "after": "ACTIVE"
+        }
+      ]
+    },
+    "policy_default": {
+      "before": [
+        {
+          "delay_ms": 220,
+          "state": "RUNNING",
+          "result": "accepted"
+        },
+        {
+          "delay_ms": 240,
+          "state": "RUNNING",
+          "result": "no time for an unexpired application"
+        },
+        {
+          "delay_ms": 260,
+          "state": "DRAINING",
+          "result": "no active producer"
+        }
+      ],
+      "after": [
+        {
+          "delay_ms": 220,
+          "state": "RUNNING",
+          "result": "accepted"
+        },
+        {
+          "delay_ms": 240,
+          "state": "RUNNING",
+          "result": "no time for an unexpired application"
+        },
+        {
+          "delay_ms": 260,
+          "state": "DRAINING",
+          "result": "no active producer"
+        }
+      ]
+    }
+  }
+}

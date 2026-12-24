@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "record_kind": "offline_elbow_roll_paraflex",
+  "motion_authorized": false,
+  "calibrated": false,
+  "physical_validation_passed": false,
+  "frame": "base_link",
+  "source_calibration_id": "s2-dev-4683680db9f74ce58184eced",
+  "ground_z_m": -0.0702,
+  "elbow_revision": "4431247328acc333ab40fc4b202ffda1646660d0",
+  "assembly_stl": "stl_files/so101_6dof/SO101_dof6_assembled_mod.stl",
+  "paraflex_revision": "1f6a93697720b8a239140b998c061faa5455a0cc",
+  "hardware_crc32": 510449119,
+  "camera": {
+    "frame": "color_camera_optical_frame",
+    "base_from_optical": [
+      [
+        -0.01832606835739603,
+        -0.7164294026757713,
+        0.6974188599401352,
+        0.12186536352952124
+      ],
+      [
+        -0.9995689382209,
+        0.029129956448838867,
+        0.003658330388521258,
+        0.03484938344667784
+      ],
+      [
+        -0.022936716471693874,
+        -0.6970511865128175,
+        -0.7166544149159837,
+        1.0080046980550093
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "streams": {
+      "near": {
+        "identity": {
+          "device_id_hash": "d69c11b69175f6c83d119b2da3d05a282efccdf24dea901594ec5c5dd7715a94",
+          "stream_profile_id": "rgbd-v1-a01bf6181ea85c5c259484d6161d158731cb9c003928f35d305ad1c352591f29",
+          "factory_calibration_sha256": "61ea403cf378c4d7d32d1761b66758e7ed770007718a746795724ce7b3dcd367"
+        },
+        "intrinsics": {
+          "width": 640,
+          "height": 480,
+          "fx": 617.6232299804688,
+          "fy": 617.08984375,
+          "ppx": 319.24639892578125,
+          "ppy": 233.9661102294922,
+          "coeffs": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "distortion.inverse_brown_conrady"
+        },
+        "depth_scale_m": 0.0010000000474974513,
+        "source_id": "s2-dev-e8058172f936cf6c5058fb61"
+      },
+      "wide": {
+        "identity": {
+          "device_id_hash": "d69c11b69175f6c83d119b2da3d05a282efccdf24dea901594ec5c5dd7715a94",
+          "stream_profile_id": "rgbd-v1-3a5a23970bb0606504a4258947f168bee2ec240dd8e21b6a9503d0103367574a",
+          "factory_calibration_sha256": "04d8ba31053708c3aff3642eb3449be8a72867250bd0316606b5da8ec2a4ed89"
+        },
+        "intrinsics": {
+          "width": 1280,
+          "height": 720,
+          "fx": 926.4348754882812,
+          "fy": 925.634765625,
+          "ppx": 638.8695678710938,
+          "ppy": 350.9491882324219,
+          "coeffs": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "distortion.inverse_brown_conrady"
+        },
+        "depth_scale_m": 0.0010000000474974513,
+        "source_id": "s2-dev-d705d579ede27011cb5c0785"
+      },
+      "legacy": {
+        "identity": {
+          "device_id_hash": "d69c11b69175f6c83d119b2da3d05a282efccdf24dea901594ec5c5dd7715a94",
+          "stream_profile_id": "rgbd-v1-52b8cdab670d4770de886ec17c375dcb131a4d7ad72ae0ea92774aa5ea0916da",
+          "factory_calibration_sha256": "4213fcd9d40419ceb64ea3a403f670bc44bfbcf6223a52aa4c20b3f930ab7591"
+        },
+        "intrinsics": {
+          "width": 640,
+          "height": 480,
+          "fx": 617.6232299804688,
+          "fy": 617.08984375,
+          "ppx": 319.24639892578125,
+          "ppy": 233.9661102294922,
+          "coeffs": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "distortion.inverse_brown_conrady"
+        },
+        "depth_scale_m": 0.0010000000474974513,
+        "source_id": "s2-dev-4683680db9f74ce58184eced"
+      }
+    },
+    "mount_verified": false
+  },
+  "lift": {
+    "axis_base": [
+      -1.8800999996677132e-05,
+      0.0,
+      0.9999999998232612
+    ],
+    "meters_per_count": -2.131033194923119e-05,
+    "origin_raw": null,
+    "zero_in_mount": true,
+    "model_range_m": [
+      0.0,
+      0.6
+    ]
+  },
+  "arms": {
+    "left": {
+      "bus": 0,
+      "motor_ids": [
+        1,
+        2,
+        3,
+        11,
+        4,
+        5,
+        6
+      ],
+      "base_from_arm_at_lift_zero": [
+        [
+          0.9999279496272193,
+          0.011933389953199107,
+          0.0012999071237717052,
+          0.047929009208477216
+        ],
+        [
+          -0.011933379875693288,
+          0.9999287945670056,
+          -1.5508627748208752e-05,
+          0.15620748591966227
+        ],
+        [
+          -0.001299999633824663,
+          -4.775165289435985e-09,
+          0.999999155000119,
+          0.18204497044938478
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "encoder_alignment": null,
+      "measured_joint_limits": null,
+      "measured_jaw_curve": null,
+      "measured_tool_transform": null
+    },
+    "right": {
+      "bus": 1,
+      "motor_ids": [
+        1,
+        2,
+        3,
+        11,
+        4,
+        5,
+        6
+      ],
+      "base_from_arm_at_lift_zero": [
+        [
+          0.9991683208155888,
+          -0.03912274975628428,
+          -0.011492481458062791,
+          0.05441537161115962
+        ],
+        [
+          0.038879471539897466,
+          0.9990298989298917,
+          -0.020679645473481077,
+          -0.15658417155225074
+        ],
+        [
+          0.012290377184409802,
+          0.02021562503702823,
+          0.9997200983940592,
+          0.1815763212172303
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "encoder_alignment": null,
+      "measured_joint_limits": null,
+      "measured_jaw_curve": null,
+      "measured_tool_transform": null
+    }
+  },
+  "chain": [
+    {
+      "joint": "shoulder_pan",
+      "offset_m": [
+        0.0391301,
+        -9.93e-05,
+        0.062987
+      ],
+      "axis": [
+        0.00872655,
+        0,
+        0.999961923
+      ],
+      "range_rad": [
+        -1.92,
+        1.92
+      ]
+    },
+    {
+      "joint": "shoulder_lift",
+      "offset_m": [
+        0.0313169,
+        -0.0169067,
+        0.0539757
+      ],
+      "axis": [
+        -0.008726201,
+        0.999961923,
+        7.6167e-05
+      ],
+      "range_rad": [
+        -1.75,
+        1.75
+      ]
+    },
+    {
+      "joint": "elbow",
+      "offset_m": [
+        0.028663761,
+        0.002736406,
+        0.112424125
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "range_rad": [
+        -1.69,
+        1.69
+      ]
+    },
+    {
+      "joint": "elbow_roll",
+      "offset_m": [
+        0.077509152,
+        0.018752531,
+        -0.000653205
+      ],
+      "axis": [
+        0.999961966,
+        0,
+        -0.00872158
+      ],
+      "range_rad": [
+        -1.35,
+        1.35
+      ]
+    },
+    {
+      "joint": "wrist_pitch",
+      "offset_m": [
+        0.056632446,
+        -0.017797054,
+        0.004438044
+      ],
+      "axis": [
+        -0.008801655,
+        -0.999923851,
+        -0.008650073
+      ],
+      "range_rad": [
+        -1.45,
+        1.45
+      ]
+    },
+    {
+      "joint": "wrist_roll",
+      "offset_m": [
+        0.061725547,
+        0.019938551,
+        -0.000359968
+      ],
+      "axis": [
+        0.99992385,
+        -0.008726189,
+        -0.008726325
+      ],
+      "range_rad": [
+        -1.5,
+        1.5
+      ]
+    }
+  ],
+  "tool": {
+    "reference": "unloaded_parallel_grasp_center",
+    "roll_to_mount_m": -0.001,
+    "mount_to_tcp_m": 0.119725,
+    "simulated_max_width_m": 0.05
+  },
+  "calibration_id": "elbow-pf-8b387f5c995dcd9163a640d5"
+}

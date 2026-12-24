@@ -1,0 +1,155 @@
+{
+  "fixture_version": 2,
+  "calibrated": false,
+  "arm": [
+    {
+      "joint": "shoulder_pan",
+      "offset_m": [
+        0.0391301,
+        -9.93e-05,
+        0.062987
+      ],
+      "axis": [
+        0.00872655,
+        0,
+        0.999961923
+      ],
+      "range_rad": [
+        -1.92,
+        1.92
+      ],
+      "mass_kg": 0.100006
+    },
+    {
+      "joint": "shoulder_lift",
+      "offset_m": [
+        0.0313169,
+        -0.0169067,
+        0.0539757
+      ],
+      "axis": [
+        -0.008726201,
+        0.999961923,
+        7.6167e-05
+      ],
+      "range_rad": [
+        -1.75,
+        1.75
+      ],
+      "mass_kg": 0.103
+    },
+    {
+      "joint": "elbow",
+      "offset_m": [
+        0.028663761,
+        0.002736406,
+        0.112424125
+      ],
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "range_rad": [
+        -1.69,
+        1.69
+      ],
+      "mass_kg": 0.104
+    },
+    {
+      "joint": "elbow_roll",
+      "offset_m": [
+        0.077509152,
+        0.018752531,
+        -0.000653205
+      ],
+      "axis": [
+        0.999961966,
+        0,
+        -0.00872158
+      ],
+      "range_rad": [
+        -1.35,
+        1.35
+      ],
+      "mass_kg": 0.086
+    },
+    {
+      "joint": "wrist_pitch",
+      "offset_m": [
+        0.056632446,
+        -0.017797054,
+        0.004438044
+      ],
+      "axis": [
+        -0.008801655,
+        -0.999923851,
+        -0.008650073
+      ],
+      "range_rad": [
+        -1.45,
+        1.45
+      ],
+      "mass_kg": 0.078
+    },
+    {
+      "joint": "wrist_roll",
+      "offset_m": [
+        0.061725547,
+        0.019938551,
+        -0.000359968
+      ],
+      "axis": [
+        0.99992385,
+        -0.008726189,
+        -0.008726325
+      ],
+      "range_rad": [
+        -1.5,
+        1.5
+      ],
+      "mass_kg": 0.107
+    }
+  ],
+  "tool": {
+    "roll_to_mount_m": -0.001,
+    "mount_to_tcp_m": 0.119725,
+    "mount_to_finger_start_m": 0.073725,
+    "finger_length_m": 0.055,
+    "jaw_mass_kg": 0.024,
+    "max_width_m": 0.05,
+    "friction": 1.0
+  },
+  "block": {
+    "width_m": 0.03,
+    "height_m": 0.06,
+    "mass_kg": 0.04
+  },
+  "printing": {
+    "reported_slicer": "Bambu Studio",
+    "reported_preset": "Standard",
+    "layer_mm": null,
+    "walls": null,
+    "infill": null,
+    "measured": false,
+    "bom_materials": {
+      "elbow_links": "PETG",
+      "fin": "Bambu Lab TPU 95A HF",
+      "body_gear_holders": "PLA or PETG"
+    },
+    "fin_material_reference": {
+      "source": "https://store.bblcdn.eu/s8/default/16df21baf482453999b3dbb61cc110e7/Bambu_TPU_95A_HF_Technical_Data_Sheet.pdf#page=2",
+      "density_g_cm3": 1.22,
+      "coupon_young_mpa": {"xy": 9.8, "z": 7.4},
+      "coupon_spread_mpa": {"xy": 0.7, "z": 0.6},
+      "assembled_fin_measured": false
+    },
+    "upstream_fin_recommendation": {
+      "layer_mm": 0.2,
+      "walls": 2,
+      "infill": "20% gyroid",
+      "supports": false
+    }
+  },
+  "arm_geometry": "SO101_dof6_assembled_mod.stl · 4431247328acc333ab40fc4b202ffda1646660d0 · nominal, unfolded from horn faces"
+}

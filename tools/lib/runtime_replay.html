@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>전신 제어 검증 기록</title>
+<style>
+:root{color-scheme:light;--ink:#152c41;--muted:#546779;--line:#dce4ec;--blue:#2454d5;--green:#087565;--paper:#fff;--pale:#f6f9fc}
+*{box-sizing:border-box}
+body{background:#eff3f7;color:var(--ink);font:14px/1.5 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1340px;margin:auto;padding:28px 32px 42px}
+header,.bar,.row,.legend,footer,.controls,.mark{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar,footer{justify-content:space-between}
+header{margin:0 0 22px}
+h1,h2,p,ol{margin:0}
+h1{font-size:27px;letter-spacing:-1.3px}
+h2{font-size:17px;letter-spacing:-.55px}
+.small,footer,small{font-size:12px;color:var(--muted)}
+.mark{color:var(--blue);font:700 11px/1.5 ui-monospace,monospace;letter-spacing:1.3px;margin-bottom:5px;gap:6px}
+.mark:before{content:"";width:11px;height:11px;border:2px solid currentColor;border-radius:4px;transform:rotate(45deg)}
+.mono,td,output{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;min-width:0;overflow:hidden;box-shadow:0 2px 4px #16273804}
+.bar{padding:16px 19px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(355px,1fr);gap:16px}
+#meta{text-align:right}
+#grade,.badge{display:inline-block;border-radius:7px;font-weight:700;font-size:13px;padding:5px 10px}
+.good{color:#07634f;background:#e2f6ed}
+.bad{color:#ac311d;background:#fff0e9}
+.neutral{color:#395271;background:#edf3fa}
+.viewport{position:relative;background:linear-gradient(#f8fafc,#edf4fa);border-block:1px solid var(--line)}
+canvas{display:block;width:100%}
+#robot{height:clamp(325px,41vh,460px);touch-action:none;cursor:grab}
+#robot:active{cursor:grabbing}
+#tag,.hint{position:absolute;left:16px;pointer-events:none;max-width:calc(100% - 32px)}
+#tag{top:12px;background:#fffE;padding:4px 10px;border-radius:6px;font-size:12px}
+.hint{bottom:11px;font-size:12px;background:#f6f9fcdd;padding:2px 6px;color:var(--muted)}
+button,select{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid #cfd9e3;border-radius:7px;padding:6px 10px;cursor:pointer}
+button:hover,select:hover{background:var(--pale)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #85aaff;outline-offset:2px}
+#play{background:var(--blue);color:white;font-weight:650;min-width:77px;border-color:transparent}
+.controls{padding:15px 18px 8px;gap:7px}
+#time{margin-left:auto;font-size:12px}
+#seek{width:calc(100% - 36px);margin:8px 18px;accent-color:var(--blue);cursor:pointer}
+#pose{padding:2px 18px 14px;font-size:12px}
+#pose b{color:var(--ink)}
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+#checks{list-style:none;padding:0 18px;max-height:410px;overflow:auto}
+#checks li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+#checks li b{font-size:12px;align-self:flex-start;white-space:nowrap;border-radius:5px;padding:2px 6px}
+#checks li p{white-space:pre-wrap;color:var(--muted);margin-top:2px;font-size:12px}
+#signal{flex:1;display:flex;flex-direction:column}
+#axis{max-width:100%;text-overflow:ellipsis}
+#plot{height:162px;cursor:crosshair}
+.legend{padding:0 18px 8px;gap:16px;font-size:12px}
+.key:before{content:"";display:inline-block;width:18px;border-top:3px solid var(--green);margin:0 6px 3px 0}
+.key.cmd:before{border-top:2px dashed var(--blue)}
+.legend output{font-weight:600}
+#difference{padding:0 18px 14px;margin-top:auto}
+.table-panel{margin-top:16px}
+.table-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.table-grid>section{min-width:0;padding:12px 10px}
+.table-grid>section+section{border-left:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+caption{font-size:14px;text-align:left;font-weight:700;padding:1px 7px 8px}
+th,td{text-align:right;padding:6px;font-weight:400}
+th{text-align:right;color:var(--muted);font-size:11px}
+td:first-child,th:first-child{text-align:left;font-family:inherit}
+tbody tr{border-top:1px solid #edf1f5}
+tbody tr.selected{background:#edf3ff}
+tbody td:first-child button{border:0;color:var(--blue);background:transparent;text-align:left;padding:0;line-height:1.35;font-size:12px}
+td:nth-child(2){color:var(--blue)}
+td:nth-child(3){color:var(--green)}
+footer{padding:14px 3px 0}
+#empty{padding:30px 18px}
+[hidden]{display:none!important}
+@media(max-width:1060px){.table-grid{grid-template-columns:1fr 1fr}.table-grid>section:last-child{grid-column:1/-1;border-top:1px solid var(--line)}}
+@media(max-width:840px){main{padding:15px}.grid,.table-grid{grid-template-columns:1fr}#meta{text-align:left}.table-grid>section+section{border-left:0;border-top:1px solid var(--line)}.bar{padding:13px 15px}#time{margin-left:0}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><div class="mark">STM32G474RE · ORIN NANO</div><h1>전신 제어 검증 기록</h1></div>
+  <div id="meta"><span id="grade"></span><p class="small mono" id="profile"></p></div>
+</header>
+<noscript>이 파일을 다시 재생하려면 브라우저에서 JavaScript를 활성화하세요.</noscript>
+<div class="grid">
+  <section class="panel">
+    <div class="bar"><h2>로봇 자세</h2><div class="row"><span class="key cmd small">명령</span><span class="key small">가상 피드백</span><button id="reset">시점 초기화</button></div></div>
+    <div id="empty" hidden>재생할 표본이 없습니다. 단계별 검증 내역을 확인하세요.</div>
+    <div id="player">
+      <div class="viewport">
+        <canvas id="robot" aria-label="가상 피드백 기반 양팔, 평행 그리퍼, 리프트와 옴니 베이스의 간이 3차원 투영"></canvas>
+        <span id="tag"></span><span class="hint">드래그로 회전 · 베이스 경로는 가상 위치 기준</span>
+      </div>
+      <div class="controls">
+        <button id="prev" aria-label="이전 표본">◀︎</button><button id="play">▶ 재생</button><button id="next" aria-label="다음 표본">▶︎</button>
+        <select id="speed" aria-label="재생 속도"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        <output id="time"></output>
+      </div>
+      <input id="seek" type="range" min="0" step="1" value="0" aria-label="재생 표본">
+      <div id="pose" class="small mono"></div>
+    </div>
+  </section>
+  <div class="side">
+    <section class="panel"><div class="bar"><h2>단계별 검증</h2><span id="summary" class="small"></span></div><ol id="checks"></ol></section>
+    <section class="panel" id="signal">
+      <div class="bar"><h2>시간별 추종</h2><select id="axis" aria-label="추종 그래프 축 선택"></select></div>
+      <div class="legend"><span class="key cmd">명령 <output id="cmd"></output></span><span class="key">가상 피드백 <output id="fb"></output></span></div>
+      <canvas id="plot" aria-label="선택 축의 명령과 가상 피드백 시간 그래프"></canvas>
+      <div id="difference" class="small"></div>
+    </section>
+  </div>
+</div>
+<!-- <sensor-panel> -->
+<section class="panel table-panel" id="axes">
+  <div class="bar"><h2>18축 명령과 피드백</h2><span class="small">축 이름을 선택하면 그래프가 바뀝니다. 차이는 가상 피드백에서 명령을 뺀 값입니다.</span></div>
+  <div id="tables" class="table-grid"></div>
+</section>
+<footer>오프라인 모의 검증 · 실물 계측값이 없습니다. 링크 길이와 영점이 근사된 자세도로, TCP 정확도·간섭·접촉 물리·안전성을 검증할 수 없습니다.</footer>
+</main>
+<script type="application/json" id="data">__REPLAY_DATA__</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {axis_names:names,profile_crc32:crc,checks,trace:frames} = JSON.parse($('data').textContent);
+const add = (node, tag, text, style) => {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (style) e.className = style;
+  node.append(e); return e;
+};
+const passed = checks.filter(c=>c.passed).length;
+$('profile').textContent = 'CRC32 0x'+crc.toString(16).padStart(8,'0').toUpperCase()+'  ·  '+frames.length+' 표본';
+$('grade').textContent = !checks.length ? '검증 내역 없음' : passed===checks.length ? '모든 항목 통과' : (checks.length-passed)+'개 항목 실패';
+$('grade').className = !checks.length ? 'neutral' : passed===checks.length ? 'good' : 'bad';
+$('summary').textContent = passed+' / '+checks.length+' 통과';
+checks.forEach((check,i)=>{
+  const item=add($('checks'),'li');
+  add(item,'b',check.passed?'통과':'실패',check.passed?'good':'bad');
+  const info=add(item,'div');
+  add(info,'strong',(i+1)+'. '+check.name);
+  add(info,'p',check.detail);
+});
+if (!frames.length) {
+  ['player','signal','axes','reset'].forEach(id=>$(id).hidden=true);
+  $('empty').hidden=false;
+} else init();
+function init(){
+  const last=frames.length-1, start=frames[0].t_ms, end=frames[last].t_ms;
+  const units=names.map((_,i)=>[6,13,17].includes(i)?'m':i===16?'rad/s':i>=14?'m/s':'rad');
+  const rows=[], colors=['#2454d5','#087565'];
+  let axis=0,index=0,playing=false,handle,azimuth=-.78,elevation=.43;
+  // <sensor-init>
+  for(const [label,begin,stop] of [['왼팔 · 그리퍼',0,7],['오른팔 · 그리퍼',7,14],['베이스 · 리프트',14,18]]){
+    const table=add(add($('tables'),'section'),'table');
+    add(table,'caption',label);
+    const tr=add(add(table,'thead'),'tr');
+    for(const title of ['축 · 단위','명령','피드백','차이'])add(tr,'th',title);
+    const body=add(table,'tbody');
+    for(let i=begin;i<stop;i++){
+      add($('axis'),'option',names[i]+' ('+units[i]+')').value=i;
+      const row=add(body,'tr'), title=add(row,'td');
+      const button=add(title,'button',names[i]);
+      button.onclick=()=>{choose(i); $('signal').scrollIntoView({block:'nearest'})};
+      add(title,'small',' '+units[i]);
+      rows.push({row,fields:[add(row,'td'),add(row,'td'),add(row,'td')]});
+    }
+  }
+  const fix = n=>n.toFixed(4);
+  const clamp = (x,min,max)=>Math.max(min,Math.min(max,x));
+  function canvas(id){
+    const c=$(id), w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);
+    if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+    const ctx=c.getContext('2d');
+    ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+    ctx.lineCap='round';ctx.lineJoin='round';
+    return [ctx,w,h];
+  }
+  function stroke(ctx,points,color,width=1,dash=[]){
+    ctx.beginPath(); points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);
+  }
+  // Local axes: X forward, Y left, Z up. Link lengths and offsets are illustrative.
+  function robot(f){
+    const [ctx,w,h]=canvas('robot'),[x,y,yaw]=f.pose;
+    const cos=Math.cos,sin=Math.sin;
+    const plus=(p,d,a)=>p.map((v,i)=>v+a*d[i]);
+    const rotate=(a,b,t)=>[plus(a.map(v=>v*cos(t)),b,sin(t)),plus(b.map(v=>v*cos(t)),a,-sin(t))];
+    const scale=Math.min(w/1.12,h/1.02),base=[x,y,0];
+    const X=[cos(yaw),sin(yaw),0],Y=[-sin(yaw),cos(yaw),0],Z=[0,0,1];
+    const local=(a,b,c)=>plus(plus(plus(base,X,a),Y,b),Z,c);
+    function project([a,b,c]){
+      a-=x;b-=y;c-=.33;
+      const depth=a*cos(azimuth)+b*sin(azimuth);
+      return [w/2+scale*(b*cos(azimuth)-a*sin(azimuth)),
+              h/2+scale*(depth*sin(elevation)-c*cos(elevation)),
+              depth*cos(elevation)+c*sin(elevation)];
+    }
+    const path=(pts,color,n,dash)=>stroke(ctx,pts.map(project),color,n,dash);
+    for(let i=-10;i<=10;i++){
+      const a=Math.round(x*10)/10+i/10,b=Math.round(y*10)/10+i/10;
+      path([[a,y-1,0],[a,y+1,0]],'#dae4ee',1);
+      path([[x-1,b,0],[x+1,b,0]],'#dae4ee',1);
+    }
+    path(frames.slice(0,index+1).map(r=>[r.pose[0],r.pose[1],0]),'#54a798',2);
+    const parts=[], overlay=[];
+    function link(a,b,r,color,outline='#334e66'){
+      const A=project(a),B=project(b);
+      parts.push({depth:(A[2]+B[2])/2,draw:()=>{
+        stroke(ctx,[A,B],outline,r*scale+2);
+        stroke(ctx,[A,B],color,r*scale);
+      }});
+    }
+    function box(a,b,c,d,l,m,color){
+      const pts=[];
+      for(let i=0;i<8;i++)pts.push(project(local(a+(i&1?1:-1)*d/2,b+(i&2?1:-1)*l/2,c+(i&4?1:-1)*m/2)));
+      for(const face of [[0,1,3,2],[4,5,7,6],[0,2,6,4],[1,3,7,5],[0,1,5,4],[2,3,7,6]]){
+        const polygon=face.map(i=>pts[i]);
+        parts.push({depth:polygon.reduce((v,p)=>v+p[2],0)/4,draw:()=>{
+          ctx.beginPath();polygon.forEach(([u,v])=>ctx.lineTo(u,v));ctx.closePath();
+          ctx.fillStyle=face[0]===4?'#e9f1f6':color;ctx.fill();
+          ctx.strokeStyle='#617d93';ctx.lineWidth=1;ctx.stroke();
+        }});
+      }
+    }
+    box(0,0,.096,.31,.33,.074,'#98afc1');
+    for(let i=0;i<3;i++){
+      const t=Math.PI+2*i*Math.PI/3;
+      const wheel=z=>local(.17*cos(t)-z*sin(t),.17*sin(t)+z*cos(t),.035);
+      link(wheel(-.027),wheel(.027),.062,'#40566c');
+      for(let j=-2;j<=2;j++)link(wheel(j*.013),wheel(j*.013+.001),.048,'#6f8395');
+    }
+    const height=.172+f.measured[17];
+    box(-.047,0,.21,.078,.116,.18,'#8ca3b9');
+    link(local(-.047,0,.176),local(-.047,0,height),.063,'#c9dae5');
+    box(-.047,0,height,.094,.344,.062,'#4e768e');
+    path([local(.09,0,.14),local(.2,0,.14)],'#254fc1',3);
+    for(const cmd of [false,true]){
+      const q=cmd?f.command:f.measured;
+      for(const i of [0,7]){
+        let p=local(-.047,i?-.16:.16,.172+q[17]);
+        let [u,v]=rotate(X,Y,q[i]),z=Z;
+        const piece=(a,b,r,color)=>{
+          if(cmd)overlay.push([a,b]);else link(a,b,r,color);
+        };
+        const step=(length,r)=>{
+          const next=plus(p,u,length);
+          piece(p,next,r,'#d2e8e6');piece(p,p,.044,colors[1]);p=next;
+        };
+        [u,z]=rotate(u,z,1.06+q[i+1]);step(.134,.034);
+        [u,z]=rotate(u,z,-1.51+q[i+2]);step(.074,.031);
+        [v,z]=rotate(v,z,q[i+3]);step(.061,.030);
+        [u,z]=rotate(u,z,.12+q[i+4]);step(.061,.023);
+        [v,z]=rotate(v,z,q[i+5]);step(.032,.022);
+        piece(plus(p,v,-.042),plus(p,v,.042),.016,'#346c72');
+        for(const side of [-1,1]){
+          const finger=plus(p,v,side*(q[i+6]/2+.004));
+          piece(finger,plus(finger,u,.056),.009,colors[1]);
+        }
+      }
+    }
+    parts.sort((a,b)=>a.depth-b.depth).forEach(part=>part.draw());
+    for(const [a,b] of overlay)if(a!==b)path([a,b],colors[0],1.6,[4,4]);
+  }
+  let low,high,error;
+  function choose(i){
+    axis=i;$('axis').value=i;low=Infinity;high=-Infinity;error=0;
+    for(const f of frames){
+      const a=f.command[i],b=f.measured[i];
+      low=Math.min(low,a,b);high=Math.max(high,a,b);error=Math.max(error,Math.abs(a-b));
+    }
+    const pad=Math.max((high-low)*.12,.0001);low-=pad;high+=pad;
+    rows.forEach((v,j)=>v.row.classList.toggle('selected',i===j));show(index);
+  }
+  function chart(){
+    const [ctx,w,h]=canvas('plot'),left=71,right=w-20;
+    const X=t=>left+(right-left)*(t-start)/Math.max(1,end-start);
+    const Y=v=>12+(h-45)*(high-v)/(high-low);
+    ctx.font='11px monospace';ctx.fillStyle='#546779';ctx.textAlign='right';
+    for(let i=0;i<=3;i++){
+      const v=low+i*(high-low)/3,y=Y(v);
+      stroke(ctx,[[left,y],[right,y]],'#e3ebf1');ctx.fillText(fix(v),left-7,y+4);
+    }
+    ctx.fillText(end+' ms',right,h-10);ctx.textAlign='left';ctx.fillText(start+' ms',left,h-10);
+    const f=frames[index],x=X(f.t_ms);
+    stroke(ctx,[[x,12],[x,h-32]],'#64788d',1);
+    ['command','measured'].forEach((k,j)=>{
+      stroke(ctx,frames.map(r=>[X(r.t_ms),Y(r[k][axis])]),colors[j],2,j?[]:[5,4]);
+      ctx.beginPath();ctx.arc(x,Y(f[k][axis]),4,0,Math.PI*2);ctx.fillStyle=colors[j];ctx.fill();
+    });
+  }
+  function show(i){
+    index=i;const f=frames[i];$('seek').value=i;
+    // <sensor-update>
+    $('prev').disabled=i===0;$('next').disabled=i===last;
+    $('time').textContent=f.t_ms+' / '+end+' ms · '+(i+1)+'/'+frames.length;
+    $('tag').textContent=f.kind+'  ·  '+f.state;
+    $('pose').textContent='X '+fix(f.pose[0])+' m   Y '+fix(f.pose[1])+' m   Yaw '+fix(f.pose[2])+' rad';
+    $('cmd').textContent=fix(f.command[axis]);$('fb').textContent=fix(f.measured[axis]);
+    $('difference').textContent='현재 차이 '+fix(f.measured[axis]-f.command[axis])+' '+units[axis]+' · 최대 절댓값 '+fix(error)+' '+units[axis];
+    rows.forEach(({fields},j)=>{
+      const a=f.command[j],b=f.measured[j];
+      [a,b,b-a].forEach((v,k)=>fields[k].textContent=fix(v));
+    });
+    robot(f);chart();
+  }
+  function pause(){
+    playing=false;cancelAnimationFrame(handle);$('play').textContent='▶ 재생';
+  }
+  function goto(i){pause();show(clamp(i,0,last))}
+  $('play').disabled=!last;
+  $('play').onclick=()=>{
+    if(playing)return pause();
+    if(index===last)show(0);
+    playing=true;$('play').textContent='Ⅱ 정지';
+    let t=frames[index].t_ms,prev=performance.now();
+    function tick(now){
+      t+=Math.max(0,now-prev)*Number($('speed').value);prev=now;
+      let i=index;while(i<last&&frames[i+1].t_ms<=t)i++;
+      if(i!==index)show(i);
+      if(index===last)pause();else handle=requestAnimationFrame(tick);
+    }
+    handle=requestAnimationFrame(tick);
+  };
+  $('seek').max=last;$('seek').oninput=e=>goto(Number(e.target.value));
+  $('prev').onclick=()=>goto(index-1);$('next').onclick=()=>goto(index+1);
+  $('axis').onchange=e=>choose(Number(e.target.value));
+  $('plot').onclick=e=>{
+    const t=start+clamp((e.offsetX-71)/Math.max(1,$('plot').clientWidth-91),0,1)*(end-start);
+    let i=0;while(i<last&&frames[i+1].t_ms<=t)i++;goto(i);
+  };
+  const view=$('robot');let drag;
+  view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,azimuth,elevation]};
+  view.onlostpointercapture=()=>{drag=null};
+  view.onpointermove=e=>{
+    if(!drag)return;
+    azimuth=drag[2]+(drag[0]-e.clientX)*.012;
+    elevation=clamp(drag[3]+(e.clientY-drag[1])*.008,-.12,1.47);
+    robot(frames[index]);
+  };
+  $('reset').onclick=()=>{azimuth=-.78;elevation=.43;robot(frames[index])};
+  window.addEventListener('resize',()=>show(index));
+  choose(0);
+}
+</script>
+</body>
+</html>

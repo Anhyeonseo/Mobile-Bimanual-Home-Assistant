@@ -1,5 +1,27 @@
 # Mobile Bimanual Home Assistant
 
+**STM32G474RE · Jetson Orin Nano 전신 제어 개발 브랜치**
+
+[40g 블록 이송 시뮬레이션](data/g474-orin-sim/raised-pick.mp4) · [ParaFlex 오버슈트 비교](data/g474-orin-sim/rack-response/overshoot.png) · [통합 검증 기록](data/g474-orin-sim/parity-report.json)
+
+[실물 제어와 새 시뮬레이터 비교](docs/CONTROL_PARITY.md)에서 리프트, 바퀴, 양팔 보호, 라이다와 정지 확인의 변경 사항을 확인한다. 예제 실행은 `parity`가 기본이다. `python3 -B tools/run/verify_parity.py`로 새 설정을 검증한다. 실물 구동은 잠겨 있다.
+
+[센서·위치·모터 지연 시험](docs/SIMULATION_REALISM.md)은 `python3 -B tools/run/verify_realism.py`로 실행한다. 같은 시드와 정책 입력으로 기존 제어와 지연 대응 설정을 비교한다. 조립 전의 실측 자료와 가정값을 구분해 기록한다.
+
+조립 전 개발은 [공통 시뮬레이션 환경](docs/SIMULATION_SYSTEM.md)에서 시작한다. `python3 -B tools/run/simulate_robot.py --backend mujoco`로 예제 정책을 실행하고 `python3 -B tools/run/verify_system.py`로 통합 검증한다. 처음 CAD 캐시를 준비할 때는 `--fetch`를 붙인다. 새 경로에서는 장치에 연결하지 않는다.
+
+[STEP 3 · 파지 경보와 규칙 기반 복구](docs/RULE_RECOVERY.md)는 `python3 -B tools/run/verify_recovery.py`로 이전 단계부터 검증한다. 즉시 정지와 복구를 103개 조건에서 비교한다. 복구는 가상 작업대에서만 명시적으로 선택한다.
+
+[STEP 2 · Jetson 정책 실행과 중단 검증](docs/POLICY_EXECUTOR.md)은 `python3 -B tools/run/verify_executor.py`로 STEP 1부터 실행한다. 경보로 잔여 동작을 취소할 수 있다. 파지 상실 방지와 하중 정지는 미해결 상태다.
+
+[STEP 1 · 18모터 피드백과 정지 검증](docs/REGISTER_FEEDBACK.md)은 `python3 -B tools/run/verify_feedback.py`로 실행한다. 패킷 경로는 검증했고, 하중 상태의 정지 확인과 실제 UART 시간 측정은 남아 있다.
+조립 전에는 `python3 -B tools/run/verify_upgrade.py`로 [SO-101 팔꿈치 롤과 TPU 95A ParaFlex 시험](docs/ELBOW_PARAFLEX.md)을 실행한다. 새 환경에서는 처음에 `--fetch`를 붙여 CAD와 손가락 모델을 준비한다.
+[BOM별 팔 길이와 캘리브레이션 재사용](docs/ELBOW_CALIBRATION.md)은 `python3 -B tools/run/check_upgrade_calibration.py`로 확인한다.
+Bambu Lab TPU 95A HF 손가락과 [STS3215 파지 상태 추정기](docs/GRASP_OBSERVER.md)는 `python3 -B tools/run/verify_grasp.py`로 검증한다.
+단순 강체 패드와 전신 정책 형식은 `python3 tools/run/verify_physics.py`로 [별도 검증](docs/WHOLE_BODY_PHYSICS.md)한다.
+제어기만 확인하려면 `python3 tools/run/verify_runtime.py`로 [4단계 무장치 검증](docs/WHOLE_BODY_SIL.md)을 실행한다.
+6자유도 양팔과 ParaFlex를 적용한 18모터 구성은 가상 장치 전용이다. 아래 실물 기록과 실행 도구는 기존 기구 기준이다.
+
 [처음 실행하는 팀원을 위한 리모컨 집기 튜토리얼](docs/pick_station_tutorial.md) · 노트북 준비부터 Jetson 무장치 예행연습, 첫 실기 점검까지.
 
 ALOHA Mini 1 기반으로 사용자의 요청에 따라 집 안에서 물건을 찾아 집고, 지정한 곳에 옮기는

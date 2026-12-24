@@ -1,0 +1,2 @@
+# PC only. The physical robot does not need an instruction-set emulator.
+unicorn==2.1.4

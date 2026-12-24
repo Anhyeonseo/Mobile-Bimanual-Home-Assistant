@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "source": "D415 stationary per-pixel repeatability",
+  "mean_depth_band_m_inclusive": [
+    0.4,
+    1.5
+  ],
+  "selection": "Original always-valid mask, then inclusive mean depth band",
+  "statistic": "Per-pixel temporal std in mm divided by squared mean depth in m",
+  "quantiles": "Linear interpolation, unweighted within each recording",
+  "simulated_sigma_at_1m_m": 0.003,
+  "limitations": [
+    "Stationary repeatability excludes intermittent invalid pixels.",
+    "It does not measure absolute accuracy, moving-scene bias or dropout.",
+    "Pixel quartiles describe spatial variation, not confidence intervals."
+  ],
+  "recordings": {
+    "baseline640": {
+      "summary_pixels": 76800,
+      "always_valid_pixels": 45574,
+      "full_mask_temporal_std_mm_median": 2.659469578,
+      "selected_pixels": 30047,
+      "temporal_std_mm": {
+        "q25": 0.864580864,
+        "median": 1.418528256,
+        "q75": 2.621015619
+      },
+      "sigma_at_1m_mm": {
+        "q25": 1.908176091,
+        "median": 2.917537086,
+        "q75": 4.788459642
+      },
+      "simulated_minus_median_mm": 0.082462914,
+      "simulated_within_pixel_iqr": true
+    },
+    "native720": {
+      "summary_pixels": 76800,
+      "always_valid_pixels": 37390,
+      "full_mask_temporal_std_mm_median": 2.2448708,
+      "selected_pixels": 25687,
+      "temporal_std_mm": {
+        "q25": 0.960324065,
+        "median": 1.469977394,
+        "q75": 2.346392141
+      },
+      "sigma_at_1m_mm": {
+        "q25": 2.112319851,
+        "median": 3.095076392,
+        "q75": 4.544684141
+      },
+      "simulated_minus_median_mm": -0.095076392,
+      "simulated_within_pixel_iqr": true
+    },
+    "native720_ir240": {
+      "summary_pixels": 76800,
+      "always_valid_pixels": 42305,
+      "full_mask_temporal_std_mm_median": 2.451983441,
+      "selected_pixels": 27102,
+      "temporal_std_mm": {
+        "q25": 0.914543038,
+        "median": 1.376791827,
+        "q75": 2.266130524
+      },
+      "sigma_at_1m_mm": {
+        "q25": 2.027891597,
+        "median": 2.902320421,
+        "q75": 4.379363082
+      },
+      "simulated_minus_median_mm": 0.097679579,
+      "simulated_within_pixel_iqr": true
+    }
+  }
+}

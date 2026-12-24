@@ -160,7 +160,10 @@ void actuator_lift_poll(actuator_lift_t *l,uint32_t now) {
     } else if(l->state==LIFT_MOVING) {
         error=(int64_t)l->target_um-l->height_um;
         magnitude=error<0?-error:error;
-        if(magnitude<=l->config.tolerance_um) {
+        if(l->arrival_margin_um>=l->config.tolerance_um) {
+            fault(l,LIFT_BAD_FEEDBACK);return;
+        }
+        if(magnitude<=l->config.tolerance_um-l->arrival_margin_um) {
             l->state=LIFT_HOLD_PENDING;l->command_raw=0;l->zero_sent=false;
         } else {
             speed=(int64_t)l->config.maximum_speed_raw*magnitude/l->config.slowdown_distance_um;

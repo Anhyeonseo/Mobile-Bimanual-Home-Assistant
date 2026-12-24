@@ -50,6 +50,9 @@ typedef struct {
     bool configured, have_sample, homed, contact_tracking;
     uint32_t observed_ms, homing_started_ms, contact_started_ms;
     uint16_t previous_raw;
+    /* Optional reserve inside the goal envelope, zero after init. Only affects
+     * the MOVING -> HOLD_PENDING transition, never travel or hold bounds. */
+    uint16_t arrival_margin_um;
     int64_t accumulated_raw, home_raw;
     int32_t height_um, target_um, command_raw, reference_height_um;
     actuator_lift_feedback_t feedback;
