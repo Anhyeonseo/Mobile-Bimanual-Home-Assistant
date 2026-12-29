@@ -77,7 +77,10 @@ class RegisterBus:
         pos = round(value/200) if i==17 else 2048+round(angle*4096/math.tau)
         if 14<=i<=16:
             speed = value
-            if getattr(plant,"parity_drive",None) is not None:
+            if getattr(plant, "parity_drive", None) is not None and hasattr(plant, "wheel_counts"):
+                # MuJoCo integrates the body displacement before speed rounding.
+                pos = round(plant.wheel_counts[i - 14]) % 4096
+            elif getattr(plant,"parity_drive",None) is not None:
                 # Integrate fractional word-seconds before quantization. The
                 # absolute count is synthetic, not calibrated wheel odometry.
                 dt = now-self.previous_ms.get(i,now-20)

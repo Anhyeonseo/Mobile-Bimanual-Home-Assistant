@@ -31,19 +31,20 @@ def _score(plant, initial_z):
                 suspended=not table and min(loads) > .001 and rise > 0)
 
 
-def grasp_trial(scene, drop=False):
+def grasp_trial(scene, drop=False, *, realism=None, stop_probe=None):
     """Measure a normal pickup or lower left-fin friction at 8 s to induce slip.
 
     All times are milliseconds from ARM unless marked as post-STOP. First
     confirmations use host receive time, including the TLM1 link delay. A STOP
     receipt cancels queues. The MCU stop bit and the runtime's consecutive
     confirmation are separate observations, neither of which measures payload.
+    Optional probes can extend scoring or apply a known disturbance after STOP.
     """
     if type(drop) is not bool:
         raise ValueError("expected a boolean drop flag")
     guard = CarryGuard()
     with create_simulator("mujoco", controller="parity", scene=scene,
-                          bench=True, guard=guard) as robot:
+                          bench=True, guard=guard, realism=realism) as robot:
         lab = robot._lab
         plant = lab.plant
         model, data = plant.model, plant.data
@@ -90,6 +91,7 @@ def grasp_trial(scene, drop=False):
             robot.stop("trial_end")
 
         stop_ms = robot.now_ms - start
+        evidence_at_stop = guard.observer.state
         at_stop = _score(plant, z0)
         baseline = lab.snapshot()
         cancelled = (robot._executor.stop_acknowledged and not robot.remaining
@@ -100,14 +102,18 @@ def grasp_trial(scene, drop=False):
         first_mcu = first_host = None
         checks, trace = [], []
         retained = at_stop["suspended"]
-        for dt in range(PERIOD, 1500 + PERIOD, PERIOD):
+        horizon = stop_probe.horizon_ms if stop_probe is not None else 1500
+        for dt in range(PERIOD, horizon + PERIOD, PERIOD):
+            if stop_probe is not None:
+                stop_probe.before_poll(plant, dt - PERIOD)
             try:
                 snap = robot.poll_stop()
             except ProtocolError as exc:
                 error = error or str(exc)
                 break
             sample = _score(plant, z0)
-            retained &= sample["suspended"]
+            if dt <= 1500:
+                retained &= sample["suspended"]
             if lifted is not None and lost is None and not sample["suspended"]:
                 lost = stop_ms + dt
             if injection is not None and table_after_injection is None and sample["on_table"]:
@@ -117,8 +123,7 @@ def grasp_trial(scene, drop=False):
             if first_host is None and robot.state == "STOPPED":
                 first_host = dt
             axes = snap.axes[14:17]
-            # A small nonzero speed can round to zero incremental counts in
-            # RegisterBus. Keep independent chassis motion visible.
+            # Keep physical displacement visible below encoder resolution.
             delta = [((a.position - q + 2048) % 4096) - 2048
                      for a, q in zip(axes, initial_wheels, strict=True)]
             row = dict(after_stop_ms=dt, feedback_ms=snap.status.now - start,
@@ -128,6 +133,8 @@ def grasp_trial(scene, drop=False):
                        base_delta_mm_mrad=[round(1000 * (x - y), 6)
                                            for x, y in zip(plant.pose, origin, strict=True)])
             trace.append(row)
+            if stop_probe is not None:
+                stop_probe.observe(robot, snap, row, sample)
             if dt in (200, 500, 1000, 1500):
                 evidence = lab.controller.evidence()
                 checks.append(dict(**row, **sample, mcu_confirmed=snap.status.stop_confirmed,
@@ -143,13 +150,14 @@ def grasp_trial(scene, drop=False):
                     requested_lift_travel_mm=22, peak_rise_before_stop_mm=peak,
                     lift_travel_at_stop_mm=round(lift_mm, 4),
                     first_suspended_above_1mm_ms=lifted, first_suspension_loss_ms=lost,
-                    observer_at_stop=guard.observer.state, alert_received_ms=alert,
+                    observer_at_stop=evidence_at_stop, alert_received_ms=alert,
+                    observer_after_stop=robot.payload_evidence,
                     stop_requested_ms=stop_ms, stop_reason=robot.reason, cancellation_ack=cancelled,
                     at_stop=at_stop, first_mcu_confirmation_after_stop_ms=first_mcu,
                     first_host_confirmation_after_stop_ms=first_host, stop_checks=checks,
                     final_runtime=robot.state, controller_fault=lab.read().fault,
                     first_failure=lab.first_failure(), error=error,
-                    suspended_through_1500ms=retained if len(trace) == 1500 // PERIOD else None,
+                    suspended_through_1500ms=retained if len(trace) >= 1500 // PERIOD else None,
                     retention_source="MuJoCo bilateral contact >1 mN, positive rise, no table contact, sampled every 20 ms",
                     wheel_ids=[a.motor_id for a in lab.profile.axes[14:17]],
                     last_wheel_samples=trace[-10:])

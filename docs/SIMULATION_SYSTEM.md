@@ -19,6 +19,7 @@ python3 -B tools/run/verify_system.py
 
 - 첫 두 명령은 같은 예제 함수를 호출한다. 기본 `registers` 환경은 두 모터 버스, 가상 엔코더와 통신 지연을 빠르게 시험한다. 접촉과 간섭을 계산하지 않는다.
 - `mujoco` 환경은 사용자가 지정한 BOM의 SO-101 팔꿈치 롤, 기존 손목과 ParaFlex, 리프트와 이동 베이스를 쓴다. 4개 손가락의 변형을 116개 수동 자유도로 근사한다. 장면에서 RGB-D와 라이다를 생성하고 경로를 검사한다. [기구와 모터 배치](ELBOW_PARAFLEX.md), [길이와 보정](ELBOW_CALIBRATION.md)을 참고한다.
+- `simulate_robot.py --backend mujoco`의 기본 `parity` 설정은 [관측 기반 경로 검사](STEP6_DEPENDENCIES.md)를 사용한다. 결과의 `preflight`가 `measured + lidar`인지 확인한다. 자유 공간 예제에서 작업대는 진입 금지 구역이다. 작업대에 접촉하는 시험은 [별도 지도와 카메라를 사용한 STEP 6](STEP6_VALIDATION.md)에서 실행한다.
 - 세 번째 명령은 제어기를 다시 빌드하고 새 시스템 시험만 수행한다. 마지막 명령은 기존 STEP 1~3 검증부터 새 시스템 시험과 30분 가상 연속 운전까지 실행한다. `--host-only`는 ARM 교차 빌드와 비교를 생략한다. `--minutes`는 가상 모터 시험 길이를 1~120분으로 지정한다.
 - [통합 리플레이](../output/system/replay.html), [판정 결과](../output/system/report.json), [두 환경의 시계열](../output/system/traces.json)은 검증이 성공했을 때 교체된다. 예제 정책만 실행해도 이 파일들은 유지된다. 축별 측정과 명령을 선택하고 재생 막대를 움직이면 해당 시점에 도착한 센서 영상과 경과 시간이 보인다. 자세도는 근사 투영이고 RGB-D는 가상 카메라 영상이다.
 

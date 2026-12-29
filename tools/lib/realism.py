@@ -32,6 +32,9 @@ class Realism:
     motor_jitter_ms: int = 0
     current_sigma_counts: float = 0.
     load_sigma_counts: float = 0.
+    # Effective dry resistance per horizontal axis in N. Zero keeps the
+    # reference fixture available as a conservative free-rolling control.
+    base_resistance_n: float = 0.
 
     def __post_init__(self):
         bounds = dict(seed=2**32-1,rgb_sigma_dn=255,depth_quantum_m=.05,

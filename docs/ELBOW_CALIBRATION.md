@@ -15,6 +15,38 @@
 
 새 팔꿈치 롤 전후의 변위를 각 축의 방향에 따라 회전한 다음 합성한다. 따라서 팔꿈치 굽힘 원점과 손목 피치 원점 사이의 거리는 롤 각도에 따라 달라질 수 있다. 기존 TCP는 `gripper_frame_link`였다. 새 TCP는 손목 혼 전면에서 뒤로 1 mm 이동한 부착 기준면에서 축 방향으로 119.725 mm 앞에 둔 **무부하 파지 중심**이다. 두 기준점의 거리 차이를 실물의 최대 도달거리 증가량이나 모든 자세에 적용할 보정량으로 해석하면 안 된다.
 
+## 손끝 좌표 변환본
+
+[양팔 손끝 변환본](../config/robot/elbow_paraflex.fingertips.json)은 기존 S2 실측 보정과 [새 팔 모델](../config/robot/elbow_paraflex.calibration.json)을 ID로 연결한다. 원본을 보존하며 두 파일을 함께 읽는다. 기준점은 다음처럼 구분한다.
+
+| 기준점 | 정의 |
+|---|---|
+| 기존 S2 TCP | 공식 `gripper_frame_link` 원점 |
+| 기존 고정 손끝 | 예전 접촉 계획에서 고정 턱 STL의 로컬 Z가 최대인 꼭짓점. S2 TCP 기준 약 (+1.000, +0.0002, +6.298) mm |
+| 새 파지 중심 | 새 모델의 기본 TCP. 손목 롤 원점에서 118.725 mm |
+| 새 손끝 중점 | 변형 전 ParaFlex 두 핀의 안쪽 최전단 중점. 파지 중심에서 도구의 +X 방향으로 9.33066 mm, 손목 롤 원점에서 128.05566 mm |
+
+리프트 하단에서 양팔 각각의 S2 기준 관절각에 축 방향을 맞추고 새 팔꿈치 롤을 0으로 둔 비교다. 표의 값은 `base_link` 기준 XYZ이며 단위는 mm다.
+
+| 팔 | 구형 고정 손끝 | 새 손끝 중점 | 변화량 |
+|---|---|---|---|
+| 왼팔 | 454.03, 151.40, 371.09 | 479.96, 156.64, 374.61 | +25.93, +5.24, +3.52 |
+| 오른팔 | 461.13, −144.31, 363.83 | 486.61, −137.94, 367.85 | +25.48, +6.37, +4.02 |
+
+**표의 변화량은 이 자세에만 해당한다.** 임의 자세에서는 `load_fingertips().midpoint_pose(side, q_rad, lift_m)`가 6축 순기구학을 계산한 뒤 손끝 변환을 도구 좌표계에서 합성한다. `points`에 랙 폭을 추가하면 `tip_a`, `tip_b`, `tip_midpoint`, `grasp_center`를 각각 얻는다. 랙 폭은 양쪽 슬라이더의 대칭 이동량 합계(0~0.05 m)다. 폭 0에서 메시 꼭짓점은 약 0.026 mm 교차하며 이는 모델의 기하 오차다. STS3215 카운트, 실제 파지 폭, 하중으로 휘어진 TPU 끝 위치는 따로 측정해야 한다.
+
+기존 목표가 이미 `base_link`의 손끝 XYZ라면 그 좌표를 그대로 쓴다. 새 도구 방향까지 지정할 때는 `tcp_target(base_from_tip_midpoint)`로 파지 중심 목표를 구해 `solve_tcp`에 넘긴다. 구형 접근축은 +Z, 새 접근축은 +X이므로 구형 회전행렬을 그대로 입력하지 않는다. 파지 중심 기준으로 설계한 기존 시뮬레이션 동작에는 손끝 오프셋을 더하지 않는다.
+
+```bash
+python3 -B tools/run/convert_fingertips.py
+python3 -B tools/run/convert_fingertips.py --side left --q-rad 0 0 0 0 0 0 --lift-m 0 --rack-width-m 0.030
+python3 -B tools/run/convert_fingertips.py --verify
+```
+
+첫 명령은 저장된 보정값과 출처를 확인한다. 둘째는 모델각이 모두 0인 계산 예시다. 셋째는 로컬 CAD 캐시로 조립 모델을 다시 구성해 검증한다. 캐시가 없다면 `python3 -B tools/run/verify_upgrade.py --fetch --no-video`로 준비한다. 설계 변경 후 `python3 -B tools/run/convert_fingertips.py --regenerate`를 실행하면 검증을 통과한 손끝 변환본만 갱신한다.
+
+[기존 기록 13쌍](../data/g474-orin-sim/fingertip_anchors.json)에서 당시 모터 관측값과 계획별 리프트 기준(643.847, 635, 630 mm)을 사용해 양팔 시작 위치 26개를 복원했다. 구형 STL 계산으로 왼팔 계획 목표 13개도 당시 저장된 값과 대조했다. 새 모델은 각 시작점과 목표점에서 양팔 공통 리프트 높이를 0~600 mm 내에서 다시 구한다. 목표점 검사에서는 오른쪽 손끝 XYZ를 시작점에 유지한다. [검증 결과](../data/g474-orin-sim/fingertip_replay.json)의 최대 위치 차이는 0.0042 mm 이내였다. 이 수치는 모델 사이의 수치 잔차다. 각 끝점의 자세를 독립적으로 풀었고 손목 방향, 충돌, 연속 이동, 실물 오차는 이 검사로 판단할 수 없다. 이전 리프트 처짐 보정은 새 팔에 이식하지 않았다.
+
 ## 기존값과 새 실측값의 경계
 
 - `config/robot/elbow_paraflex.calibration.json`은 원본 S2 설정을 그대로 보존하면서 D415의 색상 광학 좌표계 → `base_link` 변환, 촬영 모드별 내부 파라미터, 승강 방향·배율, 양팔 장착 행렬을 초기값으로 가져온다. 카메라 받침, 팔 장착 또는 승강 기구가 움직였다면 해당 값을 재측정한다.
@@ -55,9 +87,14 @@ python3 -B tools/run/verify_upgrade.py --no-video
   "lift": [{"raw_delta": -2000, "observed_travel_m": 0.042}],
   "tcp": [{"side": "left", "q_rad": [0, 0, 0, 0, 0, 0], "lift_m": 0.2,
            "base_xyz_m": [0.462, 0.157, 0.613]}],
+  "fingertips": [{"side": "left", "q_rad": [0, 0, 0, 0, 0, 0], "lift_m": 0.2,
+                  "fingertip_calibration_id": "pf-tips-ec7f9676b268055734e703a8",
+                  "tip_a_xyz_m": [0.472, 0.172, 0.613], "tip_b_xyz_m": [0.471, 0.142, 0.613]}],
   "jaw": [{"side": "right", "unloaded_width_m": 0.040, "observed_gap_m": 0.039}]
 }
 ```
+
+`fingertips`에는 무부하에서 독립적으로 측정한 두 손끝의 `base_link` 좌표와 측정 당시 손끝 변환본 ID를 넣는다. 양 끝의 평균과 예측 중점을 비교해 `left_tip_midpoint`, `right_tip_midpoint`로 집계하고 실제 두 끝 사이의 거리도 기록한다. 문서 상단 `calibration_id`는 기존 양팔 프로필 ID로 유지한다. `tcp` 그룹에는 파지 중심만 넣는다.
 
 `raw_delta`와 `observed_travel_m`는 종료값에서 시작값을 뺀 부호 있는 차이다. 회전을 측정하면 TCP 행에 3×3 회전행렬 `base_from_tcp_rotation`을 추가한다. 실측 입력 파일을 `measurements.json`으로 저장한 예시는 다음과 같다.
 

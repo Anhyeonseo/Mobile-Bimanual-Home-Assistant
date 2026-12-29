@@ -1,0 +1,321 @@
+{
+  "calibration_id": "pf-tips-ec7f9676b268055734e703a8",
+  "mode": "last 3 s and 0.5 s hold, neutral and raised surface",
+  "hardware_connected": false,
+  "physical_validation_passed": false,
+  "motion_authorized": false,
+  "trials": [
+    {
+      "name": "tape-04",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": true,
+      "peak_normal_n": 1.8730932138271295,
+      "hold_contact_fraction": 1.0
+    },
+    {
+      "name": "tape-09",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": true,
+      "peak_normal_n": 1.9548260419776822,
+      "hold_contact_fraction": 1.0
+    },
+    {
+      "name": "tape-11",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": true,
+      "peak_normal_n": 1.5325473196227366,
+      "hold_contact_fraction": 1.0
+    },
+    {
+      "name": "tape-13",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": true,
+      "peak_normal_n": 1.5298061173809558,
+      "hold_contact_fraction": 1.0
+    },
+    {
+      "name": "tape-20",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": true,
+      "peak_normal_n": 1.2809154078662042,
+      "hold_contact_fraction": 1.0
+    },
+    {
+      "name": "tape-22",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "tape-23",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "tape-26",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "tape-28",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "tape-31",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "tape-32",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": true,
+      "peak_normal_n": 0.45945790080433313,
+      "hold_contact_fraction": 1.0
+    },
+    {
+      "name": "tape-39",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": true,
+      "peak_normal_n": 0.6653230497656983,
+      "hold_contact_fraction": 1.0
+    },
+    {
+      "name": "tape-02",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-04",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-09",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-11",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-13",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-20",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-22",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-23",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-26",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-28",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-31",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-32",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-39",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-02",
+      "height_error_mm": 0.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-04",
+      "height_error_mm": 3.0,
+      "other_contacts": [],
+      "fin_touch": true,
+      "peak_normal_n": 1.0018466822812482,
+      "hold_contact_fraction": 1.0
+    },
+    {
+      "name": "replan-tape-09",
+      "height_error_mm": 3.0,
+      "other_contacts": [],
+      "fin_touch": true,
+      "peak_normal_n": 1.0802998457894286,
+      "hold_contact_fraction": 1.0
+    },
+    {
+      "name": "replan-tape-11",
+      "height_error_mm": 3.0,
+      "other_contacts": [],
+      "fin_touch": true,
+      "peak_normal_n": 0.9511869279684227,
+      "hold_contact_fraction": 1.0
+    },
+    {
+      "name": "replan-tape-13",
+      "height_error_mm": 3.0,
+      "other_contacts": [],
+      "fin_touch": true,
+      "peak_normal_n": 0.9337202516417705,
+      "hold_contact_fraction": 1.0
+    },
+    {
+      "name": "replan-tape-20",
+      "height_error_mm": 3.0,
+      "other_contacts": [],
+      "fin_touch": true,
+      "peak_normal_n": 0.6686228396156934,
+      "hold_contact_fraction": 1.0
+    },
+    {
+      "name": "replan-tape-22",
+      "height_error_mm": 3.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-23",
+      "height_error_mm": 3.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-26",
+      "height_error_mm": 3.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-28",
+      "height_error_mm": 3.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-31",
+      "height_error_mm": 3.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    },
+    {
+      "name": "replan-tape-32",
+      "height_error_mm": 3.0,
+      "other_contacts": [],
+      "fin_touch": true,
+      "peak_normal_n": 0.13341755087430116,
+      "hold_contact_fraction": 1.0
+    },
+    {
+      "name": "replan-tape-39",
+      "height_error_mm": 3.0,
+      "other_contacts": [],
+      "fin_touch": true,
+      "peak_normal_n": 0.13532856672704818,
+      "hold_contact_fraction": 1.0
+    },
+    {
+      "name": "replan-tape-02",
+      "height_error_mm": 3.0,
+      "other_contacts": [],
+      "fin_touch": false,
+      "peak_normal_n": 0.0,
+      "hold_contact_fraction": 0.0
+    }
+  ]
+}

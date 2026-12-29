@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+from dataclasses import replace
 from statistics import mean
 
 from so101_arm_bridge.parity_drive import ParityDrive
@@ -134,11 +135,12 @@ def _interrupt(robot,mode):
                 arm_delta_rad=obs.measured[0]-initial_q if mode=="arm_only" else None)
 
 
-def base_trial(scene,seed,*,library=None):
+def base_trial(scene,seed,*,library=None,base_resistance_n=0.):
     """Run seven fresh sessions. Times are virtual, sensor rendering is off."""
+    profile = replace(Realism.preset("stress", seed), base_resistance_n=base_resistance_n)
     def start():
         return create_simulator("mujoco",controller="parity",scene=scene,library=library,
-                                realism=Realism.preset("stress",seed))
+                                realism=profile)
 
     trajectories,stops = [],{}
     for twist in (FORWARD,(.02,-.01,.025),(0.,.013,.09)):
@@ -147,4 +149,5 @@ def base_trial(scene,seed,*,library=None):
     for mode in ("operator","silence","telemetry_loss","arm_only"):
         with start() as robot:
             stops[mode] = _interrupt(robot,mode)
-    return dict(seed=seed,stress=True,trajectories=trajectories,stops=stops)
+    return dict(seed=seed,stress=True,base_resistance_n=base_resistance_n,
+                trajectories=trajectories,stops=stops)

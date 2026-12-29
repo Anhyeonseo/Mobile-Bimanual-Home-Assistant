@@ -114,6 +114,8 @@ def main():
     from tools.lib.sil_build import ControllerMode
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--backend",choices=("registers","mujoco"),default="registers")
+    cli.add_argument("--dynamics", choices=("station", "reference"),
+                     help="MuJoCo parity defaults to station. Use reference for the original free-rolling model.")
     cli.add_argument("--realism",choices=("ideal","typical","stress"),default="ideal")
     cli.add_argument("--seed",type=int,default=0,help="repeatable virtual hardware sample")
     cli.add_argument("--overrides",type=Path,help="JSON file of Realism parameter overrides")
@@ -144,6 +146,9 @@ def main():
         cli.error(str(error))
     if args.backend!="mujoco" and (args.realism!="ideal" or args.overrides):
         cli.error("realism profiles require --backend mujoco")
+    if args.dynamics and (args.backend != "mujoco" or args.controller != "parity"):
+        cli.error("--dynamics requires --backend mujoco --controller parity")
+    station = args.backend == "mujoco" and args.controller == "parity" and args.dynamics != "reference"
     predictor = predict
     if args.policy:
         mod,sep,name = args.policy.partition(":")
@@ -168,12 +173,24 @@ def main():
                 elbow_assets.fetch()
                 paraflex_assets.fetch()
             prepare_upgrade(load_profile(PROFILE),Path(tmp))
-            options = dict(scene=Path(tmp)/"scene.xml",sensors=True,
+            scene = Path(tmp) / "scene.xml"
+            if station:
+                from tools.lib.robust_bench import build_station
+                if not args.overrides or "base_resistance_n" not in values:
+                    realism = replace(realism, base_resistance_n=.5)
+                scene = build_station(scene, base_n=realism.base_resistance_n)
+            options = dict(scene=scene,sensors=True,
                            required_sensors={"rgbd":400,"lidar":500})
+            if args.controller == "parity":
+                from tools.lib.step6_guard import free_space_guard
+                options["measured_guard"] = free_space_guard(scene)
         with create_simulator(args.backend,realism=realism,controller=args.controller,**options) as robot:
             result = run_policy(robot,predictor,cycles=args.seconds*50,hz=args.hz,
                                 delay_ms=args.delay_ms,asynchronous=args.async_policy)
     result.update(backend=args.backend,controller=args.controller,profile=args.realism,
+                  preflight=("measured + lidar" if "measured_guard" in options else
+                             "simulation reference" if args.backend == "mujoco" else "registers only"),
+                  dynamics="station" if station else "reference",
                   parameters=asdict(realism))
     print(json.dumps(result,ensure_ascii=False,indent=2))
     if result["state"]!="STOPPED" or result["reason"]!="episode_complete" or not result["counts"].get("admitted"):

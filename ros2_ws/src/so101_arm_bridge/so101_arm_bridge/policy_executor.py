@@ -95,6 +95,13 @@ class CarryGuard:
         self.observer = GraspObserver()
         self.last_frame = None
 
+    def observe_stop(self, snapshot):
+        """Continue passive sensing with no recovery, motor write or re-arm."""
+        if self.observer.failed or self.observer.state == "alert":
+            return
+        self.last_frame = snapshot.grasp(bus=self.bus)
+        self.observer.update(self.last_frame)
+
     def __call__(self,snapshot):
         self.last_frame = snapshot.grasp(bus=self.bus)
         state = self.observer.update(self.last_frame)
@@ -267,7 +274,7 @@ class PolicyExecutor:
                      if self.parity else None)
             path = _resample(self.anchor, endpoints, dt_ms, self.limits,
                              lift_position=lift, lift_only=lift_only, rack_widths=racks,
-                             rack_steps=self._rack_steps)
+                             rack_steps=self._rack_steps, incremental_racks=kind in ("velocity", "joint_delta"))
             prepared = _schedule(path, now=now, expires=expires, receipt_ms=self._receipt_ms,
                                  sequence=sequence, kind=kind)
             if not prepared or self.lab.now != now or now != self._next:
@@ -519,6 +526,8 @@ class PolicyExecutor:
                 self._check_new(snap)
                 consecutive = self.latest is not None and snap.sweep==self.latest.sweep+1
                 self.latest = snap
+                if isinstance(self.guard, CarryGuard) and status.fault == "OK":
+                    self.guard.observe_stop(snap)
                 quiet = status.stop_confirmed and not any(a.speed or a.moving for a in snap.axes)
                 if quiet and self.parity:
                     quiet = self._rest_consistent(snap.axes, consecutive)

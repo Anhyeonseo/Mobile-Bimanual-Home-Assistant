@@ -27,11 +27,15 @@ class RobotRuntime:
     """Bounded, single-writer 50 Hz stream with per-observation action leases."""
 
     def __init__(self, lab, *, adapter=None, guard=None, preflight=None, sensors=None,
-                 required_sensors=None, timeout_ms=320, damped_drive=False, parity=False):
+                 required_sensors=None, timeout_ms=320, damped_drive=False, parity=False,
+                 observe_preflight=None):
         if not 100 <= _integer(timeout_ms, "timeout_ms") <= MAX_AGE:
             raise ValueError("timeout must be 100..500 ms")
         if lab.profile.calibrated or lab.profile.motion_enabled:
             raise ValueError("simulation profile required")
+        if observe_preflight is not None and (not callable(observe_preflight) or preflight is None):
+            raise ValueError("feedback observer needs a callable hook and path check")
+        self._observe_preflight = observe_preflight
         self._executor = PolicyExecutor(
             lab, adapter=adapter, guard=guard, preflight=preflight,
             damped_drive=damped_drive, parity=parity,
@@ -66,6 +70,20 @@ class RobotRuntime:
         if self._executor.state == "IDLE":
             return "READY" if self._ready else "NEW"
         return self._executor.state
+
+    @property
+    def payload_evidence(self):
+        """Advisory motor evidence at a fixed pitch, independent of drive rest."""
+        from .policy_executor import CarryGuard
+        guard = self._executor.guard
+        if not isinstance(guard, CarryGuard):
+            return "unmonitored"
+        if guard.observer.state == "alert":
+            return "alert"
+        if (self.state in ("FAULT", "CLOSED", "RETIRED") or guard.last_frame is None
+                or self.now_ms - guard.last_frame.t_ms > 100 or guard.observer.failed):
+            return "unknown"
+        return guard.observer.state
 
     @property
     def reason(self):
@@ -149,6 +167,14 @@ class RobotRuntime:
             applied=ex.applied, applied_ms=snap.status.applied, features=features, motors=snap.axes,
             sensors=self._sensors.snapshot(), at_rest=at_rest, base_at_rest=base_at_rest,
         )
+        if self._observe_preflight is not None:
+            # Keep geometry current even between inference jobs, and revoke
+            # the lease on bad feedback before exposing it to a producer.
+            try:
+                self._observe_preflight(observation)
+            except Exception:
+                self.stop("preflight_feedback")
+                raise
         self._mailbox.publish(observation)
         return observation
 

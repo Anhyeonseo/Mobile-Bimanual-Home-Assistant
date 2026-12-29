@@ -1,0 +1,4 @@
+# Offline D415 alignment and result plotting. No librealsense device access.
+-r whole-body-physics.txt
+opencv-python-headless==4.10.0.84
+matplotlib>=3.6,<4

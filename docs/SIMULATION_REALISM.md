@@ -4,6 +4,8 @@
 
 ## 실행과 결과
 
+[작업대 이송 검증](STATION_ROBUSTNESS.md) 이후 `simulate_robot.py --backend mujoco`의 parity 예제는 `station` 구동 모형을 쓴다. 이동 중에도 각 수평축에 최대 0.5 N의 저항을 적용한다. `--overrides`로 `{"base_resistance_n": 0}`을 지정하면 차체 저항을 없앨 수 있다. `--dynamics reference`는 접촉 계산과 구동계 모두 [STEP 4](STEP4_VALIDATION.md)의 자유 구름 기준으로 되돌린다. 이 값들은 실측 전 가정이다.
+
 저장소 최상위에서 실행한다. [의존성](ELBOW_PARAFLEX.md#실행)과 Node.js가 필요하다. 처음 CAD를 준비할 때는 `--fetch`를 붙인다.
 
 ```bash

@@ -73,6 +73,22 @@ def test_combined_requires_grip_and_lift_evidence(loaded, grip):
     assert obs.state == "unknown" and obs.held_ms is None
 
 
+def test_ambiguous_jaw_does_not_mask_independent_unload_or_claim_success():
+    obs = GraspObserver()
+    for t in range(0, 1600, 20):
+        obs.update(sample(t, grip=False))
+    assert obs.state == "unknown" and obs.held_ms is None
+    # A current-only glitch without relaxation and a single unloaded sample
+    # cannot trigger the independent loss signal.
+    for t in (1600, 1620, 1640):
+        assert obs.update(replace(sample(t, loaded=False), position=sample(t).position)) == "unknown"
+    assert obs.update(sample(1660, loaded=False)) == "unknown"
+    assert obs.update(sample(1680, grip=False)) == "unknown"
+    assert obs.update(sample(1700, loaded=False)) == "unknown"
+    assert obs.update(sample(1720, loaded=False)) == "alert"
+    assert obs.held_ms is None and obs.alert_ms == 1720
+
+
 @pytest.fixture
 def replay():
     pytest.importorskip("mujoco")

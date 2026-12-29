@@ -68,12 +68,38 @@ class GraspObserver:
         self.closed_at = self.alert_ms = self.held_ms = self.support_ms = None
         self.peak = self.arm = self.grip = 0.
         self.filtered = deque()
+        self._arm_window = deque()
+        self._load_reference = None
+        self._unloading = 0
         self.failed = False
 
     def _invalidate(self):
         self.failed = True
         self.state = "unknown"
         return self.state
+
+    def _independent_loss(self, t, q):
+        """Watch *loss* at a fixed pitch even when jaw current is inconclusive.
+
+        A sustained load followed by both shaft relaxation and a current
+        drop can raise an alert. This channel never grants a positive grasp.
+        """
+        evidence = q[1] - q[2] - q[3]
+        buf = self._arm_window
+        buf.append((t, self.arm, evidence))
+        while t - buf[0][0] > 300:
+            buf.popleft()
+        if len(buf) >= 5 and t - buf[0][0] >= 200:
+            effort = [v[1] for v in buf]
+            position = [v[2] for v in buf]
+            if min(effort) >= 18 and max(position) - min(position) <= 1:
+                self._load_reference = (median(effort), median(position))
+        if self._load_reference is None:
+            return False
+        effort, position = self._load_reference
+        unloading = self.arm < .55 * effort and evidence <= position - 2
+        self._unloading = self._unloading + 1 if unloading else 0
+        return self._unloading >= 2
 
     def update(self, sample: Feedback):
         """Consume a single fresh sample. Invalid streams require a new attempt."""
@@ -117,6 +143,10 @@ class GraspObserver:
         if abs(q[0]-self.settled)>12:
             return self._invalidate()  # reopening or setpoint change, no slip inference
         if self.mode == "jaw_position" or self.state=="alert":
+            return self.state
+
+        if self.mode == "combined" and self._independent_loss(t, q):
+            self.alert_ms, self.state = t, "alert"
             return self.state
 
         self.filtered.append((t,self.arm,self.grip))

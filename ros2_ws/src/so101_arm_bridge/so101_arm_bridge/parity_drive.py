@@ -42,6 +42,18 @@ class ParityDrive:
         return tuple(round(x) for x in cls._words(twist))
 
     @classmethod
+    def encoder_delta(cls, before, after):
+        """Synthetic fractional counts from a short world-frame pose change.
+
+        Same speed-word/second convention as the register simulator. Heading
+        is unwrapped in MuJoCo. Rotate at the midpoint of the 5 ms interval.
+        """
+        dx, dy, yaw = (b - a for a, b in zip(before, after, strict=True))
+        theta = before[2] + yaw / 2
+        c, s = math.cos(theta), math.sin(theta)
+        return cls._words((c * dx + s * dy, -s * dx + c * dy, yaw))
+
+    @classmethod
     def to_twist(cls,raw):
         """Expected body velocity (m/s, m/s, rad/s) for three speed words."""
         a,b,c = _vector(raw,3)

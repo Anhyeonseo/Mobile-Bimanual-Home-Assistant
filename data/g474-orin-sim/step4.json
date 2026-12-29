@@ -1,0 +1,6091 @@
+{
+  "simulation_only": true,
+  "hardware_connected": false,
+  "hardware_release": false,
+  "profile_crc32": 510449119,
+  "builds": {
+    "host": "100% tests passed, 0 tests failed out of 1",
+    "cortex_m4": "text\t   data\t    bss\t    dec\t    hex\tfilename\n  14968\t      4\t   6632\t  21604\t   5464\tg474re_sil.elf",
+    "python": "371 passed"
+  },
+  "quick": false,
+  "includes_previous_suites": false,
+  "controller": "parity",
+  "period_ms": 20,
+  "sensor_ages_measured_on_hardware": false,
+  "geometry": {
+    "skins": 4,
+    "passive_fin_dofs": 116,
+    "coordinates": 146,
+    "equality_constraints": 30,
+    "tcp_fk_error": 2.0770370905276123e-15
+  },
+  "warnings": [
+    "friction_drop_payload_loss",
+    "friction_drop_stop_unconfirmed_at_1500ms",
+    "extended_hold_retention_loss",
+    "pick_boundary_incomplete"
+  ],
+  "loaded_stops": {
+    "free": {
+      "case": "free",
+      "resistance_n": 0.0,
+      "slip": true,
+      "push_ms": null,
+      "push_n": 0.0,
+      "polls": 250,
+      "horizon_ms": 5000,
+      "stop_requested_ms": 8060,
+      "contact_after_injection_ms": 8040,
+      "alert_ms": 8060,
+      "first_confirmed_ms": null,
+      "last_confirmed_since_ms": null,
+      "last_wheel_motion_ms": 5000,
+      "max_translation_mm": 0.603805,
+      "max_yaw_mrad": 0.884989,
+      "final_state": "UNCONFIRMED",
+      "transitions": [
+        {
+          "ms": 20,
+          "state": "STOPPING",
+          "moving": [
+            "left_shoulder_pan",
+            "left_shoulder_lift",
+            "left_elbow",
+            "left_elbow_roll",
+            "left_wrist_pitch",
+            "right_shoulder_lift",
+            "right_elbow",
+            "right_wrist_pitch",
+            "wheel_0",
+            "wheel_1"
+          ],
+          "changed": []
+        },
+        {
+          "ms": 200,
+          "state": "UNCONFIRMED",
+          "moving": [
+            "wheel_0",
+            "wheel_1",
+            "wheel_2"
+          ],
+          "changed": []
+        }
+      ],
+      "samples": [
+        {
+          "after_stop_ms": 200,
+          "feedback_ms": 8250,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -2,
+            1,
+            -1
+          ],
+          "moving": [
+            1,
+            1,
+            1
+          ],
+          "encoder_delta_raw": [
+            -1,
+            0,
+            -1
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.030129,
+            -0.006246,
+            -0.081086
+          ],
+          "rise_mm": 1.0437,
+          "on_table": true,
+          "finger_normal_n": [
+            0.50675,
+            0.54453
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.16126811,
+              -0.03570429,
+              -0.03992474
+            ],
+            "resistance": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "actuator": [
+              -0.16182581,
+              0.03632014,
+              0.04007896
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00014704,
+              -3.297e-05,
+              -0.00040046
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 500,
+          "feedback_ms": 8550,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -2,
+            1,
+            -1
+          ],
+          "moving": [
+            1,
+            1,
+            1
+          ],
+          "encoder_delta_raw": [
+            -1,
+            0,
+            -1
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.072179,
+            -0.014192,
+            -0.188722
+          ],
+          "rise_mm": 1.0508,
+          "on_table": true,
+          "finger_normal_n": [
+            0.50408,
+            0.52825
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.14951209,
+              -0.02213537,
+              -0.03234692
+            ],
+            "resistance": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "actuator": [
+              -0.14969351,
+              0.02255588,
+              0.03243265
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00013607,
+              -2.047e-05,
+              -0.00032413
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 700,
+          "feedback_ms": 8750,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -2,
+            1,
+            -1
+          ],
+          "moving": [
+            1,
+            1,
+            1
+          ],
+          "encoder_delta_raw": [
+            -2,
+            1,
+            -1
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.099102,
+            -0.017592,
+            -0.249858
+          ],
+          "rise_mm": 1.0526,
+          "on_table": true,
+          "finger_normal_n": [
+            0.50224,
+            0.51915
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.14661373,
+              -0.01486972,
+              -0.02883046
+            ],
+            "resistance": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "actuator": [
+              -0.14672831,
+              0.01521053,
+              0.02889769
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00013338,
+              -1.38e-05,
+              -0.00028882
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 740,
+          "feedback_ms": 8790,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -2,
+            1,
+            -1
+          ],
+          "moving": [
+            1,
+            1,
+            1
+          ],
+          "encoder_delta_raw": [
+            -2,
+            1,
+            -1
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.104428,
+            -0.01812,
+            -0.261283
+          ],
+          "rise_mm": 1.0529,
+          "on_table": true,
+          "finger_normal_n": [
+            0.50187,
+            0.51748
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.14614949,
+              -0.0135799,
+              -0.02821551
+            ],
+            "resistance": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "actuator": [
+              -0.14625778,
+              0.01390783,
+              0.02828
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00013295,
+              -1.261e-05,
+              -0.00028265
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 1000,
+          "feedback_ms": 9050,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -2,
+            1,
+            -1
+          ],
+          "moving": [
+            1,
+            1,
+            1
+          ],
+          "encoder_delta_raw": [
+            -2,
+            1,
+            -1
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.138668,
+            -0.020492,
+            -0.330047
+          ],
+          "rise_mm": 1.0543,
+          "on_table": true,
+          "finger_normal_n": [
+            0.49938,
+            0.50765
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.14349471,
+              -0.00629138,
+              -0.02474694
+            ],
+            "resistance": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "actuator": [
+              -0.14358189,
+              0.00654822,
+              0.0247972
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00013052,
+              -5.93e-06,
+              -0.00024785
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 1500,
+          "feedback_ms": 9550,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -2,
+            1,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -3,
+            1,
+            -2
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.202889,
+            -0.021006,
+            -0.441032
+          ],
+          "rise_mm": 1.0561,
+          "on_table": true,
+          "finger_normal_n": [
+            0.49462,
+            0.49275
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.13900787,
+              0.0036366,
+              -0.01992144
+            ],
+            "resistance": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "actuator": [
+              -0.13908405,
+              -0.00347111,
+              0.01995458
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00012643,
+              3.17e-06,
+              -0.00019947
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 3000,
+          "feedback_ms": 11050,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -2,
+            1,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -6,
+            3,
+            -2
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.384166,
+            -0.005192,
+            -0.676171
+          ],
+          "rise_mm": 1.0585,
+          "on_table": true,
+          "finger_normal_n": [
+            0.48219,
+            0.46601
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.12709482,
+              0.01700178,
+              -0.01259068
+            ],
+            "resistance": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "actuator": [
+              -0.12715754,
+              -0.01695113,
+              0.01260271
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00011559,
+              1.541e-05,
+              -0.000126
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 5000,
+          "feedback_ms": 13050,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -2,
+            1,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -10,
+            5,
+            -2
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.603026,
+            0.030669,
+            -0.884989
+          ],
+          "rise_mm": 1.0598,
+          "on_table": true,
+          "finger_normal_n": [
+            0.46971,
+            0.44791
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.11402098,
+              0.02126185,
+              -0.0088569
+            ],
+            "resistance": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "actuator": [
+              -0.11407158,
+              -0.02125118,
+              0.00886128
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.0001037,
+              1.932e-05,
+              -8.86e-05
+            ]
+          }
+        }
+      ]
+    },
+    "weak": {
+      "case": "weak",
+      "resistance_n": 0.05,
+      "slip": true,
+      "push_ms": null,
+      "push_n": 0.0,
+      "polls": 250,
+      "horizon_ms": 5000,
+      "stop_requested_ms": 8060,
+      "contact_after_injection_ms": 8040,
+      "alert_ms": 8060,
+      "first_confirmed_ms": null,
+      "last_confirmed_since_ms": null,
+      "last_wheel_motion_ms": 5000,
+      "max_translation_mm": 0.392826,
+      "max_yaw_mrad": 0.635412,
+      "final_state": "UNCONFIRMED",
+      "transitions": [
+        {
+          "ms": 20,
+          "state": "STOPPING",
+          "moving": [
+            "left_shoulder_pan",
+            "left_shoulder_lift",
+            "left_elbow",
+            "left_elbow_roll",
+            "left_wrist_pitch",
+            "left_wrist_roll",
+            "right_shoulder_lift",
+            "right_elbow",
+            "right_wrist_pitch",
+            "wheel_0",
+            "wheel_1"
+          ],
+          "changed": []
+        },
+        {
+          "ms": 200,
+          "state": "UNCONFIRMED",
+          "moving": [
+            "wheel_0",
+            "wheel_1",
+            "wheel_2"
+          ],
+          "changed": []
+        }
+      ],
+      "samples": [
+        {
+          "after_stop_ms": 200,
+          "feedback_ms": 8250,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -2,
+            1,
+            -1
+          ],
+          "moving": [
+            1,
+            1,
+            1
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.021317,
+            -6e-06,
+            -0.063281
+          ],
+          "rise_mm": 1.047,
+          "on_table": true,
+          "finger_normal_n": [
+            0.50859,
+            0.54755
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.16298235,
+              -0.03691735,
+              -0.040656
+            ],
+            "resistance": [
+              -0.05,
+              0.03705342,
+              0.00893886
+            ],
+            "actuator": [
+              -0.11354466,
+              -4.9e-07,
+              0.03181648
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00010314,
+              0.0,
+              -0.0003179
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 500,
+          "feedback_ms": 8550,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -2,
+            1,
+            -1
+          ],
+          "moving": [
+            1,
+            1,
+            1
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.050064,
+            -7e-06,
+            -0.148922
+          ],
+          "rise_mm": 1.0545,
+          "on_table": true,
+          "finger_normal_n": [
+            0.50579,
+            0.53527
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.15040871,
+              -0.02753507,
+              -0.0347607
+            ],
+            "resistance": [
+              -0.05,
+              0.0275957,
+              0.00893886
+            ],
+            "actuator": [
+              -0.10059774,
+              1.29e-06,
+              0.02587772
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              9.143e-05,
+              -0.0,
+              -0.00025862
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 700,
+          "feedback_ms": 8750,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -2,
+            1,
+            -1
+          ],
+          "moving": [
+            1,
+            1,
+            1
+          ],
+          "encoder_delta_raw": [
+            -1,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.068046,
+            -7e-06,
+            -0.197737
+          ],
+          "rise_mm": 1.0563,
+          "on_table": true,
+          "finger_normal_n": [
+            0.50401,
+            0.52799
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.14739077,
+              -0.02199633,
+              -0.03196564
+            ],
+            "resistance": [
+              -0.05,
+              0.02204429,
+              0.00893886
+            ],
+            "actuator": [
+              -0.09750435,
+              1.01e-06,
+              0.0230715
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              8.863e-05,
+              -0.0,
+              -0.00023059
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 740,
+          "feedback_ms": 8790,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -2,
+            1,
+            -1
+          ],
+          "moving": [
+            1,
+            1,
+            1
+          ],
+          "encoder_delta_raw": [
+            -1,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.071582,
+            -7e-06,
+            -0.206857
+          ],
+          "rise_mm": 1.0566,
+          "on_table": true,
+          "finger_normal_n": [
+            0.50365,
+            0.52662
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.14693093,
+              -0.02097522,
+              -0.03146621
+            ],
+            "resistance": [
+              -0.05,
+              0.02102144,
+              0.00893886
+            ],
+            "actuator": [
+              -0.09703642,
+              9.4e-07,
+              0.02257043
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              8.82e-05,
+              -0.0,
+              -0.00022558
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 1000,
+          "feedback_ms": 9050,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -1,
+            1,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -1,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.094212,
+            -7e-06,
+            -0.261646
+          ],
+          "rise_mm": 1.0581,
+          "on_table": true,
+          "finger_normal_n": [
+            0.50141,
+            0.51844
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.14453422,
+              -0.01504095,
+              -0.02861052
+            ],
+            "resistance": [
+              -0.05,
+              0.01507867,
+              0.00893886
+            ],
+            "actuator": [
+              -0.09460879,
+              4.7e-07,
+              0.01970625
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              8.6e-05,
+              -0.0,
+              -0.00019696
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 1500,
+          "feedback_ms": 9550,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -1,
+            1,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -2,
+            1,
+            -1
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.13637,
+            -7e-06,
+            -0.348937
+          ],
+          "rise_mm": 1.0599,
+          "on_table": true,
+          "finger_normal_n": [
+            0.49726,
+            0.50535
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.14096535,
+              -0.00620236,
+              -0.02437886
+            ],
+            "resistance": [
+              -0.05,
+              0.00623059,
+              0.00893886
+            ],
+            "actuator": [
+              -0.09102453,
+              -3.6e-07,
+              0.01546484
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              8.274e-05,
+              0.0,
+              -0.00015458
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 3000,
+          "feedback_ms": 11050,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -1,
+            1,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -4,
+            2,
+            -1
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.254047,
+            -5e-06,
+            -0.518778
+          ],
+          "rise_mm": 1.0624,
+          "on_table": true,
+          "finger_normal_n": [
+            0.48667,
+            0.47999
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.13173979,
+              0.00794037,
+              -0.01711293
+            ],
+            "resistance": [
+              -0.05,
+              -0.00792598,
+              0.00893886
+            ],
+            "actuator": [
+              -0.08178966,
+              -1.76e-06,
+              0.008185
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              7.435e-05,
+              0.0,
+              -8.182e-05
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 5000,
+          "feedback_ms": 13050,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -1,
+            1,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -6,
+            3,
+            -1
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.392826,
+            -2e-06,
+            -0.635412
+          ],
+          "rise_mm": 1.0638,
+          "on_table": true,
+          "finger_normal_n": [
+            0.47606,
+            0.46241
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.12114944,
+              0.01389787,
+              -0.0130371
+            ],
+            "resistance": [
+              -0.05,
+              -0.01389033,
+              0.00893886
+            ],
+            "actuator": [
+              -0.07119118,
+              -2.32e-06,
+              0.00410267
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              6.471e-05,
+              0.0,
+              -4.101e-05
+            ]
+          }
+        }
+      ]
+    },
+    "resisted": {
+      "case": "resisted",
+      "resistance_n": 0.5,
+      "slip": true,
+      "push_ms": null,
+      "push_n": 0.0,
+      "polls": 250,
+      "horizon_ms": 5000,
+      "stop_requested_ms": 8060,
+      "contact_after_injection_ms": 8040,
+      "alert_ms": 8060,
+      "first_confirmed_ms": 300,
+      "last_confirmed_since_ms": 1880,
+      "last_wheel_motion_ms": null,
+      "max_translation_mm": 6.2e-05,
+      "max_yaw_mrad": 0.001369,
+      "final_state": "STOPPED",
+      "transitions": [
+        {
+          "ms": 20,
+          "state": "STOPPING",
+          "moving": [
+            "left_shoulder_pan",
+            "left_shoulder_lift",
+            "left_elbow",
+            "left_wrist_pitch",
+            "right_shoulder_lift",
+            "right_elbow",
+            "right_wrist_pitch"
+          ],
+          "changed": []
+        },
+        {
+          "ms": 200,
+          "state": "UNCONFIRMED",
+          "moving": [],
+          "changed": []
+        },
+        {
+          "ms": 300,
+          "state": "STOPPED",
+          "moving": [],
+          "changed": []
+        },
+        {
+          "ms": 1440,
+          "state": "UNCONFIRMED",
+          "moving": [],
+          "changed": [
+            "left_shoulder_lift"
+          ]
+        },
+        {
+          "ms": 1880,
+          "state": "STOPPED",
+          "moving": [],
+          "changed": []
+        }
+      ],
+      "samples": [
+        {
+          "after_stop_ms": 200,
+          "feedback_ms": 8250,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -4e-05,
+            -1e-06,
+            -2e-06
+          ],
+          "rise_mm": 1.0947,
+          "on_table": true,
+          "finger_normal_n": [
+            0.4757,
+            0.56547
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.16278993,
+              -0.08797379,
+              -0.06404102
+            ],
+            "resistance": [
+              -0.16274794,
+              0.08824496,
+              0.06411753
+            ],
+            "actuator": [
+              -2.57e-05,
+              1.088e-05,
+              3.632e-05
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              2e-08,
+              -1e-08,
+              -3.6e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 500,
+          "feedback_ms": 8550,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -3.4e-05,
+            -4e-06,
+            -0.000116
+          ],
+          "rise_mm": 1.0913,
+          "on_table": true,
+          "finger_normal_n": [
+            0.47052,
+            0.55694
+          ],
+          "suspended": false,
+          "state": "STOPPED",
+          "wrench_n_nm": {
+            "contact": [
+              0.1536309,
+              -0.08309215,
+              -0.06052371
+            ],
+            "resistance": [
+              -0.15361969,
+              0.08308742,
+              0.06049081
+            ],
+            "actuator": [
+              -2.206e-05,
+              1.241e-05,
+              3.714e-05
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              2e-08,
+              -1e-08,
+              -3.7e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 700,
+          "feedback_ms": 8750,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -3e-05,
+            -6e-06,
+            -0.000189
+          ],
+          "rise_mm": 1.0912,
+          "on_table": true,
+          "finger_normal_n": [
+            0.47025,
+            0.55238
+          ],
+          "suspended": false,
+          "state": "STOPPED",
+          "wrench_n_nm": {
+            "contact": [
+              0.15195323,
+              -0.07871685,
+              -0.05833802
+            ],
+            "resistance": [
+              -0.15193696,
+              0.07870359,
+              0.05830262
+            ],
+            "actuator": [
+              -2.174e-05,
+              1.184e-05,
+              3.585e-05
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              2e-08,
+              -1e-08,
+              -3.6e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 740,
+          "feedback_ms": 8790,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -2.9e-05,
+            -7e-06,
+            -0.000203
+          ],
+          "rise_mm": 1.0912,
+          "on_table": true,
+          "finger_normal_n": [
+            0.47028,
+            0.55156
+          ],
+          "suspended": false,
+          "state": "STOPPED",
+          "wrench_n_nm": {
+            "contact": [
+              0.15169471,
+              -0.07785849,
+              -0.05791766
+            ],
+            "resistance": [
+              -0.15167792,
+              0.07784462,
+              0.05788219
+            ],
+            "actuator": [
+              -2.169e-05,
+              1.171e-05,
+              3.56e-05
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              2e-08,
+              -1e-08,
+              -3.6e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 1000,
+          "feedback_ms": 9050,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -2.4e-05,
+            -9e-06,
+            -0.000293
+          ],
+          "rise_mm": 1.0912,
+          "on_table": true,
+          "finger_normal_n": [
+            0.47082,
+            0.54676
+          ],
+          "suspended": false,
+          "state": "STOPPED",
+          "wrench_n_nm": {
+            "contact": [
+              0.15029215,
+              -0.07257982,
+              -0.0553473
+            ],
+            "resistance": [
+              -0.15027347,
+              0.07256485,
+              0.05531246
+            ],
+            "actuator": [
+              -2.148e-05,
+              1.094e-05,
+              3.403e-05
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              2e-08,
+              -1e-08,
+              -3.4e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 1500,
+          "feedback_ms": 9550,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -1.4e-05,
+            -1.4e-05,
+            -0.000457
+          ],
+          "rise_mm": 1.091,
+          "on_table": true,
+          "finger_normal_n": [
+            0.47249,
+            0.53973
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.14816462,
+              -0.06407434,
+              -0.05117845
+            ],
+            "resistance": [
+              -0.14814473,
+              0.06406095,
+              0.05114602
+            ],
+            "actuator": [
+              -2.118e-05,
+              9.66e-06,
+              3.146e-05
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              2e-08,
+              -1e-08,
+              -3.1e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 3000,
+          "feedback_ms": 11050,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            1.4e-05,
+            -2.5e-05,
+            -0.000887
+          ],
+          "rise_mm": 1.0903,
+          "on_table": true,
+          "finger_normal_n": [
+            0.4775,
+            0.52797
+          ],
+          "suspended": false,
+          "state": "STOPPED",
+          "wrench_n_nm": {
+            "contact": [
+              0.14234938,
+              -0.04809214,
+              -0.04291206
+            ],
+            "resistance": [
+              -0.14232927,
+              0.04808343,
+              0.04288527
+            ],
+            "actuator": [
+              -2.036e-05,
+              7.24e-06,
+              2.635e-05
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              2e-08,
+              -1e-08,
+              -2.6e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 5000,
+          "feedback_ms": 13050,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            5e-05,
+            -3.7e-05,
+            -0.001369
+          ],
+          "rise_mm": 1.0908,
+          "on_table": true,
+          "finger_normal_n": [
+            0.47686,
+            0.51371
+          ],
+          "suspended": false,
+          "state": "STOPPED",
+          "wrench_n_nm": {
+            "contact": [
+              0.13411588,
+              -0.03543576,
+              -0.0360331
+            ],
+            "resistance": [
+              -0.13409669,
+              0.03543003,
+              0.03601086
+            ],
+            "actuator": [
+              -1.918e-05,
+              5.33e-06,
+              2.211e-05
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              2e-08,
+              -0.0,
+              -2.2e-07
+            ]
+          }
+        }
+      ]
+    },
+    "nominal": {
+      "case": "nominal",
+      "resistance_n": 0.5,
+      "slip": false,
+      "push_ms": null,
+      "push_n": 0.0,
+      "polls": 250,
+      "horizon_ms": 5000,
+      "stop_requested_ms": 11000,
+      "contact_after_injection_ms": null,
+      "alert_ms": null,
+      "first_confirmed_ms": 440,
+      "last_confirmed_since_ms": 3500,
+      "last_wheel_motion_ms": null,
+      "max_translation_mm": 9.3e-05,
+      "max_yaw_mrad": 0.000229,
+      "final_state": "STOPPED",
+      "transitions": [
+        {
+          "ms": 20,
+          "state": "STOPPING",
+          "moving": [
+            "left_shoulder_lift",
+            "left_elbow",
+            "right_shoulder_lift",
+            "right_elbow"
+          ],
+          "changed": []
+        },
+        {
+          "ms": 200,
+          "state": "UNCONFIRMED",
+          "moving": [
+            "left_shoulder_lift",
+            "left_elbow",
+            "left_wrist_pitch"
+          ],
+          "changed": []
+        },
+        {
+          "ms": 440,
+          "state": "STOPPED",
+          "moving": [],
+          "changed": []
+        },
+        {
+          "ms": 1320,
+          "state": "UNCONFIRMED",
+          "moving": [],
+          "changed": [
+            "lift"
+          ]
+        },
+        {
+          "ms": 1480,
+          "state": "STOPPED",
+          "moving": [],
+          "changed": []
+        },
+        {
+          "ms": 3340,
+          "state": "UNCONFIRMED",
+          "moving": [],
+          "changed": [
+            "lift"
+          ]
+        },
+        {
+          "ms": 3500,
+          "state": "STOPPED",
+          "moving": [],
+          "changed": []
+        }
+      ],
+      "samples": [
+        {
+          "after_stop_ms": 200,
+          "feedback_ms": 11190,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -6.5e-05,
+            -3e-06,
+            1e-06
+          ],
+          "rise_mm": 6.3952,
+          "on_table": false,
+          "finger_normal_n": [
+            0.91748,
+            0.91374
+          ],
+          "suspended": true,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              -0.00078651,
+              4.214e-05,
+              0.0001423
+            ],
+            "resistance": [
+              0.01114337,
+              -0.00021954,
+              -0.00186329
+            ],
+            "actuator": [
+              -6.893e-05,
+              -1.332e-05,
+              4.65e-05
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              6e-08,
+              1e-08,
+              -4.6e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 500,
+          "feedback_ms": 11490,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -6.4e-05,
+            -2e-06,
+            -7e-06
+          ],
+          "rise_mm": 6.2246,
+          "on_table": false,
+          "finger_normal_n": [
+            0.91471,
+            0.90945
+          ],
+          "suspended": true,
+          "state": "STOPPED",
+          "wrench_n_nm": {
+            "contact": [
+              3.15e-06,
+              5.9e-07,
+              -2.4e-07
+            ],
+            "resistance": [
+              -2.483e-05,
+              -6e-08,
+              3.91e-06
+            ],
+            "actuator": [
+              1.4e-07,
+              3e-08,
+              -1e-07
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              -0.0,
+              -0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 700,
+          "feedback_ms": 11690,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -6.4e-05,
+            -2e-06,
+            -7e-06
+          ],
+          "rise_mm": 6.1267,
+          "on_table": false,
+          "finger_normal_n": [
+            0.91289,
+            0.90686
+          ],
+          "suspended": true,
+          "state": "STOPPED",
+          "wrench_n_nm": {
+            "contact": [
+              1.42e-06,
+              6.3e-07,
+              5e-08
+            ],
+            "resistance": [
+              -1.75e-06,
+              -5.9e-07,
+              2e-08
+            ],
+            "actuator": [
+              0.0,
+              0.0,
+              -0.0
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              -0.0,
+              -0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 740,
+          "feedback_ms": 11730,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -6.4e-05,
+            -2e-06,
+            -7e-06
+          ],
+          "rise_mm": 6.1069,
+          "on_table": false,
+          "finger_normal_n": [
+            0.91253,
+            0.90635
+          ],
+          "suspended": true,
+          "state": "STOPPED",
+          "wrench_n_nm": {
+            "contact": [
+              1.37e-06,
+              6.3e-07,
+              5e-08
+            ],
+            "resistance": [
+              -1.32e-06,
+              -5.9e-07,
+              -5e-08
+            ],
+            "actuator": [
+              -0.0,
+              -0.0,
+              0.0
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.0,
+              0.0,
+              -0.0
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 1000,
+          "feedback_ms": 11990,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -6.4e-05,
+            -2e-06,
+            -7e-06
+          ],
+          "rise_mm": 5.9776,
+          "on_table": false,
+          "finger_normal_n": [
+            0.91017,
+            0.90311
+          ],
+          "suspended": true,
+          "state": "STOPPED",
+          "wrench_n_nm": {
+            "contact": [
+              1.22e-06,
+              5.6e-07,
+              5e-08
+            ],
+            "resistance": [
+              -1.24e-06,
+              -5.2e-07,
+              -3e-08
+            ],
+            "actuator": [
+              -0.0,
+              -0.0,
+              0.0
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.0,
+              0.0,
+              -0.0
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 1500,
+          "feedback_ms": 12490,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -6.4e-05,
+            -2e-06,
+            -5e-06
+          ],
+          "rise_mm": 5.7119,
+          "on_table": false,
+          "finger_normal_n": [
+            0.90377,
+            0.89773
+          ],
+          "suspended": true,
+          "state": "STOPPED",
+          "wrench_n_nm": {
+            "contact": [
+              -0.0016975,
+              -0.00081169,
+              -7.95e-05
+            ],
+            "resistance": [
+              0.0019964,
+              -0.00023112,
+              -0.00037476
+            ],
+            "actuator": [
+              -1.13e-05,
+              1.43e-06,
+              6.48e-06
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              2e-08,
+              -0.0,
+              -1.5e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 3000,
+          "feedback_ms": 13990,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -6.4e-05,
+            -2e-06,
+            -7e-06
+          ],
+          "rise_mm": 4.89,
+          "on_table": false,
+          "finger_normal_n": [
+            0.88951,
+            0.88261
+          ],
+          "suspended": true,
+          "state": "STOPPED",
+          "wrench_n_nm": {
+            "contact": [
+              -0.00341324,
+              0.00103393,
+              0.00102269
+            ],
+            "resistance": [
+              0.00192526,
+              0.00063243,
+              -0.0001128
+            ],
+            "actuator": [
+              0.00024092,
+              1.964e-05,
+              -0.000187
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              -1.4e-07,
+              -2e-08,
+              1.47e-06
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 5000,
+          "feedback_ms": 15990,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -6.4e-05,
+            -2e-06,
+            -6e-06
+          ],
+          "rise_mm": 3.8429,
+          "on_table": false,
+          "finger_normal_n": [
+            0.87931,
+            0.87308
+          ],
+          "suspended": true,
+          "state": "STOPPED",
+          "wrench_n_nm": {
+            "contact": [
+              -0.00387486,
+              0.00059061,
+              0.00089968
+            ],
+            "resistance": [
+              0.00322196,
+              0.00034277,
+              -0.00045872
+            ],
+            "actuator": [
+              0.00015123,
+              1.546e-05,
+              -0.00015612
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              -8e-08,
+              -1e-08,
+              1.05e-06
+            ]
+          }
+        }
+      ]
+    },
+    "push_at_stop": {
+      "case": "push_at_stop",
+      "resistance_n": 0.5,
+      "slip": true,
+      "push_ms": 0,
+      "push_n": 0.9,
+      "polls": 250,
+      "horizon_ms": 5000,
+      "stop_requested_ms": 8060,
+      "contact_after_injection_ms": 8040,
+      "alert_ms": 8060,
+      "first_confirmed_ms": null,
+      "last_confirmed_since_ms": null,
+      "last_wheel_motion_ms": 5000,
+      "max_translation_mm": 2.102696,
+      "max_yaw_mrad": 0.001081,
+      "final_state": "UNCONFIRMED",
+      "transitions": [
+        {
+          "ms": 20,
+          "state": "STOPPING",
+          "moving": [
+            "left_shoulder_pan",
+            "left_shoulder_lift",
+            "left_elbow",
+            "left_wrist_pitch",
+            "right_shoulder_lift",
+            "right_elbow",
+            "right_wrist_pitch"
+          ],
+          "changed": []
+        },
+        {
+          "ms": 200,
+          "state": "UNCONFIRMED",
+          "moving": [
+            "wheel_0",
+            "wheel_1"
+          ],
+          "changed": []
+        }
+      ],
+      "samples": [
+        {
+          "after_stop_ms": 200,
+          "feedback_ms": 8250,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -6,
+            6,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -1,
+            1,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.097696,
+            -1e-06,
+            -2e-06
+          ],
+          "rise_mm": 1.0953,
+          "on_table": true,
+          "finger_normal_n": [
+            0.47349,
+            0.56633
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.15237659,
+              -0.09015944,
+              -0.06314058
+            ],
+            "resistance": [
+              -0.5,
+              0.09045109,
+              0.06323112
+            ],
+            "actuator": [
+              -0.55301273,
+              1.069e-05,
+              3.705e-05
+            ],
+            "external": [
+              0.9,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00050267,
+              -1e-08,
+              -3.7e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 500,
+          "feedback_ms": 8550,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -6,
+            6,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -3,
+            2,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.246751,
+            -4e-06,
+            -0.000115
+          ],
+          "rise_mm": 1.0918,
+          "on_table": true,
+          "finger_normal_n": [
+            0.46596,
+            0.55867
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.14186225,
+              -0.08999839,
+              -0.06143561
+            ],
+            "resistance": [
+              -0.5,
+              0.08999736,
+              0.06140518
+            ],
+            "actuator": [
+              -0.54208753,
+              1.342e-05,
+              3.76e-05
+            ],
+            "external": [
+              0.9,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00049279,
+              -1e-08,
+              -3.8e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 700,
+          "feedback_ms": 8750,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -6,
+            6,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -4,
+            4,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.344899,
+            -7e-06,
+            -0.000189
+          ],
+          "rise_mm": 1.0915,
+          "on_table": true,
+          "finger_normal_n": [
+            0.46395,
+            0.55441
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.13754028,
+              -0.08812745,
+              -0.0598693
+            ],
+            "resistance": [
+              -0.5,
+              0.08811572,
+              0.05983426
+            ],
+            "actuator": [
+              -0.53772253,
+              1.323e-05,
+              3.674e-05
+            ],
+            "external": [
+              0.9,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00048882,
+              -1e-08,
+              -3.7e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 740,
+          "feedback_ms": 8790,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -6,
+            6,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -5,
+            4,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.364437,
+            -7e-06,
+            -0.000204
+          ],
+          "rise_mm": 1.0915,
+          "on_table": true,
+          "finger_normal_n": [
+            0.46362,
+            0.55361
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.13673968,
+              -0.08773814,
+              -0.05955725
+            ],
+            "resistance": [
+              -0.5,
+              0.08772553,
+              0.0595219
+            ],
+            "actuator": [
+              -0.53691727,
+              1.317e-05,
+              3.656e-05
+            ],
+            "external": [
+              0.9,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00048809,
+              -1e-08,
+              -3.7e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 1000,
+          "feedback_ms": 9050,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -6,
+            6,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -6,
+            5,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.490743,
+            -1e-05,
+            -0.000297
+          ],
+          "rise_mm": 1.0913,
+          "on_table": true,
+          "finger_normal_n": [
+            0.46163,
+            0.54847
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.13176953,
+              -0.0851119,
+              -0.05752755
+            ],
+            "resistance": [
+              -0.5,
+              0.08510337,
+              0.05749392
+            ],
+            "actuator": [
+              -0.53193153,
+              1.275e-05,
+              3.525e-05
+            ],
+            "external": [
+              0.9,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00048356,
+              -1e-08,
+              -3.5e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 1500,
+          "feedback_ms": 9550,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -6,
+            6,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -9,
+            8,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.730484,
+            -1.6e-05,
+            -0.000467
+          ],
+          "rise_mm": 1.0917,
+          "on_table": true,
+          "finger_normal_n": [
+            0.45722,
+            0.53649
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.12297546,
+              -0.07854559,
+              -0.05318778
+            ],
+            "resistance": [
+              -0.5,
+              0.07853506,
+              0.05315559
+            ],
+            "actuator": [
+              -0.5231209,
+              1.179e-05,
+              3.263e-05
+            ],
+            "external": [
+              0.9,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00047555,
+              -1e-08,
+              -3.3e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 3000,
+          "feedback_ms": 11050,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -5,
+            5,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -17,
+            17,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            1.426088,
+            -3e-05,
+            -0.000894
+          ],
+          "rise_mm": 1.0929,
+          "on_table": true,
+          "finger_normal_n": [
+            0.43627,
+            0.48979
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.09718989,
+              -0.05662647,
+              -0.03974502
+            ],
+            "resistance": [
+              -0.5,
+              0.0566184,
+              0.03972082
+            ],
+            "actuator": [
+              -0.49719138,
+              8.51e-06,
+              2.438e-05
+            ],
+            "external": [
+              0.9,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00045199,
+              -1e-08,
+              -2.4e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 5000,
+          "feedback_ms": 13050,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -3,
+            3,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -25,
+            25,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            2.102696,
+            -4.2e-05,
+            -0.001065
+          ],
+          "rise_mm": 1.0815,
+          "on_table": true,
+          "finger_normal_n": [
+            0.39332,
+            0.43528
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              -0.12950469,
+              -0.03549453,
+              0.00610787
+            ],
+            "resistance": [
+              -0.5,
+              0.0350833,
+              -0.00618917
+            ],
+            "actuator": [
+              -0.27064108,
+              -4.29e-06,
+              -4.49e-06
+            ],
+            "external": [
+              0.9,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00024604,
+              -1e-08,
+              5e-08
+            ]
+          }
+        }
+      ]
+    },
+    "push_after_rest": {
+      "case": "push_after_rest",
+      "resistance_n": 0.5,
+      "slip": true,
+      "push_ms": 700,
+      "push_n": 0.9,
+      "polls": 250,
+      "horizon_ms": 5000,
+      "stop_requested_ms": 8060,
+      "contact_after_injection_ms": 8040,
+      "alert_ms": 8060,
+      "first_confirmed_ms": 300,
+      "last_confirmed_since_ms": null,
+      "last_wheel_motion_ms": 5000,
+      "max_translation_mm": 1.880402,
+      "max_yaw_mrad": 0.0012,
+      "final_state": "UNCONFIRMED",
+      "transitions": [
+        {
+          "ms": 20,
+          "state": "STOPPING",
+          "moving": [
+            "left_shoulder_pan",
+            "left_shoulder_lift",
+            "left_elbow",
+            "left_wrist_pitch",
+            "right_shoulder_lift",
+            "right_elbow",
+            "right_wrist_pitch"
+          ],
+          "changed": []
+        },
+        {
+          "ms": 200,
+          "state": "UNCONFIRMED",
+          "moving": [],
+          "changed": []
+        },
+        {
+          "ms": 300,
+          "state": "STOPPED",
+          "moving": [],
+          "changed": []
+        },
+        {
+          "ms": 740,
+          "state": "UNCONFIRMED",
+          "moving": [
+            "wheel_0",
+            "wheel_1"
+          ],
+          "changed": []
+        }
+      ],
+      "samples": [
+        {
+          "after_stop_ms": 200,
+          "feedback_ms": 8250,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -4e-05,
+            -1e-06,
+            -2e-06
+          ],
+          "rise_mm": 1.0947,
+          "on_table": true,
+          "finger_normal_n": [
+            0.4757,
+            0.56547
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.16278993,
+              -0.08797379,
+              -0.06404102
+            ],
+            "resistance": [
+              -0.16274794,
+              0.08824496,
+              0.06411753
+            ],
+            "actuator": [
+              -2.57e-05,
+              1.088e-05,
+              3.632e-05
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              2e-08,
+              -1e-08,
+              -3.6e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 500,
+          "feedback_ms": 8550,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -3.4e-05,
+            -4e-06,
+            -0.000116
+          ],
+          "rise_mm": 1.0913,
+          "on_table": true,
+          "finger_normal_n": [
+            0.47052,
+            0.55694
+          ],
+          "suspended": false,
+          "state": "STOPPED",
+          "wrench_n_nm": {
+            "contact": [
+              0.1536309,
+              -0.08309215,
+              -0.06052371
+            ],
+            "resistance": [
+              -0.15361969,
+              0.08308742,
+              0.06049081
+            ],
+            "actuator": [
+              -2.206e-05,
+              1.241e-05,
+              3.714e-05
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              2e-08,
+              -1e-08,
+              -3.7e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 700,
+          "feedback_ms": 8750,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            0,
+            0,
+            0
+          ],
+          "moving": [
+            0,
+            0,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            -3e-05,
+            -6e-06,
+            -0.000189
+          ],
+          "rise_mm": 1.0912,
+          "on_table": true,
+          "finger_normal_n": [
+            0.47025,
+            0.55238
+          ],
+          "suspended": false,
+          "state": "STOPPED",
+          "wrench_n_nm": {
+            "contact": [
+              0.15195323,
+              -0.07871685,
+              -0.05833802
+            ],
+            "resistance": [
+              -0.15193696,
+              0.07870359,
+              0.05830262
+            ],
+            "actuator": [
+              -2.174e-05,
+              1.184e-05,
+              3.585e-05
+            ],
+            "external": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              2e-08,
+              -1e-08,
+              -3.6e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 740,
+          "feedback_ms": 8790,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -5,
+            5,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            0,
+            0,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.016198,
+            -7e-06,
+            -0.000205
+          ],
+          "rise_mm": 1.0913,
+          "on_table": true,
+          "finger_normal_n": [
+            0.46969,
+            0.55245
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.14967264,
+              -0.07945754,
+              -0.05830476
+            ],
+            "resistance": [
+              -0.5,
+              0.07916192,
+              0.05824651
+            ],
+            "actuator": [
+              -0.54463301,
+              1.529e-05,
+              3.941e-05
+            ],
+            "external": [
+              0.9,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00049563,
+              -1e-08,
+              -3.9e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 1000,
+          "feedback_ms": 9050,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -6,
+            6,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -2,
+            1,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.145213,
+            -1e-05,
+            -0.000296
+          ],
+          "rise_mm": 1.0905,
+          "on_table": true,
+          "finger_normal_n": [
+            0.46718,
+            0.54981
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.14222779,
+              -0.0798422,
+              -0.05716414
+            ],
+            "resistance": [
+              -0.5,
+              0.07983833,
+              0.05713328
+            ],
+            "actuator": [
+              -0.542446,
+              1.192e-05,
+              3.502e-05
+            ],
+            "external": [
+              0.9,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00049311,
+              -1e-08,
+              -3.5e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 1500,
+          "feedback_ms": 9550,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -6,
+            6,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -5,
+            4,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            0.389295,
+            -1.5e-05,
+            -0.000466
+          ],
+          "rise_mm": 1.0911,
+          "on_table": true,
+          "finger_normal_n": [
+            0.46342,
+            0.54199
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.13187418,
+              -0.07685304,
+              -0.05400314
+            ],
+            "resistance": [
+              -0.5,
+              0.07684612,
+              0.05397166
+            ],
+            "actuator": [
+              -0.53203441,
+              1.151e-05,
+              3.309e-05
+            ],
+            "external": [
+              0.9,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00048365,
+              -1e-08,
+              -3.3e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 3000,
+          "feedback_ms": 11050,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -5,
+            5,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -13,
+            13,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            1.0993,
+            -2.9e-05,
+            -0.000908
+          ],
+          "rise_mm": 1.0924,
+          "on_table": true,
+          "finger_normal_n": [
+            0.44307,
+            0.4972
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              0.09723151,
+              -0.05725103,
+              -0.04005126
+            ],
+            "resistance": [
+              -0.5,
+              0.05724633,
+              0.04002804
+            ],
+            "actuator": [
+              -0.49723698,
+              8.56e-06,
+              2.458e-05
+            ],
+            "external": [
+              0.9,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00045203,
+              -1e-08,
+              -2.5e-07
+            ]
+          }
+        },
+        {
+          "after_stop_ms": 5000,
+          "feedback_ms": 13050,
+          "age_us_at_feedback": [
+            19400,
+            18400,
+            17400
+          ],
+          "speed_raw": [
+            -3,
+            3,
+            0
+          ],
+          "moving": [
+            1,
+            1,
+            0
+          ],
+          "encoder_delta_raw": [
+            -23,
+            22,
+            0
+          ],
+          "last_goal_raw": [
+            0,
+            0,
+            0
+          ],
+          "base_delta_mm_mrad": [
+            1.880402,
+            -4.1e-05,
+            -0.001195
+          ],
+          "rise_mm": 1.0883,
+          "on_table": true,
+          "finger_normal_n": [
+            0.40576,
+            0.44621
+          ],
+          "suspended": false,
+          "state": "UNCONFIRMED",
+          "wrench_n_nm": {
+            "contact": [
+              -0.11804332,
+              -0.03482771,
+              0.00500326
+            ],
+            "resistance": [
+              -0.5,
+              0.03482458,
+              -0.00500107
+            ],
+            "actuator": [
+              -0.28238388,
+              5.12e-06,
+              -2.77e-06
+            ],
+            "external": [
+              0.9,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s_rad_s": [
+              0.00025667,
+              -0.0,
+              3e-08
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "extended_hold": [
+    {
+      "resistance_n": 0.0,
+      "initial_impratio": 10.0,
+      "hold_impratio": 10.0,
+      "polls": 1500,
+      "horizon_ms": 30000,
+      "at_stop": {
+        "rise_mm": 8.8112,
+        "on_table": false,
+        "finger_normal_n": [
+          0.94909,
+          0.94202
+        ],
+        "suspended": true
+      },
+      "samples": [
+        {
+          "ms": 20,
+          "state": "STOPPING",
+          "rise_mm": 8.827,
+          "on_table": false,
+          "finger_normal_n": [
+            0.94854,
+            0.94179
+          ],
+          "suspended": true,
+          "lift_mm": 216.49672,
+          "rack_mm": 18.02046
+        },
+        {
+          "ms": 500,
+          "state": "STOPPED",
+          "rise_mm": 6.4984,
+          "on_table": false,
+          "finger_normal_n": [
+            0.93949,
+            0.92428
+          ],
+          "suspended": true,
+          "lift_mm": 216.49171,
+          "rack_mm": 18.02039
+        },
+        {
+          "ms": 1500,
+          "state": "STOPPED",
+          "rise_mm": 6.0273,
+          "on_table": false,
+          "finger_normal_n": [
+            0.91763,
+            0.91103
+          ],
+          "suspended": true,
+          "lift_mm": 216.48126,
+          "rack_mm": 18.02035
+        },
+        {
+          "ms": 5000,
+          "state": "STOPPED",
+          "rise_mm": 4.1759,
+          "on_table": false,
+          "finger_normal_n": [
+            0.88379,
+            0.87897
+          ],
+          "suspended": true,
+          "lift_mm": 216.44467,
+          "rack_mm": 18.02024
+        },
+        {
+          "ms": 8140,
+          "state": "STOPPED",
+          "rise_mm": 2.0955,
+          "on_table": true,
+          "finger_normal_n": [
+            0.56173,
+            0.5322
+          ],
+          "suspended": false,
+          "lift_mm": 216.41186,
+          "rack_mm": 18.01902
+        },
+        {
+          "ms": 10000,
+          "state": "UNCONFIRMED",
+          "rise_mm": 1.9173,
+          "on_table": true,
+          "finger_normal_n": [
+            0.50549,
+            0.52968
+          ],
+          "suspended": false,
+          "lift_mm": 216.3992,
+          "rack_mm": 18.01894
+        },
+        {
+          "ms": 15000,
+          "state": "UNCONFIRMED",
+          "rise_mm": 1.502,
+          "on_table": true,
+          "finger_normal_n": [
+            0.48502,
+            0.497
+          ],
+          "suspended": false,
+          "lift_mm": 216.37974,
+          "rack_mm": 18.01879
+        },
+        {
+          "ms": 20000,
+          "state": "UNCONFIRMED",
+          "rise_mm": 1.4052,
+          "on_table": true,
+          "finger_normal_n": [
+            0.48693,
+            0.4699
+          ],
+          "suspended": false,
+          "lift_mm": 216.36916,
+          "rack_mm": 18.0187
+        },
+        {
+          "ms": 25000,
+          "state": "UNCONFIRMED",
+          "rise_mm": 1.2962,
+          "on_table": true,
+          "finger_normal_n": [
+            0.47347,
+            0.45263
+          ],
+          "suspended": false,
+          "lift_mm": 216.36409,
+          "rack_mm": 18.01864
+        },
+        {
+          "ms": 30000,
+          "state": "UNCONFIRMED",
+          "rise_mm": 1.1656,
+          "on_table": true,
+          "finger_normal_n": [
+            0.46545,
+            0.44342
+          ],
+          "suspended": false,
+          "lift_mm": 216.36155,
+          "rack_mm": 18.0186
+        }
+      ],
+      "retained_through_horizon": false,
+      "first_suspension_loss_ms": 8140,
+      "first_table_contact": {
+        "ms": 8140,
+        "state": "STOPPED"
+      },
+      "final_state": "UNCONFIRMED"
+    },
+    {
+      "resistance_n": 0.0,
+      "initial_impratio": 10.0,
+      "hold_impratio": 50.0,
+      "polls": 1500,
+      "horizon_ms": 30000,
+      "at_stop": {
+        "rise_mm": 8.8112,
+        "on_table": false,
+        "finger_normal_n": [
+          0.94909,
+          0.94202
+        ],
+        "suspended": true
+      },
+      "samples": [
+        {
+          "ms": 20,
+          "state": "STOPPING",
+          "rise_mm": 8.8313,
+          "on_table": false,
+          "finger_normal_n": [
+            0.94825,
+            0.94168
+          ],
+          "suspended": true,
+          "lift_mm": 216.49672,
+          "rack_mm": 18.02046
+        },
+        {
+          "ms": 500,
+          "state": "STOPPED",
+          "rise_mm": 6.6384,
+          "on_table": false,
+          "finger_normal_n": [
+            0.96644,
+            0.93518
+          ],
+          "suspended": true,
+          "lift_mm": 216.49171,
+          "rack_mm": 18.02044
+        },
+        {
+          "ms": 1500,
+          "state": "STOPPED",
+          "rise_mm": 6.5606,
+          "on_table": false,
+          "finger_normal_n": [
+            0.94962,
+            0.92752
+          ],
+          "suspended": true,
+          "lift_mm": 216.48126,
+          "rack_mm": 18.02041
+        },
+        {
+          "ms": 5000,
+          "state": "STOPPED",
+          "rise_mm": 6.2315,
+          "on_table": false,
+          "finger_normal_n": [
+            0.92533,
+            0.91805
+          ],
+          "suspended": true,
+          "lift_mm": 216.44467,
+          "rack_mm": 18.02037
+        },
+        {
+          "ms": 10000,
+          "state": "STOPPED",
+          "rise_mm": 5.678,
+          "on_table": false,
+          "finger_normal_n": [
+            0.90989,
+            0.90218
+          ],
+          "suspended": true,
+          "lift_mm": 216.39241,
+          "rack_mm": 18.02033
+        },
+        {
+          "ms": 15000,
+          "state": "STOPPED",
+          "rise_mm": 5.1011,
+          "on_table": false,
+          "finger_normal_n": [
+            0.89871,
+            0.89123
+          ],
+          "suspended": true,
+          "lift_mm": 216.34015,
+          "rack_mm": 18.0203
+        },
+        {
+          "ms": 20000,
+          "state": "STOPPED",
+          "rise_mm": 4.5194,
+          "on_table": false,
+          "finger_normal_n": [
+            0.89939,
+            0.87058
+          ],
+          "suspended": true,
+          "lift_mm": 216.28789,
+          "rack_mm": 18.02027
+        },
+        {
+          "ms": 25000,
+          "state": "STOPPED",
+          "rise_mm": 3.9497,
+          "on_table": false,
+          "finger_normal_n": [
+            0.88482,
+            0.8785
+          ],
+          "suspended": true,
+          "lift_mm": 216.23563,
+          "rack_mm": 18.02024
+        },
+        {
+          "ms": 30000,
+          "state": "UNCONFIRMED",
+          "rise_mm": 3.3936,
+          "on_table": false,
+          "finger_normal_n": [
+            0.8796,
+            0.87347
+          ],
+          "suspended": true,
+          "lift_mm": 216.18337,
+          "rack_mm": 18.02022
+        }
+      ],
+      "retained_through_horizon": true,
+      "first_suspension_loss_ms": null,
+      "first_table_contact": null,
+      "final_state": "UNCONFIRMED"
+    },
+    {
+      "resistance_n": 0.5,
+      "initial_impratio": 10.0,
+      "hold_impratio": 10.0,
+      "polls": 1500,
+      "horizon_ms": 30000,
+      "at_stop": {
+        "rise_mm": 8.5949,
+        "on_table": false,
+        "finger_normal_n": [
+          0.91928,
+          0.91606
+        ],
+        "suspended": true
+      },
+      "samples": [
+        {
+          "ms": 20,
+          "state": "STOPPING",
+          "rise_mm": 8.6082,
+          "on_table": false,
+          "finger_normal_n": [
+            0.9191,
+            0.91592
+          ],
+          "suspended": true,
+          "lift_mm": 216.49675,
+          "rack_mm": 18.02036
+        },
+        {
+          "ms": 500,
+          "state": "STOPPED",
+          "rise_mm": 6.2246,
+          "on_table": false,
+          "finger_normal_n": [
+            0.91471,
+            0.90945
+          ],
+          "suspended": true,
+          "lift_mm": 216.49173,
+          "rack_mm": 18.02034
+        },
+        {
+          "ms": 1500,
+          "state": "STOPPED",
+          "rise_mm": 5.7119,
+          "on_table": false,
+          "finger_normal_n": [
+            0.90377,
+            0.89773
+          ],
+          "suspended": true,
+          "lift_mm": 216.48128,
+          "rack_mm": 18.02031
+        },
+        {
+          "ms": 5000,
+          "state": "STOPPED",
+          "rise_mm": 3.8429,
+          "on_table": false,
+          "finger_normal_n": [
+            0.87931,
+            0.87308
+          ],
+          "suspended": true,
+          "lift_mm": 216.4447,
+          "rack_mm": 18.02022
+        },
+        {
+          "ms": 7200,
+          "state": "STOPPED",
+          "rise_mm": 2.1866,
+          "on_table": true,
+          "finger_normal_n": [
+            0.55703,
+            0.52729
+          ],
+          "suspended": false,
+          "lift_mm": 216.4217,
+          "rack_mm": 18.01901
+        },
+        {
+          "ms": 10000,
+          "state": "STOPPED",
+          "rise_mm": 1.9829,
+          "on_table": true,
+          "finger_normal_n": [
+            0.49384,
+            0.53716
+          ],
+          "suspended": false,
+          "lift_mm": 216.40527,
+          "rack_mm": 18.01894
+        },
+        {
+          "ms": 15000,
+          "state": "STOPPED",
+          "rise_mm": 1.6974,
+          "on_table": true,
+          "finger_normal_n": [
+            0.4772,
+            0.5309
+          ],
+          "suspended": false,
+          "lift_mm": 216.38917,
+          "rack_mm": 18.0189
+        },
+        {
+          "ms": 20000,
+          "state": "STOPPED",
+          "rise_mm": 1.4997,
+          "on_table": true,
+          "finger_normal_n": [
+            0.4744,
+            0.51417
+          ],
+          "suspended": false,
+          "lift_mm": 216.37481,
+          "rack_mm": 18.01883
+        },
+        {
+          "ms": 25000,
+          "state": "UNCONFIRMED",
+          "rise_mm": 1.4328,
+          "on_table": true,
+          "finger_normal_n": [
+            0.47509,
+            0.48727
+          ],
+          "suspended": false,
+          "lift_mm": 216.36688,
+          "rack_mm": 18.01874
+        },
+        {
+          "ms": 30000,
+          "state": "STOPPED",
+          "rise_mm": 1.359,
+          "on_table": true,
+          "finger_normal_n": [
+            0.46452,
+            0.46417
+          ],
+          "suspended": false,
+          "lift_mm": 216.36314,
+          "rack_mm": 18.01866
+        }
+      ],
+      "retained_through_horizon": false,
+      "first_suspension_loss_ms": 5120,
+      "first_table_contact": {
+        "ms": 7200,
+        "state": "STOPPED"
+      },
+      "final_state": "STOPPED"
+    },
+    {
+      "resistance_n": 0.5,
+      "initial_impratio": 10.0,
+      "hold_impratio": 50.0,
+      "polls": 1500,
+      "horizon_ms": 30000,
+      "at_stop": {
+        "rise_mm": 8.5949,
+        "on_table": false,
+        "finger_normal_n": [
+          0.91928,
+          0.91606
+        ],
+        "suspended": true
+      },
+      "samples": [
+        {
+          "ms": 20,
+          "state": "STOPPING",
+          "rise_mm": 8.6139,
+          "on_table": false,
+          "finger_normal_n": [
+            0.91916,
+            0.91582
+          ],
+          "suspended": true,
+          "lift_mm": 216.49675,
+          "rack_mm": 18.02036
+        },
+        {
+          "ms": 500,
+          "state": "STOPPED",
+          "rise_mm": 6.4131,
+          "on_table": false,
+          "finger_normal_n": [
+            0.91838,
+            0.91484
+          ],
+          "suspended": true,
+          "lift_mm": 216.49173,
+          "rack_mm": 18.02036
+        },
+        {
+          "ms": 1500,
+          "state": "STOPPED",
+          "rise_mm": 6.3091,
+          "on_table": false,
+          "finger_normal_n": [
+            0.91656,
+            0.91212
+          ],
+          "suspended": true,
+          "lift_mm": 216.48128,
+          "rack_mm": 18.02035
+        },
+        {
+          "ms": 5000,
+          "state": "STOPPED",
+          "rise_mm": 5.9357,
+          "on_table": false,
+          "finger_normal_n": [
+            0.91014,
+            0.90308
+          ],
+          "suspended": true,
+          "lift_mm": 216.4447,
+          "rack_mm": 18.02033
+        },
+        {
+          "ms": 10000,
+          "state": "STOPPED",
+          "rise_mm": 5.3526,
+          "on_table": false,
+          "finger_normal_n": [
+            0.91053,
+            0.87882
+          ],
+          "suspended": true,
+          "lift_mm": 216.39244,
+          "rack_mm": 18.02029
+        },
+        {
+          "ms": 15000,
+          "state": "STOPPED",
+          "rise_mm": 4.7604,
+          "on_table": false,
+          "finger_normal_n": [
+            0.88931,
+            0.88433
+          ],
+          "suspended": true,
+          "lift_mm": 216.34018,
+          "rack_mm": 18.02026
+        },
+        {
+          "ms": 20000,
+          "state": "STOPPED",
+          "rise_mm": 4.1813,
+          "on_table": false,
+          "finger_normal_n": [
+            0.88425,
+            0.87789
+          ],
+          "suspended": true,
+          "lift_mm": 216.28791,
+          "rack_mm": 18.02024
+        },
+        {
+          "ms": 25000,
+          "state": "STOPPED",
+          "rise_mm": 3.621,
+          "on_table": false,
+          "finger_normal_n": [
+            0.8799,
+            0.87294
+          ],
+          "suspended": true,
+          "lift_mm": 216.23565,
+          "rack_mm": 18.02022
+        },
+        {
+          "ms": 30000,
+          "state": "UNCONFIRMED",
+          "rise_mm": 2.7709,
+          "on_table": false,
+          "finger_normal_n": [
+            0.62489,
+            0.57335
+          ],
+          "suspended": true,
+          "lift_mm": 216.18339,
+          "rack_mm": 18.01922
+        }
+      ],
+      "retained_through_horizon": true,
+      "first_suspension_loss_ms": null,
+      "first_table_contact": null,
+      "final_state": "UNCONFIRMED"
+    }
+  ],
+  "resisted_drive": {
+    "seed": 24,
+    "stress": true,
+    "base_resistance_n": 0.5,
+    "trajectories": [
+      {
+        "requested": [
+          0.016,
+          0.0,
+          0.0
+        ],
+        "conditioned": [
+          0.016,
+          0.0,
+          0.0
+        ],
+        "positive": [
+          0.01557439170464034,
+          -0.00013960357947110004,
+          0.0
+        ],
+        "negative": [
+          -0.01557439170464034,
+          0.00013960357947110004,
+          0.0
+        ],
+        "peak_raw": 191,
+        "max_step_raw": 8,
+        "cycles": 235,
+        "stop_confirm_ms": 200,
+        "state": "STOPPED"
+      },
+      {
+        "requested": [
+          0.02,
+          -0.01,
+          0.025
+        ],
+        "conditioned": [
+          0.01095757611689098,
+          -0.00547878805844549,
+          0.013696970146113726
+        ],
+        "positive": [
+          0.010508527736195497,
+          -0.005002461597714418,
+          0.012677359865086715
+        ],
+        "negative": [
+          -0.010508527736195497,
+          0.005002461597714418,
+          -0.012677359865086715
+        ],
+        "peak_raw": 200,
+        "max_step_raw": 8,
+        "cycles": 235,
+        "stop_confirm_ms": 200,
+        "state": "STOPPED"
+      },
+      {
+        "requested": [
+          0.0,
+          0.013,
+          0.09
+        ],
+        "conditioned": [
+          0.0,
+          0.006794636176150342,
+          0.047039788911810064
+        ],
+        "positive": [
+          0.0003440345993661786,
+          0.0063074515797268745,
+          0.04611397951972874
+        ],
+        "negative": [
+          -0.00023863987289368262,
+          -0.006312408518418239,
+          -0.0460814394132128
+        ],
+        "peak_raw": 200,
+        "max_step_raw": 8,
+        "cycles": 235,
+        "stop_confirm_ms": 200,
+        "state": "STOPPED"
+      }
+    ],
+    "stops": {
+      "operator": {
+        "state": "STOPPED",
+        "reason": "operator",
+        "stop_request_ms": 0,
+        "first_zero_output_poll_ms": 20,
+        "stop_confirm_ms": 300,
+        "displacement_mm": 0.6405939194852343,
+        "arm_delta_rad": null
+      },
+      "silence": {
+        "state": "STOPPED",
+        "reason": "policy_timeout",
+        "stop_request_ms": 180,
+        "first_zero_output_poll_ms": 200,
+        "stop_confirm_ms": 300,
+        "displacement_mm": 3.068834775403431,
+        "arm_delta_rad": null
+      },
+      "telemetry_loss": {
+        "state": "FAULT",
+        "reason": "telemetry response timeout",
+        "stop_request_ms": 20,
+        "first_zero_output_poll_ms": 40,
+        "stop_confirm_ms": null,
+        "displacement_mm": 0.9435163015929007,
+        "arm_delta_rad": null
+      },
+      "arm_only": {
+        "state": "STOPPED",
+        "reason": "operator",
+        "stop_request_ms": 800,
+        "first_zero_output_poll_ms": 560,
+        "stop_confirm_ms": 300,
+        "displacement_mm": 4.964362904907979,
+        "arm_delta_rad": 0.085903
+      }
+    }
+  },
+  "pick_matrix": [
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.52,
+      "min_carry_fin_n": 1.52489,
+      "peak_rise_mm": 56.965,
+      "horizontal_mm": 56.814,
+      "shift_mm": [
+        4.106,
+        56.666,
+        0.0
+      ],
+      "edge_margin_mm": 10.729,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        2,
+        0
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.72,
+      "min_carry_fin_n": 1.60617,
+      "peak_rise_mm": 56.997,
+      "horizontal_mm": 56.984,
+      "shift_mm": [
+        3.923,
+        56.849,
+        0.0
+      ],
+      "edge_margin_mm": 13.209,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        -2,
+        0
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.297,
+      "min_carry_fin_n": 0.75287,
+      "peak_rise_mm": 56.915,
+      "horizontal_mm": 57.314,
+      "shift_mm": [
+        2.296,
+        57.268,
+        0.0
+      ],
+      "edge_margin_mm": 6.266,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        0,
+        2
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.523,
+      "min_carry_fin_n": 1.63456,
+      "peak_rise_mm": 56.964,
+      "horizontal_mm": 58.125,
+      "shift_mm": [
+        3.742,
+        58.004,
+        0.0
+      ],
+      "edge_margin_mm": 13.06,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        0,
+        -2
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.539,
+      "min_carry_fin_n": 1.52956,
+      "peak_rise_mm": 56.97,
+      "horizontal_mm": 57.836,
+      "shift_mm": [
+        4.268,
+        57.679,
+        0.0
+      ],
+      "edge_margin_mm": 10.854,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        1.4,
+        1.4
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.628,
+      "min_carry_fin_n": 1.79409,
+      "peak_rise_mm": 56.992,
+      "horizontal_mm": 57.719,
+      "shift_mm": [
+        4.682,
+        57.529,
+        0.0
+      ],
+      "edge_margin_mm": 14.327,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        1.4,
+        -1.4
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.697,
+      "min_carry_fin_n": 1.58918,
+      "peak_rise_mm": 57.012,
+      "horizontal_mm": 57.543,
+      "shift_mm": [
+        3.896,
+        57.411,
+        0.0
+      ],
+      "edge_margin_mm": 12.413,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        -1.4,
+        1.4
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.419,
+      "min_carry_fin_n": 1.54635,
+      "peak_rise_mm": 56.94,
+      "horizontal_mm": 56.992,
+      "shift_mm": [
+        3.813,
+        56.864,
+        0.0
+      ],
+      "edge_margin_mm": 10.52,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        -1.4,
+        -1.4
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.266,
+      "min_carry_fin_n": 0.91812,
+      "peak_rise_mm": 56.948,
+      "horizontal_mm": 58.078,
+      "shift_mm": [
+        2.434,
+        58.027,
+        0.0
+      ],
+      "edge_margin_mm": 6.977,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "outward",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.11965,
+        -0.75932,
+        -0.699495,
+        0.099709,
+        -0.130388,
+        -0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.52,
+      "min_carry_fin_n": 1.52489,
+      "peak_rise_mm": 56.965,
+      "horizontal_mm": 56.814,
+      "shift_mm": [
+        4.106,
+        56.666,
+        0.0
+      ],
+      "edge_margin_mm": 10.729,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "outward",
+      "offset_mm": [
+        2,
+        0
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.11965,
+        -0.75932,
+        -0.699495,
+        0.099709,
+        -0.130388,
+        -0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.72,
+      "min_carry_fin_n": 1.60617,
+      "peak_rise_mm": 56.997,
+      "horizontal_mm": 56.984,
+      "shift_mm": [
+        3.923,
+        56.849,
+        0.0
+      ],
+      "edge_margin_mm": 13.209,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "outward",
+      "offset_mm": [
+        -2,
+        0
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.11965,
+        -0.75932,
+        -0.699495,
+        0.099709,
+        -0.130388,
+        -0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.297,
+      "min_carry_fin_n": 0.75287,
+      "peak_rise_mm": 56.915,
+      "horizontal_mm": 57.314,
+      "shift_mm": [
+        2.296,
+        57.268,
+        0.0
+      ],
+      "edge_margin_mm": 6.266,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "outward",
+      "offset_mm": [
+        0,
+        2
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.11965,
+        -0.75932,
+        -0.699495,
+        0.099709,
+        -0.130388,
+        -0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.523,
+      "min_carry_fin_n": 1.63456,
+      "peak_rise_mm": 56.964,
+      "horizontal_mm": 58.125,
+      "shift_mm": [
+        3.742,
+        58.004,
+        0.0
+      ],
+      "edge_margin_mm": 13.06,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "outward",
+      "offset_mm": [
+        0,
+        -2
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.11965,
+        -0.75932,
+        -0.699495,
+        0.099709,
+        -0.130388,
+        -0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.539,
+      "min_carry_fin_n": 1.52956,
+      "peak_rise_mm": 56.97,
+      "horizontal_mm": 57.836,
+      "shift_mm": [
+        4.268,
+        57.679,
+        0.0
+      ],
+      "edge_margin_mm": 10.854,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "outward",
+      "offset_mm": [
+        1.4,
+        1.4
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.11965,
+        -0.75932,
+        -0.699495,
+        0.099709,
+        -0.130388,
+        -0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.628,
+      "min_carry_fin_n": 1.79409,
+      "peak_rise_mm": 56.992,
+      "horizontal_mm": 57.719,
+      "shift_mm": [
+        4.682,
+        57.529,
+        0.0
+      ],
+      "edge_margin_mm": 14.327,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "outward",
+      "offset_mm": [
+        1.4,
+        -1.4
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.11965,
+        -0.75932,
+        -0.699495,
+        0.099709,
+        -0.130388,
+        -0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.697,
+      "min_carry_fin_n": 1.58918,
+      "peak_rise_mm": 57.012,
+      "horizontal_mm": 57.543,
+      "shift_mm": [
+        3.896,
+        57.411,
+        0.0
+      ],
+      "edge_margin_mm": 12.413,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "outward",
+      "offset_mm": [
+        -1.4,
+        1.4
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.11965,
+        -0.75932,
+        -0.699495,
+        0.099709,
+        -0.130388,
+        -0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.419,
+      "min_carry_fin_n": 1.54635,
+      "peak_rise_mm": 56.94,
+      "horizontal_mm": 56.992,
+      "shift_mm": [
+        3.813,
+        56.864,
+        0.0
+      ],
+      "edge_margin_mm": 10.52,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "outward",
+      "offset_mm": [
+        -1.4,
+        -1.4
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.11965,
+        -0.75932,
+        -0.699495,
+        0.099709,
+        -0.130388,
+        -0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.266,
+      "min_carry_fin_n": 0.91812,
+      "peak_rise_mm": 56.948,
+      "horizontal_mm": 58.078,
+      "shift_mm": [
+        2.434,
+        58.027,
+        0.0
+      ],
+      "edge_margin_mm": 6.977,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "inward",
+      "offset_mm": [
+        0,
+        0
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        -0.11965,
+        -0.929592,
+        -0.82068,
+        -0.099709,
+        -0.11965,
+        0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.52,
+      "min_carry_fin_n": 1.52489,
+      "peak_rise_mm": 56.965,
+      "horizontal_mm": 56.814,
+      "shift_mm": [
+        4.106,
+        56.666,
+        0.0
+      ],
+      "edge_margin_mm": 10.729,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "inward",
+      "offset_mm": [
+        2,
+        0
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        -0.11965,
+        -0.929592,
+        -0.82068,
+        -0.099709,
+        -0.11965,
+        0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.72,
+      "min_carry_fin_n": 1.60617,
+      "peak_rise_mm": 56.997,
+      "horizontal_mm": 56.984,
+      "shift_mm": [
+        3.923,
+        56.849,
+        0.0
+      ],
+      "edge_margin_mm": 13.209,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "inward",
+      "offset_mm": [
+        -2,
+        0
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        -0.11965,
+        -0.929592,
+        -0.82068,
+        -0.099709,
+        -0.11965,
+        0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.297,
+      "min_carry_fin_n": 0.75287,
+      "peak_rise_mm": 56.915,
+      "horizontal_mm": 57.314,
+      "shift_mm": [
+        2.296,
+        57.268,
+        0.0
+      ],
+      "edge_margin_mm": 6.266,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "inward",
+      "offset_mm": [
+        0,
+        2
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        -0.11965,
+        -0.929592,
+        -0.82068,
+        -0.099709,
+        -0.11965,
+        0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.523,
+      "min_carry_fin_n": 1.63456,
+      "peak_rise_mm": 56.964,
+      "horizontal_mm": 58.125,
+      "shift_mm": [
+        3.742,
+        58.004,
+        0.0
+      ],
+      "edge_margin_mm": 13.06,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "inward",
+      "offset_mm": [
+        0,
+        -2
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        -0.11965,
+        -0.929592,
+        -0.82068,
+        -0.099709,
+        -0.11965,
+        0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.539,
+      "min_carry_fin_n": 1.52956,
+      "peak_rise_mm": 56.97,
+      "horizontal_mm": 57.836,
+      "shift_mm": [
+        4.268,
+        57.679,
+        0.0
+      ],
+      "edge_margin_mm": 10.854,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "inward",
+      "offset_mm": [
+        1.4,
+        1.4
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        -0.11965,
+        -0.929592,
+        -0.82068,
+        -0.099709,
+        -0.11965,
+        0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.628,
+      "min_carry_fin_n": 1.79409,
+      "peak_rise_mm": 56.992,
+      "horizontal_mm": 57.719,
+      "shift_mm": [
+        4.682,
+        57.529,
+        0.0
+      ],
+      "edge_margin_mm": 14.327,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "inward",
+      "offset_mm": [
+        1.4,
+        -1.4
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        -0.11965,
+        -0.929592,
+        -0.82068,
+        -0.099709,
+        -0.11965,
+        0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.697,
+      "min_carry_fin_n": 1.58918,
+      "peak_rise_mm": 57.012,
+      "horizontal_mm": 57.543,
+      "shift_mm": [
+        3.896,
+        57.411,
+        0.0
+      ],
+      "edge_margin_mm": 12.413,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "inward",
+      "offset_mm": [
+        -1.4,
+        1.4
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        -0.11965,
+        -0.929592,
+        -0.82068,
+        -0.099709,
+        -0.11965,
+        0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.419,
+      "min_carry_fin_n": 1.54635,
+      "peak_rise_mm": 56.94,
+      "horizontal_mm": 56.992,
+      "shift_mm": [
+        3.813,
+        56.864,
+        0.0
+      ],
+      "edge_margin_mm": 10.52,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "inward",
+      "offset_mm": [
+        -1.4,
+        -1.4
+      ],
+      "boundary": false,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        -0.11965,
+        -0.929592,
+        -0.82068,
+        -0.099709,
+        -0.11965,
+        0.050621
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.266,
+      "min_carry_fin_n": 0.91812,
+      "peak_rise_mm": 56.948,
+      "horizontal_mm": 58.078,
+      "shift_mm": [
+        2.434,
+        58.027,
+        0.0
+      ],
+      "edge_margin_mm": 6.977,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    }
+  ],
+  "pick_boundary": [
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        5,
+        0
+      ],
+      "boundary": true,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.801,
+      "min_carry_fin_n": 1.48777,
+      "peak_rise_mm": 57.059,
+      "horizontal_mm": 59.142,
+      "shift_mm": [
+        5.745,
+        58.862,
+        0.0
+      ],
+      "edge_margin_mm": 18.807,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        -5,
+        0
+      ],
+      "boundary": true,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 53.882,
+      "min_carry_fin_n": 0.56668,
+      "peak_rise_mm": 56.76,
+      "horizontal_mm": 57.059,
+      "shift_mm": [
+        4.057,
+        56.915,
+        0.0
+      ],
+      "edge_margin_mm": 7.392,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        0,
+        5
+      ],
+      "boundary": true,
+      "success": false,
+      "reason": "bilateral_contact_gap",
+      "issues": {
+        "bilateral_contact_gap": 2
+      },
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.678,
+      "min_carry_fin_n": 1.48935,
+      "peak_rise_mm": 57.026,
+      "horizontal_mm": 54.301,
+      "shift_mm": [
+        2.023,
+        54.263,
+        0.0
+      ],
+      "edge_margin_mm": 11.09,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        0,
+        -5
+      ],
+      "boundary": true,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.663,
+      "min_carry_fin_n": 1.52792,
+      "peak_rise_mm": 56.981,
+      "horizontal_mm": 59.92,
+      "shift_mm": [
+        4.645,
+        59.74,
+        0.0
+      ],
+      "edge_margin_mm": 11.162,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        5,
+        5
+      ],
+      "boundary": true,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.875,
+      "min_carry_fin_n": 1.55268,
+      "peak_rise_mm": 57.08,
+      "horizontal_mm": 55.299,
+      "shift_mm": [
+        5.528,
+        55.022,
+        0.0
+      ],
+      "edge_margin_mm": 18.587,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        -5,
+        -5
+      ],
+      "boundary": true,
+      "success": false,
+      "reason": "bilateral_contact_gap",
+      "issues": {
+        "bilateral_contact_gap": 1
+      },
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.836,
+      "min_carry_fin_n": 0.84676,
+      "peak_rise_mm": 56.925,
+      "horizontal_mm": 60.647,
+      "shift_mm": [
+        4.331,
+        60.492,
+        0.0
+      ],
+      "edge_margin_mm": 5.368,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        5,
+        -5
+      ],
+      "boundary": true,
+      "success": true,
+      "reason": null,
+      "issues": {},
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.844,
+      "min_carry_fin_n": 1.52418,
+      "peak_rise_mm": 57.039,
+      "horizontal_mm": 63.009,
+      "shift_mm": [
+        6.315,
+        62.692,
+        0.0
+      ],
+      "edge_margin_mm": 19.405,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        -5,
+        5
+      ],
+      "boundary": true,
+      "success": false,
+      "reason": "bilateral_contact_gap",
+      "issues": {
+        "bilateral_contact_gap": 2
+      },
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": 54.258,
+      "min_carry_fin_n": 0.55896,
+      "peak_rise_mm": 56.878,
+      "horizontal_mm": 53.451,
+      "shift_mm": [
+        3.72,
+        53.321,
+        0.0
+      ],
+      "edge_margin_mm": 8.041,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        0,
+        10
+      ],
+      "boundary": true,
+      "success": false,
+      "reason": "missed_carry, still_in_gripper, missed_placement",
+      "issues": {
+        "missed_carry": 79,
+        "still_in_gripper": 9,
+        "missed_placement": 1
+      },
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": -15.0,
+      "min_carry_fin_n": 0.0,
+      "peak_rise_mm": 2.818,
+      "horizontal_mm": 43.141,
+      "shift_mm": [
+        43.139,
+        -0.406,
+        -15.0
+      ],
+      "edge_margin_mm": 37.587,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    },
+    {
+      "start_pose": "tucked",
+      "offset_mm": [
+        0,
+        -10
+      ],
+      "boundary": true,
+      "success": false,
+      "reason": "missed_carry, missed_placement",
+      "issues": {
+        "missed_carry": 79,
+        "missed_placement": 1
+      },
+      "start_rad": [
+        0.0,
+        -0.889709,
+        -0.770058,
+        0.0,
+        -0.11965,
+        0.0
+      ],
+      "mass_g": 40,
+      "lift_mm": 200,
+      "sample_ms": 20,
+      "carry_samples": 79,
+      "min_carry_rise_mm": -15.0,
+      "min_carry_fin_n": 0.0,
+      "peak_rise_mm": 2.83,
+      "horizontal_mm": 43.483,
+      "shift_mm": [
+        43.482,
+        -0.37,
+        -15.0
+      ],
+      "edge_margin_mm": 37.921,
+      "confirmation_ms": 200,
+      "state": "STOPPED"
+    }
+  ],
+  "raised_pick": {
+    "request_mm": 332,
+    "mass_g": 40,
+    "alignment_ms": 65600,
+    "reached_mm": 330.1978,
+    "lift_span_mm": 0.041,
+    "peak_rise_mm": 56.965,
+    "horizontal_mm": 98.494,
+    "re_reads": 1,
+    "contact_before_release": true,
+    "confirmation_ms": 200,
+    "state": "STOPPED"
+  },
+  "compound_faults": {
+    "controls": 2,
+    "compound_count": 9,
+    "max_cancel_ms": 30,
+    "cases": [
+      {
+        "case": "clean",
+        "host_queue_before": 4,
+        "mcu_queue_before": 1,
+        "base_m_s_before": 0.0058613302114237835,
+        "host_error": null,
+        "host_state": "STOPPED",
+        "cancellation_ms": 40,
+        "first_zero_command_ms": 45,
+        "first_failure_ms": null,
+        "mcu_state": "STOP_LATCHED",
+        "first_failure": null,
+        "re_reads": 0,
+        "stationary_verified": true,
+        "restart_result": "WRONG_STATE"
+      },
+      {
+        "case": "isolated_retry",
+        "host_queue_before": 4,
+        "mcu_queue_before": 1,
+        "base_m_s_before": 0.0058613302114237835,
+        "host_error": null,
+        "host_state": "STOPPED",
+        "cancellation_ms": 40,
+        "first_zero_command_ms": 45,
+        "first_failure_ms": null,
+        "mcu_state": "STOP_LATCHED",
+        "first_failure": null,
+        "re_reads": 1,
+        "stationary_verified": true,
+        "restart_result": "WRONG_STATE"
+      },
+      {
+        "case": "dual_uart",
+        "host_queue_before": 4,
+        "mcu_queue_before": 1,
+        "base_m_s_before": 0.0058613302114237835,
+        "host_error": "FAULT: WRONG_STATE/FEEDBACK",
+        "host_state": "FAULT",
+        "cancellation_ms": 30,
+        "first_zero_command_ms": 25,
+        "first_failure_ms": 20,
+        "mcu_state": "FAULT",
+        "first_failure": {
+          "source": "sample",
+          "tick_ms": 410,
+          "bus": 1,
+          "motor_id": 11,
+          "name": "right_elbow_roll",
+          "read_code": 3,
+          "servo_status": 0,
+          "raw": "000000000000000000000000000000",
+          "lift_fault": 0
+        },
+        "re_reads": 0,
+        "stationary_verified": false,
+        "restart_result": "WRONG_STATE"
+      },
+      {
+        "case": "checksum_and_heat",
+        "host_queue_before": 4,
+        "mcu_queue_before": 1,
+        "base_m_s_before": 0.0058613302114237835,
+        "host_error": "FAULT: WRONG_STATE/FEEDBACK",
+        "host_state": "FAULT",
+        "cancellation_ms": 30,
+        "first_zero_command_ms": 25,
+        "first_failure_ms": 20,
+        "mcu_state": "FAULT",
+        "first_failure": {
+          "source": "sample",
+          "tick_ms": 410,
+          "bus": 1,
+          "motor_id": 11,
+          "name": "right_elbow_roll",
+          "read_code": 5,
+          "servo_status": 0,
+          "raw": "000800000200784800000000000100",
+          "lift_fault": 0
+        },
+        "re_reads": 0,
+        "stationary_verified": false,
+        "restart_result": "WRONG_STATE"
+      },
+      {
+        "case": "torque_and_drop",
+        "host_queue_before": 4,
+        "mcu_queue_before": 1,
+        "base_m_s_before": 0.0058613302114237835,
+        "host_error": "FAULT: WRONG_STATE/FEEDBACK",
+        "host_state": "FAULT",
+        "cancellation_ms": 10,
+        "first_zero_command_ms": 10,
+        "first_failure_ms": 5,
+        "mcu_state": "FAULT",
+        "first_failure": {
+          "source": "configuration",
+          "tick_ms": 395,
+          "bus": 0,
+          "motor_id": 11,
+          "name": "left_elbow_roll",
+          "read_code": 0,
+          "servo_status": 0,
+          "raw": "000000000000000000000000000000",
+          "lift_fault": 0
+        },
+        "re_reads": 0,
+        "stationary_verified": false,
+        "restart_result": "WRONG_STATE"
+      },
+      {
+        "case": "retry_and_timeout",
+        "host_queue_before": 4,
+        "mcu_queue_before": 1,
+        "base_m_s_before": 0.0058613302114237835,
+        "host_error": "telemetry response timeout",
+        "host_state": "FAULT",
+        "cancellation_ms": 20,
+        "first_zero_command_ms": 25,
+        "first_failure_ms": null,
+        "mcu_state": "STOP_LATCHED",
+        "first_failure": null,
+        "re_reads": 1,
+        "stationary_verified": true,
+        "restart_result": "WRONG_STATE"
+      },
+      {
+        "case": "retry_and_delay",
+        "host_queue_before": 4,
+        "mcu_queue_before": 1,
+        "base_m_s_before": 0.0058613302114237835,
+        "host_error": "missed telemetry delivery",
+        "host_state": "FAULT",
+        "cancellation_ms": 30,
+        "first_zero_command_ms": 35,
+        "first_failure_ms": null,
+        "mcu_state": "STOP_LATCHED",
+        "first_failure": null,
+        "re_reads": 1,
+        "stationary_verified": true,
+        "restart_result": "WRONG_STATE"
+      },
+      {
+        "case": "retry_and_sensor_replay",
+        "host_queue_before": 4,
+        "mcu_queue_before": 1,
+        "base_m_s_before": 0.0058613302114237835,
+        "host_error": "invalid or reordered sensor frame",
+        "host_state": "STOPPED",
+        "cancellation_ms": 20,
+        "first_zero_command_ms": 25,
+        "first_failure_ms": null,
+        "mcu_state": "STOP_LATCHED",
+        "first_failure": null,
+        "re_reads": 1,
+        "stationary_verified": true,
+        "restart_result": "WRONG_STATE"
+      },
+      {
+        "case": "device_and_timeout",
+        "host_queue_before": 4,
+        "mcu_queue_before": 1,
+        "base_m_s_before": 0.0058613302114237835,
+        "host_error": "telemetry response timeout",
+        "host_state": "FAULT",
+        "cancellation_ms": 20,
+        "first_zero_command_ms": 25,
+        "first_failure_ms": 20,
+        "mcu_state": "FAULT",
+        "first_failure": {
+          "source": "sample",
+          "tick_ms": 410,
+          "bus": 1,
+          "motor_id": 11,
+          "name": "right_elbow_roll",
+          "read_code": 4,
+          "servo_status": 8,
+          "raw": "000000000000000000000000000000",
+          "lift_fault": 0
+        },
+        "re_reads": 0,
+        "stationary_verified": false,
+        "restart_result": "WRONG_STATE"
+      },
+      {
+        "case": "recheck_then_heat",
+        "host_queue_before": 4,
+        "mcu_queue_before": 1,
+        "base_m_s_before": 0.0058613302114237835,
+        "host_error": null,
+        "host_state": "FAULT",
+        "cancellation_ms": 30,
+        "first_zero_command_ms": 20,
+        "first_failure_ms": 50,
+        "mcu_state": "FAULT",
+        "first_failure": {
+          "source": "sample",
+          "tick_ms": 440,
+          "bus": 1,
+          "motor_id": 6,
+          "name": "right_gripper",
+          "read_code": 5,
+          "servo_status": 0,
+          "raw": "1e0b00000800784700000000000400",
+          "lift_fault": 0
+        },
+        "re_reads": 0,
+        "stationary_verified": false,
+        "restart_result": "WRONG_STATE"
+      },
+      {
+        "case": "stop_then_dual_uart",
+        "host_queue_before": 4,
+        "mcu_queue_before": 1,
+        "base_m_s_before": 0.0058613302114237835,
+        "host_error": null,
+        "host_state": "FAULT",
+        "cancellation_ms": 0,
+        "first_zero_command_ms": 5,
+        "first_failure_ms": 20,
+        "mcu_state": "FAULT",
+        "first_failure": {
+          "source": "sample",
+          "tick_ms": 410,
+          "bus": 0,
+          "motor_id": 11,
+          "name": "left_elbow_roll",
+          "read_code": 2,
+          "servo_status": 0,
+          "raw": "000000000000000000000000000000",
+          "lift_fault": 0
+        },
+        "re_reads": 0,
+        "stationary_verified": false,
+        "restart_result": "WRONG_STATE"
+      }
+    ],
+    "arm_identical": true,
+    "events": 4009
+  },
+  "mixed": {
+    "ideal": {
+      "backend": "mujoco",
+      "formats": [
+        "whole_body",
+        "left_arm",
+        "right_arm",
+        "lift",
+        "base_velocity",
+        "gripper",
+        "joint_position",
+        "joint_delta",
+        "velocity",
+        "aloha",
+        "tcp_pose",
+        "tcp_delta"
+      ],
+      "applied": 120,
+      "moving_channels": 18,
+      "counts": {
+        "ready": 1,
+        "admitted": 13,
+        "cycles": 122,
+        "switch": 11
+      },
+      "sensor_frames": {
+        "rgbd": 25,
+        "lidar": 13
+      },
+      "state": "STOPPED",
+      "stop_confirm_ms": 280,
+      "origin_ms": 150,
+      "max_motor_age_ms": 30
+    },
+    "typical": {
+      "backend": "mujoco",
+      "formats": [
+        "whole_body",
+        "left_arm",
+        "right_arm",
+        "lift",
+        "base_velocity",
+        "gripper",
+        "joint_position",
+        "joint_delta",
+        "velocity",
+        "aloha",
+        "tcp_pose",
+        "tcp_delta"
+      ],
+      "applied": 120,
+      "moving_channels": 18,
+      "counts": {
+        "ready": 1,
+        "admitted": 13,
+        "cycles": 122,
+        "switch": 11
+      },
+      "sensor_frames": {
+        "rgbd": 25,
+        "lidar": 13
+      },
+      "state": "STOPPED",
+      "stop_confirm_ms": 320,
+      "origin_ms": 230,
+      "max_motor_age_ms": 30
+    },
+    "stress": {
+      "backend": "mujoco",
+      "formats": [
+        "whole_body",
+        "left_arm",
+        "right_arm",
+        "lift",
+        "base_velocity",
+        "gripper",
+        "joint_position",
+        "joint_delta",
+        "velocity",
+        "aloha",
+        "tcp_pose",
+        "tcp_delta"
+      ],
+      "applied": 120,
+      "moving_channels": 18,
+      "counts": {
+        "ready": 1,
+        "admitted": 13,
+        "cycles": 122,
+        "switch": 11
+      },
+      "sensor_frames": {
+        "rgbd": 26,
+        "lidar": 13
+      },
+      "state": "STOPPED",
+      "stop_confirm_ms": 320,
+      "origin_ms": 290,
+      "max_motor_age_ms": 30
+    }
+  },
+  "mixed_events": 2037,
+  "arm_identical": true,
+  "soak": {
+    "backend": "registers",
+    "minutes": 60,
+    "cycles": 180000,
+    "confirmed_endpoints": 180000,
+    "receipt_flush_cycles": 2,
+    "outstanding_policy_points": 0,
+    "switches": 359,
+    "oldest_motor_ms": 30,
+    "moving_axes": 18,
+    "state": "STOPPED",
+    "counts": {
+      "ready": 1,
+      "admitted": 81000,
+      "cycles": 180002,
+      "switch": 359,
+      "hold": 2
+    }
+  }
+}

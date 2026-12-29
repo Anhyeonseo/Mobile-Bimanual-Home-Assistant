@@ -6,6 +6,15 @@ from .executor_validation import _cartesian
 from .sim_runtime import LIBRARY, create_simulator
 from .whole_body_validation import require
 from so101_arm_bridge.wire import ProtocolError
+from so101_arm_bridge.policy_executor import LEAD
+from so101_arm_bridge.policy_planning import PERIOD
+
+
+def usable_points(action, now_ms, timeout_ms, receipt_ms):
+    """Independent count of ticks whose final receipt precedes every expiry."""
+    end = action.expires_at(timeout_ms)
+    return sum(now_ms + LEAD + offset + receipt_ms < end
+               for offset in range(0, len(action.rows)*action.dt_ms, PERIOD))
 
 
 def example_action(obs, kind, profile):
@@ -93,8 +102,12 @@ def stream(backend, *, scene=None, library=None, events=None, capture=None,
         for index,kind in enumerate(kinds):
             if index:
                 obs = robot.switch_policy()
-            batch = robot.submit_action(example_action(obs,kind,profile))
-            require(len(batch)==10,f"unexpected {kind} horizon {len(batch)}")
+            action = example_action(obs,kind,profile)
+            # Sensor jitter may shorten the usable prefix. Never replay a
+            # truncated tail with a fresh ticket to reach a fixed count.
+            count = usable_points(action, obs.now_ms, 450, getattr(robot._lab,"final_receipt_ms",0))
+            batch = robot.submit_action(action)
+            require(0 < len(batch)==count,f"unexpected {kind} horizon {len(batch)} vs {count}")
             for point in batch:
                 planned[point.at] = point,kind
                 obs = robot.step()

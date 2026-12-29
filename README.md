@@ -2,6 +2,20 @@
 
 **STM32G474RE · Jetson Orin Nano 전신 제어 개발 브랜치**
 
+[STEP 6 · 전신 통합 동작과 정책 호환성](docs/STEP6_VALIDATION.md) · [수납부터 이송·복귀까지](data/g474-orin-sim/step6/transfer.mp4) · [양팔 공동 운반](data/g474-orin-sim/step6/tray/transfer.mp4) · [정책 응답과 위치 오차](data/g474-orin-sim/step6/summary.png) · [시험 기록](data/g474-orin-sim/step6/results.json). 합성 정책 시험 16건을 통과했다. 이동 이송 12건, 양팔 이송 3건을 완료했다. 별도 고장 5건은 예상한 단계에서 중단했다. 실물 구동은 비활성 상태다.
+
+[기존 지우개 작업을 새 손으로 집어 50 mm 옮기기](docs/ERASER_PICK.md) · [눕힌 지우개와 세운 지우개 비교 영상](data/g474-orin-sim/eraser/transfer.mp4) · [기본 검증](data/g474-orin-sim/eraser/results.json) · [무작위 위치 검증](data/g474-orin-sim/eraser/randomized.json). 시뮬레이션에서 이송 64건을 완료했다. 최종 수평 오차는 중앙값 1.15 mm, 최대 3.67 mm였다. 별도 고장 4건은 완료 처리하지 않고 정지를 확인했다.
+
+[D415로 손끝 수평 정렬 후 상판 접촉](docs/SURFACE_VISION.md) · [보정 전후 그림](data/g474-orin-sim/tape/surface_vision.png) · [시험별 결과](data/g474-orin-sim/tape/surface_vision.json). 시뮬레이션에서 접촉 35건을 완료했고, 관측이 불충분한 5건은 하강 전에 중단했다.
+
+[STS3215 피드백을 이용한 상판 접촉](docs/SURFACE_CONTACT.md) · [하강 거리와 접촉력](data/g474-orin-sim/tape/surface.png) · [시험별 결과](data/g474-orin-sim/tape/surface_contact.json). 정렬된 왼팔에서 상판 높이를 ±8 mm 바꾸고 접촉, 유지, 후퇴, 정지 확인을 검증했다.
+
+[기존 실물 작업 21건의 경로·손목·충돌 검증](docs/TAPE_REPLAY.md) · [6개 대표 장면](data/g474-orin-sim/tape/comparison.mp4) · [지우개 파지 40번의 동역학 비교](data/g474-orin-sim/tape/grasp-40.mp4). 접촉 미달과 낮은 마찰에서의 파지 실패를 별도로 기록했다.
+
+[작업대 이송 안정성 검증](docs/STATION_ROBUSTNESS.md) · [시작 자세 3종과 고정 경로 대조 영상](data/g474-orin-sim/station/comparison.mp4) · [측정 기록](data/g474-orin-sim/station/results.json). 정렬된 작업대에서 깊이 영상 세 장과 엔코더를 사용한다. `python3 -B tools/run/verify_robustness.py --workers 8`로 확인할 수 있다.
+
+[STEP 4 · 하중 정지, 파지·이송, 장시간 운전과 복합 고장](docs/STEP4_VALIDATION.md) · [시험별 측정값과 경고](data/g474-orin-sim/step4.json). `python3 -B tools/run/verify_parity.py --step4 --workers 8`로 재현한다. 모터 정지 확인과 물체 유지 여부를 따로 기록한다.
+
 [40g 블록 이송 시뮬레이션](data/g474-orin-sim/raised-pick.mp4) · [ParaFlex 오버슈트 비교](data/g474-orin-sim/rack-response/overshoot.png) · [통합 검증 기록](data/g474-orin-sim/parity-report.json)
 
 [실물 제어와 새 시뮬레이터 비교](docs/CONTROL_PARITY.md)에서 리프트, 바퀴, 양팔 보호, 라이다와 정지 확인의 변경 사항을 확인한다. 예제 실행은 `parity`가 기본이다. `python3 -B tools/run/verify_parity.py`로 새 설정을 검증한다. 실물 구동은 잠겨 있다.
@@ -17,6 +31,8 @@
 [STEP 1 · 18모터 피드백과 정지 검증](docs/REGISTER_FEEDBACK.md)은 `python3 -B tools/run/verify_feedback.py`로 실행한다. 패킷 경로는 검증했고, 하중 상태의 정지 확인과 실제 UART 시간 측정은 남아 있다.
 조립 전에는 `python3 -B tools/run/verify_upgrade.py`로 [SO-101 팔꿈치 롤과 TPU 95A ParaFlex 시험](docs/ELBOW_PARAFLEX.md)을 실행한다. 새 환경에서는 처음에 `--fetch`를 붙여 CAD와 손가락 모델을 준비한다.
 [BOM별 팔 길이와 캘리브레이션 재사용](docs/ELBOW_CALIBRATION.md)은 `python3 -B tools/run/check_upgrade_calibration.py`로 확인한다.
+
+[구형 고정 손끝 → ParaFlex 손끝 중점 변환본](config/robot/elbow_paraflex.fingertips.json) · [기존 양팔 13쌍과 왼팔 목표 재현 결과](data/g474-orin-sim/fingertip_replay.json). `python3 -B tools/run/convert_fingertips.py --verify`로 검증한다. 조립 전 무부하 모델 기준이다.
 Bambu Lab TPU 95A HF 손가락과 [STS3215 파지 상태 추정기](docs/GRASP_OBSERVER.md)는 `python3 -B tools/run/verify_grasp.py`로 검증한다.
 단순 강체 패드와 전신 정책 형식은 `python3 tools/run/verify_physics.py`로 [별도 검증](docs/WHOLE_BODY_PHYSICS.md)한다.
 제어기만 확인하려면 `python3 tools/run/verify_runtime.py`로 [4단계 무장치 검증](docs/WHOLE_BODY_SIL.md)을 실행한다.

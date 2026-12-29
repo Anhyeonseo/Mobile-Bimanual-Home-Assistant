@@ -1,0 +1,12 @@
+{
+  "policy_trace_sha256": "1edaee83c18c67c640fd6587f860f96e551fe12b92e0b804d0d57e2d7e9b02eb",
+  "receipts": {
+    "typical": 305,
+    "stress": 302
+  },
+  "checks": 16,
+  "equal": true,
+  "initial_lift_mm": 200,
+  "board_executed": false,
+  "mobile_mission_emulated": false
+}

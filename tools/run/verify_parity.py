@@ -28,6 +28,7 @@ def _run_python_tests():
         "safety_host", "robot_runtime", "policy_executor",
         "runtime_components", "policy_planning", "policy_worker",
         "motion_limits", "simulate_robot", "sim_collision", "motor_dynamics", "system_replay",
+        "step4_stop", "step4_pick", "step4_faults",
     )
     env = {**os.environ, "PYTHONPATH": os.pathsep.join(sys.path),
            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1", "PYTEST_ADDOPTS": ""}
@@ -106,6 +107,17 @@ def _grasp_warnings(grasps):
     return warnings
 
 
+def _compound_replay(image):
+    from tools.lib.step4_faults import compound_trials
+    from tools.lib.whole_body_validation import require
+
+    native, arm = [], []
+    result = compound_trials(events=native)
+    replay = compound_trials(library=image, events=arm)
+    require(result == replay and native and native == arm, "compound fault replays differ")
+    return dict(result, arm_identical=True, events=len(native))
+
+
 def _mixed_trials(scene, seed, image):
     """Exercise each sensor profile on PC and replay the stress stream on ARM."""
     from tools.lib.realism_trials import MODES
@@ -143,6 +155,7 @@ def _run_trials(scene, args, report):
     from tools.lib.safety_pick import raised_pick_trial
     from tools.lib.realism_trials import MODES, SEEDS
     from tools.lib.system_soak import soak
+    from tools.lib.whole_body_validation import require
     from tools.run.verify_runtime import boot_arm
 
     seeds = SEEDS[:1] if args.quick else SEEDS
@@ -150,12 +163,22 @@ def _run_trials(scene, args, report):
             for seed in (seeds[:1] if mode == "ideal" else seeds)]
     print("[2/5] 18축 장시간 운전, 리프트 상승과 유지, 베이스 정·역주행, 40 g 파지", flush=True)
     with ProcessPoolExecutor(max_workers=args.workers, mp_context=mp.get_context("spawn")) as pool:
-        soak_future = pool.submit(soak, 1 if args.quick else 30, controller="parity")
+        minutes = 1 if args.quick else (60 if args.step4 else 30)
+        soak_future = pool.submit(soak, minutes, controller="parity")
         pick = None if args.quick else pool.submit(raised_pick_trial, scene)
         racks = pool.submit(free_rack_trials, scene)
         grasps = [pool.submit(grasp_trial, scene, drop) for drop in (False, True)]
         drives = [pool.submit(base_trial, scene, seed) for seed in seeds[:3]]
         lifts = [pool.submit(lift_trial, job) for job in jobs]
+        if args.step4:
+            from tools.lib.step4_pick import pick_cases, pick_trial
+            from tools.lib.step4_stop import CASES, hold_trial, stop_trial, verify_stops
+
+            stops = [pool.submit(stop_trial, scene, name) for name in CASES]
+            holds = [] if args.quick else [pool.submit(hold_trial, scene, force, scale)
+                                           for force in (0., .5) for scale in (1, 5)]
+            resisted = pool.submit(base_trial, scene, seeds[0], base_resistance_n=.5)
+            transfers = [pool.submit(pick_trial, scene, case) for case in pick_cases(args.quick)]
         responses = [pool.submit(rack_response_trial, path, mode, name, seed=seed)
                      for path, mode, seed in jobs for name in (*SCENARIOS, "limits")]
 
@@ -164,6 +187,8 @@ def _run_trials(scene, args, report):
         image = boot_arm(parity=True)
         report["faults"], report["fault_events"] = _verify_fault_replay(image)
         report["transport_safety"] = _verify_transport(image)
+        if args.step4:
+            report["compound_faults"] = _compound_replay(image)
 
         # Collect in submission order so traces and report rows stay aligned.
         report["lift"], traces = [], []
@@ -175,6 +200,23 @@ def _run_trials(scene, args, report):
         report["drive"] = [future.result() for future in drives]
         report["grasp"] = [future.result() for future in grasps]
         report["warnings"] = _grasp_warnings(report["grasp"])
+        if args.step4:
+            report["loaded_stops"] = verify_stops([f.result() for f in stops])
+            report["extended_hold"] = [f.result() for f in holds]
+            for ordinary, sensitivity in zip(report["extended_hold"][::2], report["extended_hold"][1::2], strict=True):
+                require(ordinary["at_stop"] == sensitivity["at_stop"], "hold comparison starts differ")
+            if any(not r["retained_through_horizon"] for r in report["extended_hold"]):
+                report["warnings"].append("extended_hold_retention_loss")
+            report["resisted_drive"] = resisted.result()
+            rows = [f.result() for f in transfers]
+            report["pick_matrix"] = [r for r in rows if not r["boundary"]]
+            report["pick_boundary"] = [r for r in rows if r["boundary"]]
+            passed = sum(r["success"] for r in report["pick_boundary"])
+            if passed < len(report["pick_boundary"]):
+                report["warnings"].append("pick_boundary_incomplete")
+            print(f"  STEP 4 · 기본 이송 {len(report['pick_matrix'])}건 통과 · "
+                  f"경계 시험 {passed}/{len(report['pick_boundary'])}건 성공 · "
+                  f"복합 고장 {report['compound_faults']['compound_count']}건", flush=True)
         report["free_racks"] = racks.result()
         report["rack_response"] = verify_response([job.result() for job in responses])
         if pick is not None:
@@ -237,6 +279,8 @@ def run(args):
 
     print("제어 시험 완료 · 실물 구동 잠금 유지 · 강제 미끄럼에서 물체 상실 · 최종 상태",
           report["grasp"][1]["final_runtime"])
+    if args.step4:
+        print("STEP 4 경고", ", ".join(report["warnings"]))
     print(OUT / "report.json", OUT / "replay.html", sep="\n")
 
 
@@ -246,6 +290,8 @@ def main():
     group.add_argument("--quick",action="store_true",help="one seed per profile and 1 min register soak")
     group.add_argument("--full",action="store_true",help="also repeat previous non-parity suites")
     cli.add_argument("--fetch",action="store_true",help="download missing pinned CAD")
+    cli.add_argument("--step4", action="store_true",
+                     help="add load/force controls, pick variation, compound faults and a 60 min soak (1 min with --quick)")
     cli.add_argument("--workers",type=int,default=4)
     args = cli.parse_args()
     if not 1<=args.workers<=16:

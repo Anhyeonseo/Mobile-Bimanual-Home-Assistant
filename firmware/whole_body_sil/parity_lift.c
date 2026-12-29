@@ -8,7 +8,12 @@
 
 /* SIL-only reserve of just over nine encoder counts. Leave the commissioned
  * 2 mm outer envelope intact, including when checking a new movement. */
-enum { INITIAL_HEIGHT_UM = 200000, HOLD_DWELL_MS = 100, CURRENT_UA = 6500,
+#ifndef WB_FIXTURE_HEIGHT_UM
+#define WB_FIXTURE_HEIGHT_UM 200000
+#endif
+_Static_assert(WB_FIXTURE_HEIGHT_UM >= 0 && WB_FIXTURE_HEIGHT_UM <= 600000,
+               "invalid pre-referenced SIL fixture height");
+enum { INITIAL_HEIGHT_UM = WB_FIXTURE_HEIGHT_UM, HOLD_DWELL_MS = 100, CURRENT_UA = 6500,
        ARRIVAL_MARGIN_UM = 200 };
 /* All values are checked against the commissioned profile by the parity tests.
  * Do not reuse this adapter on a real boot without homing and drive readback. */

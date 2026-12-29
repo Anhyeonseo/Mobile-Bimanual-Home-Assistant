@@ -86,7 +86,7 @@ def _distance(predicted, observed):
                 error_m=abs(delta))
 
 
-def _evaluate_row(profile, kind, row):
+def _evaluate_row(profile, kind, row, tips):
     if kind == "camera":
         _fields(row, {"optical_xyz_m", "base_xyz_m"})
         xyz = _vector(row["optical_xyz_m"], 3)
@@ -98,6 +98,19 @@ def _evaluate_row(profile, kind, row):
             raise ValueError("raw_delta must be an integer count")
         predicted = _number(profile["lift"]["meters_per_count"]) * row["raw_delta"]
         return kind, _distance(predicted, _number(row["observed_travel_m"]))
+
+    if kind == "fingertips":
+        _fields(row, {"side", "q_rad", "lift_m", "tip_a_xyz_m", "tip_b_xyz_m",
+                      "fingertip_calibration_id"})
+        if (tips.profile != profile
+                or row["fingertip_calibration_id"] != tips.record["calibration_id"]):
+            raise ValueError("different fingertip calibration")
+        predicted = tips.midpoint_pose(row["side"], _vector(row["q_rad"], 6), _number(row["lift_m"]))
+        a, b = (np.array(_vector(row[key], 3)) for key in ("tip_a_xyz_m", "tip_b_xyz_m"))
+        result = _point(predicted[:3, 3], ((a+b)/2).tolist())
+        result["observed_tip_gap_m"] = float(np.linalg.norm(a-b))
+        result["fingertip_calibration_id"] = row["fingertip_calibration_id"]
+        return row["side"] + "_tip_midpoint", result
 
     if kind == "jaw":
         _fields(row, {"side", "unloaded_width_m", "observed_gap_m"})
@@ -150,8 +163,10 @@ def evaluate(profile, observations):
     if not isinstance(sessions, list) or not sessions:
         raise ValueError("at least one measured session is required")
 
-    kinds = ("camera", "lift", "tcp", "jaw")
-    rows = {k: [] for k in ("camera", "lift", "left_tcp", "right_tcp", "left_jaw", "right_jaw")}
+    kinds = ("camera", "lift", "tcp", "jaw", "fingertips")
+    rows = {k: [] for k in ("camera", "lift", "left_tcp", "right_tcp", "left_jaw", "right_jaw",
+                            "left_tip_midpoint", "right_tip_midpoint")}
+    tips = None
     seen = set()
     for session in sessions:
         _fields(session, {"id"}, kinds)
@@ -166,7 +181,10 @@ def evaluate(profile, observations):
                 raise ValueError(f"{name}.{kind} must be an array")
             for index, row in enumerate(measurements):
                 try:
-                    group, result = _evaluate_row(profile, kind, row)
+                    if kind == "fingertips" and tips is None:
+                        from .fingertip_calibration import load_fingertips
+                        tips = load_fingertips()
+                    group, result = _evaluate_row(profile, kind, row, tips)
                 except (ValueError, OverflowError) as exc:
                     raise ValueError(f"{name}.{kind}[{index}] — {exc}") from exc
                 rows[group].append(dict(session_id=name, index=index, **result))

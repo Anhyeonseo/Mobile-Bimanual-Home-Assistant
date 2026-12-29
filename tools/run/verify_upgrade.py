@@ -20,7 +20,7 @@ os.environ.setdefault("MUJOCO_GL","egl")
 def pack(folder):
     with ZipFile(folder/"robot_models.zip","w",compression=ZIP_DEFLATED) as z:
         for name in ("scene.xml","neutral.xml","robot.urdf","report.json",
-                     "observations.template.json","calibration_checks.json"):
+                     "observations.template.json","calibration_checks.json","fingertip_checks.json"):
             z.write(folder/name,name)
         for path in sorted((folder/"meshes").rglob("*")):
             if path.is_file():
@@ -30,6 +30,8 @@ def pack(folder):
                           ("config/robot/physics_fixture.json","physics_fixture.json"),
                           ("config/robot/g474_orin.json","g474_orin.json"),
                           ("config/robot/elbow_paraflex.calibration.json","elbow_paraflex.calibration.json"),
+                          ("config/robot/elbow_paraflex.fingertips.json","elbow_paraflex.fingertips.json"),
+                          ("data/g474-orin-sim/fingertip_anchors.json","fingertip_anchors.json"),
                           ("docs/ELBOW_CALIBRATION.md","ELBOW_CALIBRATION.md"),
                           ("docs/ELBOW_PARAFLEX.md","README.md")):
             z.write(ROOT/path,name)
@@ -51,6 +53,7 @@ def main():
     from tools.lib.elbow_check import verify_cad
     from tools.lib.upgrade_calibration import load_calibration
     from tools.lib.calibration_checks import verify_model
+    from tools.lib.fingertip_checks import verify_fingertips
     from tools.lib.calibration_observations import template
     from tools.lib.physics_scene import FIXTURE,PROFILE
     from tools.lib.physics_validation import BENCH_ONLY, save
@@ -66,12 +69,18 @@ def main():
     subprocess.run([sys.executable,"-B","-m","pytest","-p","no:cacheprovider","-q",
                     "-c","config/pytest.ini","--rootdir=.","tests/test_elbow_paraflex.py",
                     "tests/test_upgrade_calibration.py","tests/test_upgrade_ik.py",
-                    "tests/test_calibration_observations.py"],
+                    "tests/test_calibration_observations.py","tests/test_fingertip_calibration.py"],
                    env=env,cwd=ROOT,check=True)
     profile=load_profile(PROFILE)
     lib=ROOT/"build/sil/libwhole_body_sil.so"
     model,geometry=prepare_upgrade(profile,OUT)
     calibration=verify_model(model)
+    tips=verify_fingertips(model)
+    save(OUT/"fingertip_checks.json",tips)
+    calibration["fingertips"]={k:v for k,v in tips.items() if k!="samples"}
+    print(f"  PASS · 손끝 좌표 {tips['site_checks']}건, 기존 시작 위치 {tips['positions_checked']}건과 "
+          f"왼팔 목표 {tips['left_plan_goals_checked']}건 "
+          f"재현 최대 오차 {tips['max_position_error_mm']:.4f} mm (모델 기준)",flush=True)
     save(OUT/"calibration_checks.json",calibration)
     save(OUT/"observations.template.json",template(load_calibration()))
     print(f"  PASS · 카메라 투영 {calibration['camera_projection_checks']}건, "

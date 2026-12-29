@@ -4,6 +4,8 @@
 
 ## 실행
 
+일반 MuJoCo 예제는 [작업대 검증](STATION_ROBUSTNESS.md)의 구동 모형을 사용한다. `--dynamics reference`로 이전 모형을 지정할 수 있다. 아래 `verify_parity.py --step4`는 이전 조건의 회귀 시험을 유지하고, `verify_robustness.py`가 개선된 모형과 경로를 검증한다.
+
 [개발 의존성](ELBOW_PARAFLEX.md#실행)을 설치한 저장소에서 실행한다. 최초 CAD 캐시가 없을 때만 MuJoCo 명령에 `--fetch`를 붙인다. 검증에는 ARM 교차 컴파일러, Unicorn, EGL과 기존 테스트 도구도 필요하다.
 
 ```bash
@@ -11,11 +13,12 @@ python3 -B tools/run/simulate_robot.py --backend mujoco --realism stress --seed 
 python3 -B tools/run/simulate_robot.py --backend registers --seconds 3 --async-policy
 python3 -B tools/run/verify_parity.py --quick --workers 3
 python3 -B tools/run/verify_parity.py --workers 8
+python3 -B tools/run/verify_parity.py --step4 --workers 8
 python3 -B tools/run/verify_parity.py --full --workers 8
 ```
 
 - 예제 실행 명령은 기본적으로 `parity`를 선택한다. 기존 시험용 `standard`, `damped`도 명시적으로 선택할 수 있다. 라이브러리의 기존 호출은 재현성을 위해 기본값을 유지한다. 직접 사용할 때는 [create_simulator](../tools/lib/sim_runtime.py)에 `controller="parity"`를 명시한다. 전용 C 빌드가 필요하며 다른 모델과 섞으면 시작을 거부한다.
-- 빠른 검사는 조건별 첫 시드와 1분 연속 운전을 쓴다. 일반 검사는 전체 신규 시험과 30분 가상 운전을 수행한다. `--full`은 이전 단계 전체와 기존 제어기 비교 시험까지 다시 수행한다. 이전 제어기 시험은 별도의 기준선이다.
+- 빠른 검사는 조건별 첫 시드와 1분 연속 운전을 쓴다. 일반 검사는 30분 가상 운전을 수행한다. [STEP 4](STEP4_VALIDATION.md)는 `--step4`로 추가하며 60분 가상 운전, 하중 정지, 파지·이송 변동과 복합 고장을 포함한다. `--full`은 이전 단계 전체와 기존 제어기 비교 시험까지 다시 수행한다. 두 옵션은 함께 사용할 수 있다.
 - 실행하면 `output/parity/`에 측정값과 최초 오류(`report.json`), 리프트와 주행 시계열(`traces.json`), 12가지 정책 입력 리플레이(`replay.html`)가 생성된다. 이 브랜치에 [검증 기록](../data/g474-orin-sim/parity-report.json)과 [40g 블록 이송 영상](../data/g474-orin-sim/raised-pick.mp4)을 함께 보관했다. 리플레이는 무부하 혼합 동작만 보여 준다. 고장과 하중 시험은 JSON에서 별도로 확인한다.
 
 ## 비교 범위와 판단

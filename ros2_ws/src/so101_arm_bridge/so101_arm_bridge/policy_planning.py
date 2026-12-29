@@ -26,7 +26,7 @@ _EDGE_APPROACH = 5.    # 1/s near either travel limit
 _EDGE_CRAWL = .00025  # m/s
 
 
-def _rack_delta(position, distance, last_step):
+def _rack_delta(position, distance, last_step, *, incremental=False):
     """Shape each 20 ms command from its remaining travel and prior increment.
 
     A reversal starts a new ramp. An immediate hold is always allowed.
@@ -38,11 +38,22 @@ def _rack_delta(position, distance, last_step):
     # A servo count past either end can invalidate the next register sample.
     # Approach the physical limit more slowly without changing the endpoint.
     clearance = _RACK_MAX_M - position if distance > 0 else position
+    # A velocity sample is travel during one tick, not a stop at its
+    # endpoint. Applying the position approach law there cuts a 50 Hz
+    # stream to 25% of its rate. Still brake towards the physical edge.
+    braking = clearance if incremental else remaining
     speed = min(_RACK_SPEED, forward + _RACK_ACCEL * dt,
-                math.sqrt(2 * _RACK_BRAKE * remaining),
-                max(_EDGE_CRAWL, _EDGE_APPROACH * clearance),
-                max(_RACK_CRAWL, _RACK_APPROACH * remaining))
+                math.sqrt(2 * _RACK_BRAKE * braking),
+                max(_EDGE_CRAWL, _EDGE_APPROACH * clearance))
+    if not incremental:
+        speed = min(speed, max(_RACK_CRAWL, _RACK_APPROACH * remaining))
     return math.copysign(min(remaining, speed * dt), distance)
+
+
+def _rack_bounds(anchor, widths):
+    return tuple((i, max(0., min(anchor[i], width - _RACK_WINDOW_M)),
+                  min(_RACK_MAX_M, max(anchor[i], width + _RACK_WINDOW_M)))
+                 for i, width in zip(_RACK_AXES, widths, strict=True))
 
 
 def _stage_racks(checked, anchor, widths):
@@ -52,9 +63,7 @@ def _stage_racks(checked, anchor, widths):
     observation is required to advance the window on longer strokes. Never
     move an existing hold because a noisy sample shifted the window.
     """
-    bounds = tuple((i, min(anchor[i], width - _RACK_WINDOW_M),
-                    max(anchor[i], width + _RACK_WINDOW_M))
-                   for i, width in zip(_RACK_AXES, widths, strict=True))
+    bounds = _rack_bounds(anchor, widths)
     staged = []
     for row, flags in checked:
         target = list(row)
@@ -87,7 +96,8 @@ def _stage_lift(checked, initial_height, measured_height, dt, lift_only):
     return staged
 
 
-def _sample_interval(checked, anchor, previous, start, end, dt, limits, *, rack_steps=None):
+def _sample_interval(checked, anchor, previous, start, end, dt, limits, *,
+                     rack_steps=None, incremental_bounds=None):
     """Average twist over this tick and interpolate positions at its end."""
     first = start // dt
     last = (end - 1) // dt
@@ -114,10 +124,22 @@ def _sample_interval(checked, anchor, previous, start, end, dt, limits, *, rack_
         left = checked[last - 1][0] if last else anchor
         request = [a + (b - a) * fraction for a, b in zip(left, right, strict=True)]
     request[14:17] = twist
+    if incremental_bounds is not None:
+        # Recover this tick's requested travel from the decoded source
+        # positions. Unexecuted travel must not leak into a later hold or
+        # reversal, even inside one chunk or across a partial input row.
+        left = checked[first - 1][0] if first else anchor
+        alpha = (start - first * dt) / dt
+        for i, low, high in incremental_bounds:
+            prior = left[i] + alpha * (checked[first][0][i] - left[i])
+            desired = previous[i] + (request[i] - prior)
+            request[i] = min(high, max(low, desired))
+            if request[i] != desired:
+                flags.append("jaw_follow")
     if rack_steps is not None:
         for i, last_step in zip(_RACK_AXES, rack_steps, strict=True):
             delta = request[i] - previous[i]
-            step = _rack_delta(previous[i], delta, last_step)
+            step = _rack_delta(previous[i], delta, last_step, incremental=incremental_bounds is not None)
             if step != delta:
                 request[i] = previous[i] + step
                 flags.append("jaw_slew")
@@ -126,14 +148,17 @@ def _sample_interval(checked, anchor, previous, start, end, dt, limits, *, rack_
 
 
 def _resample(anchor, rows, dt, limits, *, lift_position=None, lift_only=False,
-              rack_widths=None, rack_steps=(0., 0.)):
+              rack_widths=None, rack_steps=(0., 0.), incremental_racks=False):
     """Validate all source endpoints before yielding any conditioned points.
 
     Positions interpolate between source rows. Slew limits always use the
     previous conditioned point, which may differ from the source trajectory.
     """
     checked = tuple(limits.endpoint(row) for row in rows)
-    if rack_widths is not None:
+    incremental_bounds = None
+    if rack_widths is not None and incremental_racks:
+        incremental_bounds = _rack_bounds(anchor, rack_widths)
+    elif rack_widths is not None:
         checked = _stage_racks(checked, anchor, rack_widths)
     if lift_position is not None:
         checked = _stage_lift(checked, anchor[17], lift_position, dt, lift_only)
@@ -144,7 +169,8 @@ def _resample(anchor, rows, dt, limits, *, lift_position=None, lift_only=False,
         end = min(start + PERIOD, total)
         point, corrections = _sample_interval(
             checked, anchor, previous, start, end, dt, limits,
-            rack_steps=rack_steps if rack_widths is not None else None)
+            rack_steps=rack_steps if rack_widths is not None else None,
+            incremental_bounds=incremental_bounds)
         if rack_widths is not None:
             rack_steps = tuple(point[i] - previous[i] for i in _RACK_AXES)
         previous = point

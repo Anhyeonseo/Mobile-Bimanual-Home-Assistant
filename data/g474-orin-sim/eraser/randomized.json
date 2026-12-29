@@ -1,0 +1,2065 @@
+{
+  "calibration_id": "pf-tips-ec7f9676b268055734e703a8",
+  "mujoco": "3.3.7",
+  "mode": "stationary high cabinet, D415 near, 50 Hz SIL, 1 ms free object",
+  "near_camera": {
+    "device_id_hash": "d69c11b69175f6c83d119b2da3d05a282efccdf24dea901594ec5c5dd7715a94",
+    "stream_profile_id": "rgbd-v1-a01bf6181ea85c5c259484d6161d158731cb9c003928f35d305ad1c352591f29",
+    "factory_calibration_sha256": "61ea403cf378c4d7d32d1761b66758e7ed770007718a746795724ce7b3dcd367"
+  },
+  "field_target_replay": [
+    {
+      "name": "grasp-33",
+      "exposures": 3,
+      "capture_sha256": "a75baef26f1ea1a04e36fa8cb459bbc5db623ef50f6ed7d51fe7989c8987f6b1",
+      "mode": "wide archival silhouette and tabletop only",
+      "measured_foot_m": [
+        0.38712434887142133,
+        0.004638811788619801,
+        0.7344044242580507
+      ],
+      "difference_xy_mm": 4.969303056782734,
+      "delta_z_mm": -1.9497150677746378,
+      "max_spread_mm": 0.06259350910915852
+    },
+    {
+      "name": "grasp-36",
+      "exposures": 3,
+      "capture_sha256": "546b85887cf40669db83c2d06cb04a0fc7f7a3b78c557bf1f7e698425f1e6b42",
+      "mode": "wide archival silhouette and tabletop only",
+      "measured_foot_m": [
+        0.38302469401348116,
+        0.006640206772687365,
+        0.7344765629665627
+      ],
+      "difference_xy_mm": 5.164379070711125,
+      "delta_z_mm": -2.138342393595005,
+      "max_spread_mm": 0.10417265513311949
+    },
+    {
+      "name": "grasp-37",
+      "exposures": 3,
+      "capture_sha256": "f3f21d37fcf580f29d98699736a08c2405a570ff76ba98063703b54ef846c9b2",
+      "mode": "wide archival silhouette and tabletop only",
+      "measured_foot_m": [
+        0.3904656103890566,
+        0.009194774158516397,
+        0.7341170996966702
+      ],
+      "difference_xy_mm": 6.762536512538125,
+      "delta_z_mm": -2.1041303352484775,
+      "max_spread_mm": 0.11090876437530568
+    },
+    {
+      "name": "grasp-38",
+      "exposures": 3,
+      "capture_sha256": "639f29ebef37d478de249a6ade26ca6569e8397fadeb6f521070b0fddfde0c87",
+      "mode": "wide archival silhouette and tabletop only",
+      "measured_foot_m": [
+        0.3917463468751109,
+        0.005811753050964152,
+        0.7346995416914676
+      ],
+      "difference_xy_mm": 6.477185524766118,
+      "delta_z_mm": -2.239058620038814,
+      "max_spread_mm": 0.0504632574441596
+    },
+    {
+      "name": "grasp-40",
+      "exposures": 3,
+      "capture_sha256": "a33667c37d09ede9d42855d97d426c142d8c0f8871f35bf3bc6195417029aa26",
+      "mode": "wide archival silhouette and tabletop only",
+      "measured_foot_m": [
+        0.37976834362487955,
+        0.14851010875859005,
+        0.733821068950494
+      ],
+      "difference_xy_mm": 4.756473087915228,
+      "delta_z_mm": -1.4192645651738278,
+      "max_spread_mm": 0.13446410196490094
+    }
+  ],
+  "mass_kg": 0.012,
+  "hardware_connected": false,
+  "physical_validation_passed": false,
+  "motion_authorized": false,
+  "passed": 16,
+  "trials": [
+    {
+      "name": "grasp-33",
+      "level": "stress",
+      "seed": 81330,
+      "shift_mm": [
+        0.481295443604445,
+        1.1719660321999363,
+        7.553345952608723
+      ],
+      "fault": null,
+      "friction": 1.0,
+      "reason": "complete",
+      "stopped": true,
+      "stop_ms": 200,
+      "stop_revoked": false,
+      "events_ms": {
+        "view": 0,
+        "stage": 940,
+        "inspect": 2420,
+        "clear": 3020,
+        "approach": 3780,
+        "straddle": 5080,
+        "adjust": 7160,
+        "descend": 8680,
+        "close": 9960,
+        "lift": 12280,
+        "hold": 13520,
+        "transfer": 14080,
+        "lower": 15660,
+        "open": 17260,
+        "retreat": 19600,
+        "withdraw": 21200,
+        "verify": 22760,
+        "stop": 23360
+      },
+      "unexpected": [],
+      "fits": [
+        {
+          "correlation": 0.9948,
+          "surface": 0.9957,
+          "edges": 0.9739,
+          "angle_deg": 2.279,
+          "stage": 0,
+          "stamp_ms": 2790,
+          "offset_mm": [
+            14.166,
+            70.0485,
+            14.796
+          ]
+        },
+        {
+          "correlation": 0.9625,
+          "surface": 0.8881,
+          "edges": 0.8267,
+          "angle_deg": 2.26,
+          "stage": 1,
+          "stamp_ms": 6910,
+          "offset_mm": [
+            -2.3473,
+            0.1968,
+            16.9089
+          ]
+        },
+        {
+          "correlation": 0.9669,
+          "surface": 0.8964,
+          "edges": 0.845,
+          "angle_deg": 1.871,
+          "stage": 1,
+          "stamp_ms": 8430,
+          "offset_mm": [
+            0.7066,
+            0.0737,
+            17.6191
+          ]
+        }
+      ],
+      "measured_offset_mm": [
+        [
+          11.7357,
+          70.5949,
+          14.9006
+        ],
+        [
+          -2.1802,
+          0.2054,
+          17.0279
+        ],
+        [
+          0.3912,
+          0.0226,
+          17.2943
+        ]
+      ],
+      "observed_move_mm": [
+        1.6887,
+        48.6959,
+        -0.0091
+      ],
+      "jaw_current_mean": -3.667,
+      "success": true,
+      "issues": [],
+      "final_error_mm": 1.4318,
+      "final_tilt_deg": 0.0,
+      "min_edge_mm": 98.454,
+      "delta_mm": [
+        -0.3614,
+        48.6146,
+        -0.0785
+      ],
+      "moved_before_close": false,
+      "max_rise_mm": 41.4482,
+      "supported_before_release": true,
+      "carry_min_mm": 40.2671,
+      "min_fin_n": 1.00627,
+      "unsupported_gap_mm": 0.3897,
+      "peak_tilt_deg": 1.025,
+      "hold_ms": 560,
+      "group": "random",
+      "label": "random-grasp-33-81330",
+      "target_delta_mm": [
+        0.0,
+        50.0,
+        0.0
+      ],
+      "expected": true
+    },
+    {
+      "name": "grasp-33",
+      "level": "stress",
+      "seed": 81331,
+      "shift_mm": [
+        1.0327036744350906,
+        -2.3197506614058794,
+        -2.6307857186656296
+      ],
+      "fault": null,
+      "friction": 1.0,
+      "reason": "complete",
+      "stopped": true,
+      "stop_ms": 200,
+      "stop_revoked": false,
+      "events_ms": {
+        "view": 0,
+        "stage": 980,
+        "inspect": 2480,
+        "clear": 3100,
+        "approach": 3860,
+        "straddle": 5160,
+        "adjust": 7260,
+        "descend": 8800,
+        "close": 10080,
+        "lift": 12400,
+        "hold": 13640,
+        "transfer": 14200,
+        "lower": 15780,
+        "open": 17380,
+        "retreat": 19720,
+        "withdraw": 21320,
+        "verify": 22920,
+        "stop": 23540
+      },
+      "unexpected": [],
+      "fits": [
+        {
+          "correlation": 0.9526,
+          "surface": 0.8722,
+          "edges": 0.7043,
+          "angle_deg": 1.59,
+          "stage": 0,
+          "stamp_ms": 2850,
+          "offset_mm": [
+            10.8838,
+            64.5735,
+            33.8014
+          ]
+        },
+        {
+          "correlation": 0.9351,
+          "surface": 0.8281,
+          "edges": 0.7933,
+          "angle_deg": 0.971,
+          "stage": 1,
+          "stamp_ms": 7010,
+          "offset_mm": [
+            -2.7534,
+            1.3721,
+            16.3211
+          ]
+        },
+        {
+          "correlation": 0.9533,
+          "surface": 0.8482,
+          "edges": 0.7964,
+          "angle_deg": 1.566,
+          "stage": 1,
+          "stamp_ms": 8570,
+          "offset_mm": [
+            0.8694,
+            -0.6174,
+            18.3314
+          ]
+        }
+      ],
+      "measured_offset_mm": [
+        [
+          10.8551,
+          64.5641,
+          33.5774
+        ],
+        [
+          -2.0538,
+          0.8785,
+          16.6004
+        ],
+        [
+          0.7043,
+          -0.7979,
+          18.1277
+        ]
+      ],
+      "observed_move_mm": [
+        1.7313,
+        49.7851,
+        0.001
+      ],
+      "jaw_current_mean": -3.867,
+      "success": true,
+      "issues": [],
+      "final_error_mm": 1.3605,
+      "final_tilt_deg": 0.0,
+      "min_edge_mm": 98.307,
+      "delta_mm": [
+        1.3587,
+        50.0698,
+        -0.0785
+      ],
+      "moved_before_close": false,
+      "max_rise_mm": 41.1314,
+      "supported_before_release": true,
+      "carry_min_mm": 39.7551,
+      "min_fin_n": 0.98875,
+      "unsupported_gap_mm": 0.0,
+      "peak_tilt_deg": 0.913,
+      "hold_ms": 560,
+      "group": "random",
+      "label": "random-grasp-33-81331",
+      "target_delta_mm": [
+        0.0,
+        50.0,
+        0.0
+      ],
+      "expected": true
+    },
+    {
+      "name": "grasp-34",
+      "level": "stress",
+      "seed": 81340,
+      "shift_mm": [
+        -9.890238653335741,
+        -7.437052566922098,
+        1.160938358137832
+      ],
+      "fault": null,
+      "friction": 1.0,
+      "reason": "complete",
+      "stopped": true,
+      "stop_ms": 200,
+      "stop_revoked": false,
+      "events_ms": {
+        "view": 0,
+        "stage": 960,
+        "inspect": 2440,
+        "clear": 3040,
+        "approach": 3800,
+        "straddle": 5100,
+        "adjust": 7220,
+        "descend": 8740,
+        "close": 10020,
+        "lift": 12340,
+        "hold": 13580,
+        "transfer": 14140,
+        "lower": 15720,
+        "open": 17320,
+        "retreat": 19660,
+        "withdraw": 21260,
+        "verify": 22800,
+        "stop": 23420
+      },
+      "unexpected": [],
+      "fits": [
+        {
+          "correlation": 0.9748,
+          "surface": 0.9972,
+          "edges": 0.9783,
+          "angle_deg": 2.73,
+          "stage": 0,
+          "stamp_ms": 2810,
+          "offset_mm": [
+            27.9464,
+            87.4775,
+            30.5852
+          ]
+        },
+        {
+          "correlation": 0.9575,
+          "surface": 0.8489,
+          "edges": 0.9149,
+          "angle_deg": 2.45,
+          "stage": 1,
+          "stamp_ms": 6970,
+          "offset_mm": [
+            2.0447,
+            -2.3952,
+            16.8343
+          ]
+        },
+        {
+          "correlation": 0.9588,
+          "surface": 0.8259,
+          "edges": 0.9027,
+          "angle_deg": 2.32,
+          "stage": 1,
+          "stamp_ms": 8510,
+          "offset_mm": [
+            -0.7057,
+            -0.0919,
+            16.3504
+          ]
+        }
+      ],
+      "measured_offset_mm": [
+        [
+          27.6532,
+          87.2931,
+          30.3281
+        ],
+        [
+          2.023,
+          -2.1888,
+          16.8064
+        ],
+        [
+          -0.6619,
+          -0.0635,
+          16.3168
+        ]
+      ],
+      "observed_move_mm": [
+        -1.7684,
+        49.0844,
+        -0.008
+      ],
+      "jaw_current_mean": -4.032,
+      "success": true,
+      "issues": [],
+      "final_error_mm": 2.3833,
+      "final_tilt_deg": 0.0,
+      "min_edge_mm": 86.179,
+      "delta_mm": [
+        -2.2992,
+        49.3724,
+        -0.0785
+      ],
+      "moved_before_close": false,
+      "max_rise_mm": 41.084,
+      "supported_before_release": true,
+      "carry_min_mm": 39.703,
+      "min_fin_n": 0.97966,
+      "unsupported_gap_mm": 0.0,
+      "peak_tilt_deg": 1.293,
+      "hold_ms": 560,
+      "group": "random",
+      "label": "random-grasp-34-81340",
+      "target_delta_mm": [
+        0.0,
+        50.0,
+        0.0
+      ],
+      "expected": true
+    },
+    {
+      "name": "grasp-34",
+      "level": "stress",
+      "seed": 81341,
+      "shift_mm": [
+        -0.07778272665301245,
+        8.503495353757216,
+        -2.664724780910122
+      ],
+      "fault": null,
+      "friction": 1.0,
+      "reason": "complete",
+      "stopped": true,
+      "stop_ms": 200,
+      "stop_revoked": false,
+      "events_ms": {
+        "view": 0,
+        "stage": 960,
+        "inspect": 2440,
+        "clear": 3020,
+        "approach": 3780,
+        "straddle": 5080,
+        "descend": 7140,
+        "close": 8420,
+        "lift": 10740,
+        "hold": 11980,
+        "transfer": 12540,
+        "lower": 14120,
+        "open": 15720,
+        "retreat": 18060,
+        "withdraw": 19660,
+        "verify": 21220,
+        "stop": 21840
+      },
+      "unexpected": [],
+      "fits": [
+        {
+          "correlation": 0.9794,
+          "surface": 0.9943,
+          "edges": 0.9565,
+          "angle_deg": 2.01,
+          "stage": 0,
+          "stamp_ms": 2810,
+          "offset_mm": [
+            11.6711,
+            60.6353,
+            25.6019
+          ]
+        },
+        {
+          "correlation": 0.975,
+          "surface": 0.9886,
+          "edges": 0.9574,
+          "angle_deg": 1.799,
+          "stage": 1,
+          "stamp_ms": 6910,
+          "offset_mm": [
+            -0.8841,
+            0.612,
+            17.8705
+          ]
+        }
+      ],
+      "measured_offset_mm": [
+        [
+          11.0453,
+          60.7517,
+          25.5701
+        ],
+        [
+          -0.839,
+          0.4701,
+          17.7532
+        ]
+      ],
+      "observed_move_mm": [
+        0.0266,
+        49.5111,
+        0.0049
+      ],
+      "jaw_current_mean": -3.892,
+      "success": true,
+      "issues": [],
+      "final_error_mm": 0.9475,
+      "final_tilt_deg": 0.0,
+      "min_edge_mm": 97.374,
+      "delta_mm": [
+        -0.9143,
+        49.7515,
+        -0.0785
+      ],
+      "moved_before_close": false,
+      "max_rise_mm": 41.2233,
+      "supported_before_release": true,
+      "carry_min_mm": 39.8515,
+      "min_fin_n": 0.95987,
+      "unsupported_gap_mm": 0.0,
+      "peak_tilt_deg": 1.191,
+      "hold_ms": 560,
+      "group": "random",
+      "label": "random-grasp-34-81341",
+      "target_delta_mm": [
+        0.0,
+        50.0,
+        0.0
+      ],
+      "expected": true
+    },
+    {
+      "name": "grasp-35",
+      "level": "stress",
+      "seed": 81350,
+      "shift_mm": [
+        -6.5631662704270965,
+        0.913730110548542,
+        6.580736507060232
+      ],
+      "fault": null,
+      "friction": 1.0,
+      "reason": "complete",
+      "stopped": true,
+      "stop_ms": 200,
+      "stop_revoked": false,
+      "events_ms": {
+        "view": 0,
+        "stage": 960,
+        "inspect": 2460,
+        "clear": 3060,
+        "approach": 3820,
+        "straddle": 5120,
+        "descend": 7180,
+        "close": 8460,
+        "lift": 10780,
+        "hold": 12020,
+        "transfer": 12580,
+        "lower": 14160,
+        "open": 15760,
+        "retreat": 18100,
+        "withdraw": 19700,
+        "verify": 21240,
+        "stop": 21840
+      },
+      "unexpected": [],
+      "fits": [
+        {
+          "correlation": 0.9943,
+          "surface": 0.992,
+          "edges": 0.9304,
+          "angle_deg": 2.041,
+          "stage": 0,
+          "stamp_ms": 2830,
+          "offset_mm": [
+            24.4868,
+            69.9187,
+            23.5049
+          ]
+        },
+        {
+          "correlation": 0.9606,
+          "surface": 0.8176,
+          "edges": 0.8176,
+          "angle_deg": 2.108,
+          "stage": 1,
+          "stamp_ms": 6950,
+          "offset_mm": [
+            -0.2184,
+            -0.8939,
+            16.8168
+          ]
+        }
+      ],
+      "measured_offset_mm": [
+        [
+          24.7164,
+          69.688,
+          23.5141
+        ],
+        [
+          -0.2071,
+          -0.7687,
+          16.787
+        ]
+      ],
+      "observed_move_mm": [
+        -0.1398,
+        48.7338,
+        0.0093
+      ],
+      "jaw_current_mean": -3.964,
+      "success": true,
+      "issues": [],
+      "final_error_mm": 1.1247,
+      "final_tilt_deg": 0.0,
+      "min_edge_mm": 91.246,
+      "delta_mm": [
+        -0.4196,
+        48.9565,
+        -0.0785
+      ],
+      "moved_before_close": false,
+      "max_rise_mm": 41.9914,
+      "supported_before_release": true,
+      "carry_min_mm": 40.3593,
+      "min_fin_n": 1.00633,
+      "unsupported_gap_mm": 0.1242,
+      "peak_tilt_deg": 0.579,
+      "hold_ms": 560,
+      "group": "random",
+      "label": "random-grasp-35-81350",
+      "target_delta_mm": [
+        0.0,
+        50.0,
+        0.0
+      ],
+      "expected": true
+    },
+    {
+      "name": "grasp-35",
+      "level": "stress",
+      "seed": 81351,
+      "shift_mm": [
+        -0.9279516261541154,
+        -3.722439414267839,
+        4.984324038731254
+      ],
+      "fault": null,
+      "friction": 1.0,
+      "reason": "complete",
+      "stopped": true,
+      "stop_ms": 200,
+      "stop_revoked": false,
+      "events_ms": {
+        "view": 0,
+        "stage": 980,
+        "inspect": 2460,
+        "clear": 3080,
+        "approach": 3840,
+        "straddle": 5280,
+        "adjust": 7360,
+        "descend": 8880,
+        "close": 10220,
+        "lift": 12540,
+        "hold": 13780,
+        "transfer": 14340,
+        "lower": 15920,
+        "open": 17520,
+        "retreat": 19860,
+        "withdraw": 21460,
+        "verify": 23000,
+        "stop": 23620
+      },
+      "unexpected": [],
+      "fits": [
+        {
+          "correlation": 0.9839,
+          "surface": 0.9954,
+          "edges": 0.9304,
+          "angle_deg": 1.744,
+          "stage": 0,
+          "stamp_ms": 2830,
+          "offset_mm": [
+            8.967,
+            77.1337,
+            15.6327
+          ]
+        },
+        {
+          "correlation": 0.9797,
+          "surface": 0.9976,
+          "edges": 0.9726,
+          "angle_deg": 1.349,
+          "stage": 1,
+          "stamp_ms": 7110,
+          "offset_mm": [
+            1.5267,
+            1.3367,
+            17.0048
+          ]
+        },
+        {
+          "correlation": 0.9795,
+          "surface": 0.9982,
+          "edges": 0.9514,
+          "angle_deg": 1.569,
+          "stage": 1,
+          "stamp_ms": 8630,
+          "offset_mm": [
+            0.6079,
+            0.1378,
+            17.3227
+          ]
+        }
+      ],
+      "measured_offset_mm": [
+        [
+          9.163,
+          77.0049,
+          15.5894
+        ],
+        [
+          1.5571,
+          1.1212,
+          16.9211
+        ],
+        [
+          1.0796,
+          0.3615,
+          17.6436
+        ]
+      ],
+      "observed_move_mm": [
+        -0.6095,
+        49.8762,
+        -0.004
+      ],
+      "jaw_current_mean": -4.221,
+      "success": true,
+      "issues": [],
+      "final_error_mm": 0.7977,
+      "final_tilt_deg": 0.0,
+      "min_edge_mm": 96.593,
+      "delta_mm": [
+        -0.7873,
+        50.1279,
+        -0.0785
+      ],
+      "moved_before_close": false,
+      "max_rise_mm": 41.4418,
+      "supported_before_release": true,
+      "carry_min_mm": 39.8195,
+      "min_fin_n": 0.99995,
+      "unsupported_gap_mm": 0.1551,
+      "peak_tilt_deg": 1.581,
+      "hold_ms": 560,
+      "group": "random",
+      "label": "random-grasp-35-81351",
+      "target_delta_mm": [
+        0.0,
+        50.0,
+        0.0
+      ],
+      "expected": true
+    },
+    {
+      "name": "grasp-36",
+      "level": "stress",
+      "seed": 81360,
+      "shift_mm": [
+        7.368627897133251,
+        -2.422050119756136,
+        -5.803645160269356
+      ],
+      "fault": null,
+      "friction": 1.0,
+      "reason": "complete",
+      "stopped": true,
+      "stop_ms": 200,
+      "stop_revoked": false,
+      "events_ms": {
+        "view": 0,
+        "stage": 960,
+        "inspect": 2440,
+        "clear": 3060,
+        "approach": 3820,
+        "straddle": 5120,
+        "adjust": 7200,
+        "descend": 8740,
+        "close": 10020,
+        "lift": 12360,
+        "hold": 13600,
+        "transfer": 14160,
+        "lower": 15740,
+        "open": 17340,
+        "retreat": 19700,
+        "withdraw": 21300,
+        "verify": 22900,
+        "stop": 23500
+      },
+      "unexpected": [],
+      "fits": [
+        {
+          "correlation": 0.9681,
+          "surface": 0.8884,
+          "edges": 0.7733,
+          "angle_deg": 2.539,
+          "stage": 0,
+          "stamp_ms": 2810,
+          "offset_mm": [
+            10.3583,
+            70.2244,
+            41.2063
+          ]
+        },
+        {
+          "correlation": 0.9846,
+          "surface": 0.9979,
+          "edges": 0.9906,
+          "angle_deg": 2.226,
+          "stage": 1,
+          "stamp_ms": 6970,
+          "offset_mm": [
+            1.4367,
+            -1.7254,
+            16.8843
+          ]
+        },
+        {
+          "correlation": 0.9789,
+          "surface": 0.9944,
+          "edges": 0.9875,
+          "angle_deg": 1.946,
+          "stage": 1,
+          "stamp_ms": 8510,
+          "offset_mm": [
+            -0.8768,
+            -0.7185,
+            15.9081
+          ]
+        }
+      ],
+      "measured_offset_mm": [
+        [
+          12.5574,
+          69.7181,
+          40.8859
+        ],
+        [
+          1.6649,
+          -1.7055,
+          17.0394
+        ],
+        [
+          -0.7149,
+          -0.4685,
+          16.133
+        ]
+      ],
+      "observed_move_mm": [
+        -1.5608,
+        50.5473,
+        -0.0004
+      ],
+      "jaw_current_mean": -3.337,
+      "success": true,
+      "issues": [],
+      "final_error_mm": 0.5651,
+      "final_tilt_deg": 0.0,
+      "min_edge_mm": 101.024,
+      "delta_mm": [
+        -0.0102,
+        50.565,
+        -0.0785
+      ],
+      "moved_before_close": false,
+      "max_rise_mm": 41.7498,
+      "supported_before_release": true,
+      "carry_min_mm": 40.0093,
+      "min_fin_n": 0.96733,
+      "unsupported_gap_mm": 0.0,
+      "peak_tilt_deg": 0.541,
+      "hold_ms": 560,
+      "group": "random",
+      "label": "random-grasp-36-81360",
+      "target_delta_mm": [
+        0.0,
+        50.0,
+        0.0
+      ],
+      "expected": true
+    },
+    {
+      "name": "grasp-36",
+      "level": "stress",
+      "seed": 81361,
+      "shift_mm": [
+        3.652912532983647,
+        9.588457646864924,
+        0.2369034704856059
+      ],
+      "fault": null,
+      "friction": 1.0,
+      "reason": "complete",
+      "stopped": true,
+      "stop_ms": 200,
+      "stop_revoked": false,
+      "events_ms": {
+        "view": 0,
+        "stage": 960,
+        "inspect": 2440,
+        "clear": 3060,
+        "approach": 3820,
+        "straddle": 5120,
+        "adjust": 7180,
+        "descend": 10240,
+        "close": 11520,
+        "lift": 13860,
+        "hold": 15100,
+        "transfer": 15660,
+        "lower": 17240,
+        "open": 18840,
+        "retreat": 21200,
+        "withdraw": 22800,
+        "verify": 24380,
+        "stop": 24980
+      },
+      "unexpected": [],
+      "fits": [
+        {
+          "correlation": 0.9802,
+          "surface": 0.9915,
+          "edges": 0.9597,
+          "angle_deg": 3.1,
+          "stage": 0,
+          "stamp_ms": 2810,
+          "offset_mm": [
+            8.7892,
+            66.1356,
+            32.5851
+          ]
+        },
+        {
+          "correlation": 0.9276,
+          "surface": 0.9923,
+          "edges": 0.9342,
+          "angle_deg": 3.067,
+          "stage": 1,
+          "stamp_ms": 6950,
+          "offset_mm": [
+            3.1475,
+            -1.2025,
+            17.6631
+          ]
+        },
+        {
+          "correlation": 0.9241,
+          "surface": 0.9914,
+          "edges": 0.9248,
+          "angle_deg": 3.378,
+          "stage": 1,
+          "stamp_ms": 8470,
+          "offset_mm": [
+            0.663,
+            1.3841,
+            17.5742
+          ]
+        },
+        {
+          "correlation": 0.9269,
+          "surface": 0.991,
+          "edges": 0.9216,
+          "angle_deg": 3.482,
+          "stage": 1,
+          "stamp_ms": 9990,
+          "offset_mm": [
+            0.0502,
+            -0.0834,
+            17.0264
+          ]
+        }
+      ],
+      "measured_offset_mm": [
+        [
+          11.1098,
+          65.942,
+          32.7331
+        ],
+        [
+          3.2512,
+          -0.984,
+          17.9533
+        ],
+        [
+          0.9007,
+          1.3249,
+          17.7439
+        ],
+        [
+          0.523,
+          -0.2335,
+          17.3241
+        ]
+      ],
+      "observed_move_mm": [
+        -2.2622,
+        49.4315,
+        0.0006
+      ],
+      "jaw_current_mean": -3.643,
+      "success": true,
+      "issues": [],
+      "final_error_mm": 0.9812,
+      "final_tilt_deg": 0.0,
+      "min_edge_mm": 96.335,
+      "delta_mm": [
+        -0.9449,
+        49.7357,
+        -0.0785
+      ],
+      "moved_before_close": false,
+      "max_rise_mm": 40.8332,
+      "supported_before_release": true,
+      "carry_min_mm": 38.8411,
+      "min_fin_n": 1.02266,
+      "unsupported_gap_mm": 0.0,
+      "peak_tilt_deg": 0.593,
+      "hold_ms": 560,
+      "group": "random",
+      "label": "random-grasp-36-81361",
+      "target_delta_mm": [
+        0.0,
+        50.0,
+        0.0
+      ],
+      "expected": true
+    },
+    {
+      "name": "grasp-37",
+      "level": "stress",
+      "seed": 81370,
+      "shift_mm": [
+        -9.46741506255588,
+        3.400867879894758,
+        4.761680547025547
+      ],
+      "fault": null,
+      "friction": 1.0,
+      "reason": "complete",
+      "stopped": true,
+      "stop_ms": 200,
+      "stop_revoked": false,
+      "events_ms": {
+        "view": 0,
+        "stage": 980,
+        "inspect": 2460,
+        "clear": 3060,
+        "approach": 3820,
+        "straddle": 5120,
+        "adjust": 7180,
+        "descend": 8720,
+        "close": 10020,
+        "lift": 12540,
+        "hold": 13780,
+        "transfer": 14340,
+        "lower": 15920,
+        "open": 17520,
+        "retreat": 20060,
+        "withdraw": 21660,
+        "verify": 23220,
+        "stop": 23840
+      },
+      "unexpected": [],
+      "fits": [
+        {
+          "correlation": 0.9937,
+          "surface": 0.9868,
+          "edges": 0.9632,
+          "angle_deg": 2.692,
+          "stage": 0,
+          "stamp_ms": 2830,
+          "offset_mm": [
+            23.2326,
+            70.268,
+            25.3796
+          ]
+        },
+        {
+          "correlation": 0.9852,
+          "surface": 0.955,
+          "edges": 0.9199,
+          "angle_deg": 2.424,
+          "stage": 1,
+          "stamp_ms": 6950,
+          "offset_mm": [
+            17.9765,
+            -1.4001,
+            29.6317
+          ]
+        },
+        {
+          "correlation": 0.9769,
+          "surface": 0.9377,
+          "edges": 0.8674,
+          "angle_deg": 2.604,
+          "stage": 1,
+          "stamp_ms": 8470,
+          "offset_mm": [
+            15.8985,
+            -0.7911,
+            29.0972
+          ]
+        }
+      ],
+      "measured_offset_mm": [
+        [
+          24.6747,
+          69.675,
+          25.3794
+        ],
+        [
+          17.7291,
+          -1.7215,
+          29.5132
+        ],
+        [
+          16.0133,
+          -0.8547,
+          29.4498
+        ]
+      ],
+      "observed_move_mm": [
+        -1.2552,
+        48.5707,
+        -0.0033
+      ],
+      "jaw_current_mean": -3.261,
+      "success": true,
+      "issues": [],
+      "final_error_mm": 1.4204,
+      "final_tilt_deg": 0.0,
+      "min_edge_mm": 88.535,
+      "delta_mm": [
+        -0.527,
+        48.681,
+        -0.0785
+      ],
+      "moved_before_close": false,
+      "max_rise_mm": 41.3309,
+      "supported_before_release": true,
+      "carry_min_mm": 39.3866,
+      "min_fin_n": 0.6146,
+      "unsupported_gap_mm": 0.0,
+      "peak_tilt_deg": 1.459,
+      "hold_ms": 560,
+      "group": "random",
+      "label": "random-grasp-37-81370",
+      "target_delta_mm": [
+        0.0,
+        50.0,
+        0.0
+      ],
+      "expected": true
+    },
+    {
+      "name": "grasp-37",
+      "level": "stress",
+      "seed": 81371,
+      "shift_mm": [
+        -2.1197418925954636,
+        8.179057906045152,
+        4.5130914952403
+      ],
+      "fault": null,
+      "friction": 1.0,
+      "reason": "complete",
+      "stopped": true,
+      "stop_ms": 200,
+      "stop_revoked": false,
+      "events_ms": {
+        "view": 0,
+        "stage": 960,
+        "inspect": 2460,
+        "clear": 3060,
+        "approach": 3820,
+        "straddle": 5120,
+        "adjust": 7200,
+        "descend": 8720,
+        "close": 10000,
+        "lift": 12520,
+        "hold": 13760,
+        "transfer": 14320,
+        "lower": 15900,
+        "open": 17500,
+        "retreat": 20040,
+        "withdraw": 21640,
+        "verify": 23200,
+        "stop": 23800
+      },
+      "unexpected": [],
+      "fits": [
+        {
+          "correlation": 0.9859,
+          "surface": 0.9672,
+          "edges": 0.9342,
+          "angle_deg": 1.452,
+          "stage": 0,
+          "stamp_ms": 2830,
+          "offset_mm": [
+            14.3338,
+            59.8469,
+            24.0595
+          ]
+        },
+        {
+          "correlation": 0.9534,
+          "surface": 0.9393,
+          "edges": 0.8895,
+          "angle_deg": 0.881,
+          "stage": 1,
+          "stamp_ms": 6950,
+          "offset_mm": [
+            16.004,
+            0.5656,
+            30.9833
+          ]
+        },
+        {
+          "correlation": 0.9611,
+          "surface": 0.9591,
+          "edges": 0.8785,
+          "angle_deg": 1.272,
+          "stage": 1,
+          "stamp_ms": 8470,
+          "offset_mm": [
+            15.1854,
+            0.9219,
+            28.1042
+          ]
+        }
+      ],
+      "measured_offset_mm": [
+        [
+          14.3043,
+          60.7212,
+          24.5701
+        ],
+        [
+          15.849,
+          0.4834,
+          30.3402
+        ],
+        [
+          15.6127,
+          0.7168,
+          28.1037
+        ]
+      ],
+      "observed_move_mm": [
+        0.2995,
+        50.4467,
+        -0.0032
+      ],
+      "jaw_current_mean": -3.157,
+      "success": true,
+      "issues": [],
+      "final_error_mm": 0.4119,
+      "final_tilt_deg": 0.0,
+      "min_edge_mm": 96.443,
+      "delta_mm": [
+        -0.0199,
+        50.4114,
+        -0.0785
+      ],
+      "moved_before_close": false,
+      "max_rise_mm": 40.7472,
+      "supported_before_release": true,
+      "carry_min_mm": 39.78,
+      "min_fin_n": 0.58297,
+      "unsupported_gap_mm": 0.0,
+      "peak_tilt_deg": 2.389,
+      "hold_ms": 560,
+      "group": "random",
+      "label": "random-grasp-37-81371",
+      "target_delta_mm": [
+        0.0,
+        50.0,
+        0.0
+      ],
+      "expected": true
+    },
+    {
+      "name": "grasp-38",
+      "level": "stress",
+      "seed": 81380,
+      "shift_mm": [
+        -2.1764519025172335,
+        3.5075571326847292,
+        3.6650594757956494
+      ],
+      "fault": null,
+      "friction": 1.0,
+      "reason": "complete",
+      "stopped": true,
+      "stop_ms": 200,
+      "stop_revoked": false,
+      "events_ms": {
+        "view": 0,
+        "stage": 960,
+        "inspect": 2460,
+        "clear": 3080,
+        "approach": 3840,
+        "straddle": 5140,
+        "descend": 7240,
+        "close": 8540,
+        "lift": 10720,
+        "hold": 11960,
+        "transfer": 12520,
+        "lower": 14100,
+        "open": 15700,
+        "retreat": 17900,
+        "withdraw": 19500,
+        "verify": 21080,
+        "stop": 21680
+      },
+      "unexpected": [],
+      "fits": [
+        {
+          "correlation": 0.9783,
+          "surface": 0.9939,
+          "edges": 0.9347,
+          "angle_deg": 2.401,
+          "stage": 0,
+          "stamp_ms": 2830,
+          "offset_mm": [
+            16.1993,
+            67.5824,
+            25.6376
+          ]
+        },
+        {
+          "correlation": 0.9511,
+          "surface": 0.9915,
+          "edges": 0.9594,
+          "angle_deg": 2.641,
+          "stage": 1,
+          "stamp_ms": 7010,
+          "offset_mm": [
+            14.7716,
+            -0.6471,
+            30.1081
+          ]
+        }
+      ],
+      "measured_offset_mm": [
+        [
+          14.3701,
+          68.2712,
+          25.7074
+        ],
+        [
+          14.7449,
+          0.1576,
+          30.11
+        ]
+      ],
+      "observed_move_mm": [
+        0.3741,
+        50.5699,
+        -0.003
+      ],
+      "jaw_current_mean": -2.47,
+      "success": true,
+      "issues": [],
+      "final_error_mm": 1.1665,
+      "final_tilt_deg": 0.0,
+      "min_edge_mm": 97.037,
+      "delta_mm": [
+        -0.9847,
+        50.6254,
+        -0.0785
+      ],
+      "moved_before_close": false,
+      "max_rise_mm": 41.0662,
+      "supported_before_release": true,
+      "carry_min_mm": 39.0287,
+      "min_fin_n": 0.62663,
+      "unsupported_gap_mm": 0.0,
+      "peak_tilt_deg": 1.309,
+      "hold_ms": 560,
+      "group": "random",
+      "label": "random-grasp-38-81380",
+      "target_delta_mm": [
+        0.0,
+        50.0,
+        0.0
+      ],
+      "expected": true
+    },
+    {
+      "name": "grasp-38",
+      "level": "stress",
+      "seed": 81381,
+      "shift_mm": [
+        -0.14354083092679382,
+        9.532467439934397,
+        -2.064190215537831
+      ],
+      "fault": null,
+      "friction": 1.0,
+      "reason": "complete",
+      "stopped": true,
+      "stop_ms": 200,
+      "stop_revoked": false,
+      "events_ms": {
+        "view": 0,
+        "stage": 960,
+        "inspect": 2460,
+        "clear": 3080,
+        "approach": 3840,
+        "straddle": 5140,
+        "adjust": 7220,
+        "descend": 8760,
+        "close": 10080,
+        "lift": 12260,
+        "hold": 13500,
+        "transfer": 14060,
+        "lower": 15640,
+        "open": 17240,
+        "retreat": 19440,
+        "withdraw": 21040,
+        "verify": 22640,
+        "stop": 23260
+      },
+      "unexpected": [],
+      "fits": [
+        {
+          "correlation": 0.9606,
+          "surface": 0.9488,
+          "edges": 0.9021,
+          "angle_deg": 3.065,
+          "stage": 0,
+          "stamp_ms": 2830,
+          "offset_mm": [
+            13.7418,
+            67.5765,
+            31.6426
+          ]
+        },
+        {
+          "correlation": 0.964,
+          "surface": 0.9875,
+          "edges": 0.9681,
+          "angle_deg": 2.91,
+          "stage": 1,
+          "stamp_ms": 6990,
+          "offset_mm": [
+            18.2399,
+            -0.7248,
+            30.07
+          ]
+        },
+        {
+          "correlation": 0.9576,
+          "surface": 0.9883,
+          "edges": 0.9768,
+          "angle_deg": 2.941,
+          "stage": 1,
+          "stamp_ms": 8510,
+          "offset_mm": [
+            15.9055,
+            1.2308,
+            28.1781
+          ]
+        }
+      ],
+      "measured_offset_mm": [
+        [
+          15.1975,
+          67.3801,
+          32.063
+        ],
+        [
+          18.4959,
+          -1.1123,
+          30.1231
+        ],
+        [
+          16.0678,
+          0.8329,
+          28.0822
+        ]
+      ],
+      "observed_move_mm": [
+        -3.1998,
+        50.4193,
+        -0.0105
+      ],
+      "jaw_current_mean": -1.631,
+      "success": true,
+      "issues": [],
+      "final_error_mm": 2.0416,
+      "final_tilt_deg": 0.0,
+      "min_edge_mm": 98.33,
+      "delta_mm": [
+        -2.03,
+        50.2173,
+        -0.0785
+      ],
+      "moved_before_close": false,
+      "max_rise_mm": 40.6886,
+      "supported_before_release": true,
+      "carry_min_mm": 39.6697,
+      "min_fin_n": 0.64653,
+      "unsupported_gap_mm": 0.0,
+      "peak_tilt_deg": 1.515,
+      "hold_ms": 560,
+      "group": "random",
+      "label": "random-grasp-38-81381",
+      "target_delta_mm": [
+        0.0,
+        50.0,
+        0.0
+      ],
+      "expected": true
+    },
+    {
+      "name": "grasp-39",
+      "level": "stress",
+      "seed": 81390,
+      "shift_mm": [
+        0.1517013081516989,
+        3.8460261120991746,
+        1.0084807637355908
+      ],
+      "fault": null,
+      "friction": 1.0,
+      "reason": "complete",
+      "stopped": true,
+      "stop_ms": 200,
+      "stop_revoked": false,
+      "events_ms": {
+        "view": 0,
+        "stage": 960,
+        "inspect": 2440,
+        "clear": 3060,
+        "approach": 3820,
+        "straddle": 5120,
+        "adjust": 7180,
+        "descend": 8700,
+        "close": 10000,
+        "lift": 12180,
+        "hold": 13420,
+        "transfer": 13980,
+        "lower": 15560,
+        "open": 17160,
+        "retreat": 19360,
+        "withdraw": 20960,
+        "verify": 22520,
+        "stop": 23140
+      },
+      "unexpected": [],
+      "fits": [
+        {
+          "correlation": 0.9698,
+          "surface": 0.9203,
+          "edges": 0.7908,
+          "angle_deg": 1.703,
+          "stage": 0,
+          "stamp_ms": 2810,
+          "offset_mm": [
+            13.9996,
+            54.7754,
+            26.732
+          ]
+        },
+        {
+          "correlation": 0.9123,
+          "surface": 0.915,
+          "edges": 0.8696,
+          "angle_deg": 1.768,
+          "stage": 1,
+          "stamp_ms": 6950,
+          "offset_mm": [
+            12.8358,
+            -1.2838,
+            28.753
+          ]
+        },
+        {
+          "correlation": 0.9121,
+          "surface": 0.9253,
+          "edges": 0.9014,
+          "angle_deg": 2.304,
+          "stage": 1,
+          "stamp_ms": 8450,
+          "offset_mm": [
+            16.4394,
+            -1.4094,
+            29.7726
+          ]
+        }
+      ],
+      "measured_offset_mm": [
+        [
+          12.9014,
+          55.3402,
+          26.6901
+        ],
+        [
+          12.9278,
+          -1.1242,
+          28.9062
+        ],
+        [
+          16.1406,
+          -0.5774,
+          29.7601
+        ]
+      ],
+      "observed_move_mm": [
+        2.3415,
+        50.7028,
+        -0.0106
+      ],
+      "jaw_current_mean": -2.273,
+      "success": true,
+      "issues": [],
+      "final_error_mm": 1.6939,
+      "final_tilt_deg": 0.0,
+      "min_edge_mm": 100.612,
+      "delta_mm": [
+        1.5924,
+        50.5775,
+        -0.0785
+      ],
+      "moved_before_close": false,
+      "max_rise_mm": 42.146,
+      "supported_before_release": true,
+      "carry_min_mm": 40.0903,
+      "min_fin_n": 0.62946,
+      "unsupported_gap_mm": 0.0,
+      "peak_tilt_deg": 3.274,
+      "hold_ms": 560,
+      "group": "random",
+      "label": "random-grasp-39-81390",
+      "target_delta_mm": [
+        0.0,
+        50.0,
+        0.0
+      ],
+      "expected": true
+    },
+    {
+      "name": "grasp-39",
+      "level": "stress",
+      "seed": 81391,
+      "shift_mm": [
+        -4.018167247651354,
+        2.153263869549459,
+        -4.173776885810776
+      ],
+      "fault": null,
+      "friction": 1.0,
+      "reason": "complete",
+      "stopped": true,
+      "stop_ms": 200,
+      "stop_revoked": false,
+      "events_ms": {
+        "view": 0,
+        "stage": 980,
+        "inspect": 2480,
+        "clear": 3100,
+        "approach": 3860,
+        "straddle": 5160,
+        "adjust": 7220,
+        "descend": 8740,
+        "close": 10020,
+        "lift": 12200,
+        "hold": 13440,
+        "transfer": 14000,
+        "lower": 15580,
+        "open": 17180,
+        "retreat": 19380,
+        "withdraw": 20980,
+        "verify": 22560,
+        "stop": 23180
+      },
+      "unexpected": [],
+      "fits": [
+        {
+          "correlation": 0.9923,
+          "surface": 0.9947,
+          "edges": 0.9386,
+          "angle_deg": 1.527,
+          "stage": 0,
+          "stamp_ms": 2850,
+          "offset_mm": [
+            16.6652,
+            62.2017,
+            33.9819
+          ]
+        },
+        {
+          "correlation": 0.9471,
+          "surface": 0.9841,
+          "edges": 0.9652,
+          "angle_deg": 1.507,
+          "stage": 1,
+          "stamp_ms": 6990,
+          "offset_mm": [
+            14.2649,
+            -0.4336,
+            29.5344
+          ]
+        },
+        {
+          "correlation": 0.9446,
+          "surface": 0.9841,
+          "edges": 0.9681,
+          "angle_deg": 1.366,
+          "stage": 1,
+          "stamp_ms": 8490,
+          "offset_mm": [
+            15.9665,
+            0.2189,
+            29.7919
+          ]
+        }
+      ],
+      "measured_offset_mm": [
+        [
+          16.7636,
+          62.351,
+          33.9607
+        ],
+        [
+          14.6856,
+          -0.6075,
+          29.9274
+        ],
+        [
+          16.3335,
+          -0.4001,
+          29.8349
+        ]
+      ],
+      "observed_move_mm": [
+        -0.0107,
+        49.6144,
+        -0.0147
+      ],
+      "jaw_current_mean": -1.952,
+      "success": true,
+      "issues": [],
+      "final_error_mm": 0.1699,
+      "final_tilt_deg": 0.0,
+      "min_edge_mm": 95.685,
+      "delta_mm": [
+        -0.0882,
+        49.8548,
+        -0.0785
+      ],
+      "moved_before_close": false,
+      "max_rise_mm": 40.9707,
+      "supported_before_release": true,
+      "carry_min_mm": 39.3335,
+      "min_fin_n": 0.62245,
+      "unsupported_gap_mm": 0.0,
+      "peak_tilt_deg": 1.194,
+      "hold_ms": 560,
+      "group": "random",
+      "label": "random-grasp-39-81391",
+      "target_delta_mm": [
+        0.0,
+        50.0,
+        0.0
+      ],
+      "expected": true
+    },
+    {
+      "name": "grasp-40",
+      "level": "stress",
+      "seed": 81400,
+      "shift_mm": [
+        3.099015379681756,
+        2.958268067032453,
+        0.042810864423072914
+      ],
+      "fault": null,
+      "friction": 1.0,
+      "reason": "complete",
+      "stopped": true,
+      "stop_ms": 200,
+      "stop_revoked": false,
+      "events_ms": {
+        "view": 0,
+        "stage": 980,
+        "to_view": 1880,
+        "inspect": 3660,
+        "clear": 4280,
+        "approach": 5040,
+        "straddle": 6340,
+        "adjust": 8460,
+        "descend": 9980,
+        "close": 11260,
+        "lift": 13780,
+        "hold": 15020,
+        "transfer": 15580,
+        "lower": 17160,
+        "open": 18760,
+        "retreat": 21300,
+        "withdraw": 22900,
+        "verify": 24460,
+        "stop": 25080
+      },
+      "unexpected": [],
+      "fits": [
+        {
+          "correlation": 0.9927,
+          "surface": 0.9729,
+          "edges": 0.8337,
+          "angle_deg": 1.148,
+          "stage": 0,
+          "stamp_ms": 4030,
+          "offset_mm": [
+            6.7036,
+            -68.6501,
+            25.8102
+          ]
+        },
+        {
+          "correlation": 0.9828,
+          "surface": 0.9953,
+          "edges": 0.9216,
+          "angle_deg": 1.887,
+          "stage": 1,
+          "stamp_ms": 8210,
+          "offset_mm": [
+            13.7063,
+            -4.4279,
+            28.3551
+          ]
+        },
+        {
+          "correlation": 0.9827,
+          "surface": 0.997,
+          "edges": 0.9286,
+          "angle_deg": 2.19,
+          "stage": 1,
+          "stamp_ms": 9750,
+          "offset_mm": [
+            15.1372,
+            -1.0248,
+            28.9671
+          ]
+        }
+      ],
+      "measured_offset_mm": [
+        [
+          5.9019,
+          -68.6041,
+          25.4484
+        ],
+        [
+          13.6068,
+          -4.7512,
+          28.3048
+        ],
+        [
+          15.535,
+          -1.3095,
+          29.2048
+        ]
+      ],
+      "observed_move_mm": [
+        1.4239,
+        -46.5279,
+        -0.014
+      ],
+      "jaw_current_mean": -2.751,
+      "success": true,
+      "issues": [],
+      "final_error_mm": 3.6662,
+      "final_tilt_deg": 0.0,
+      "min_edge_mm": 92.641,
+      "delta_mm": [
+        1.3902,
+        -46.6076,
+        -0.0785
+      ],
+      "moved_before_close": false,
+      "max_rise_mm": 41.2196,
+      "supported_before_release": true,
+      "carry_min_mm": 39.2995,
+      "min_fin_n": 0.59856,
+      "unsupported_gap_mm": 0.0,
+      "peak_tilt_deg": 1.409,
+      "hold_ms": 560,
+      "group": "random",
+      "label": "random-grasp-40-81400",
+      "target_delta_mm": [
+        0.0,
+        -50.0,
+        0.0
+      ],
+      "expected": true
+    },
+    {
+      "name": "grasp-40",
+      "level": "stress",
+      "seed": 81401,
+      "shift_mm": [
+        -1.5071770764166672,
+        -5.6310712068531465,
+        0.8276681731855771
+      ],
+      "fault": null,
+      "friction": 1.0,
+      "reason": "complete",
+      "stopped": true,
+      "stop_ms": 200,
+      "stop_revoked": false,
+      "events_ms": {
+        "view": 0,
+        "stage": 980,
+        "to_view": 1880,
+        "inspect": 3660,
+        "clear": 4280,
+        "approach": 5040,
+        "straddle": 6420,
+        "descend": 8480,
+        "close": 9800,
+        "lift": 12320,
+        "hold": 13560,
+        "transfer": 14120,
+        "lower": 15700,
+        "open": 17300,
+        "retreat": 19840,
+        "withdraw": 21440,
+        "verify": 22980,
+        "stop": 23600
+      },
+      "unexpected": [],
+      "fits": [
+        {
+          "correlation": 0.9782,
+          "surface": 0.9324,
+          "edges": 0.6896,
+          "angle_deg": 0.446,
+          "stage": 0,
+          "stamp_ms": 4030,
+          "offset_mm": [
+            20.714,
+            -72.274,
+            38.4408
+          ]
+        },
+        {
+          "correlation": 0.9842,
+          "surface": 0.9121,
+          "edges": 0.8345,
+          "angle_deg": 1.1,
+          "stage": 1,
+          "stamp_ms": 8250,
+          "offset_mm": [
+            15.7305,
+            0.2825,
+            29.7083
+          ]
+        }
+      ],
+      "measured_offset_mm": [
+        [
+          17.4495,
+          -72.9594,
+          38.255
+        ],
+        [
+          15.5768,
+          -0.1318,
+          29.4139
+        ]
+      ],
+      "observed_move_mm": [
+        0.2053,
+        -49.6032,
+        -0.0001
+      ],
+      "jaw_current_mean": -3.928,
+      "success": true,
+      "issues": [],
+      "final_error_mm": 1.6681,
+      "final_tilt_deg": 0.0,
+      "min_edge_mm": 85.378,
+      "delta_mm": [
+        -1.6413,
+        -49.7022,
+        -0.0785
+      ],
+      "moved_before_close": false,
+      "max_rise_mm": 41.8758,
+      "supported_before_release": true,
+      "carry_min_mm": 39.7523,
+      "min_fin_n": 0.63,
+      "unsupported_gap_mm": 0.0,
+      "peak_tilt_deg": 1.335,
+      "hold_ms": 560,
+      "group": "random",
+      "label": "random-grasp-40-81401",
+      "target_delta_mm": [
+        0.0,
+        -50.0,
+        0.0
+      ],
+      "expected": true
+    }
+  ]
+}

@@ -4,7 +4,9 @@ Both timestamps are virtual MCU milliseconds at exposure. Each call returns
 only newly due frames as {name: (stamp, immutable_payload)}. RGB and optical-Z
 depth in metres share one pinhole projection. Lidar ranges are radial metres
 in the lidar_a XY plane, counterclockwise from +X. Invalid distances have
-value zero and valid=False, including first hits on the robot itself.
+value zero and valid=False. By default, self returns use scene labels for
+legacy fixtures. measured_lidar uses only the reviewed blind sector and
+reported ranges, preserving other returns even inside the body footprint.
 No IDs, true mount poses, contacts or labels leave the simulator. Timing is
 a schedule, not a claim about Jetson throughput.
 
@@ -46,13 +48,42 @@ def _mount(realism,stream):
     return shift,Rotation.from_rotvec(angle).as_matrix()
 
 
+class LidarSelfMask:
+    """Conservative offline approximation of the central mast shadow.
+
+    Only the intersection of the reviewed angular shadow and a narrow
+    central strip can be rejected. The nominal rear face is 130 mm from
+    the sensor. Allow for noise and mount error around the projected mast
+    (47 mm half-width) and its crossbar. This is an occlusion, never a
+    free-space measurement. Survey again if the mount geometry changes.
+    """
+
+    def __init__(self, extrinsic):
+        config = json.loads((ROOT/"config/home_assistant/lidar_visibility.review.json").read_text())
+        yaw = config["yaw_rad"]
+        rotation = np.array([[math.cos(yaw), -math.sin(yaw)], [math.sin(yaw), math.cos(yaw)]])
+        if (config["frame"] != "lidar_a" or
+                not np.allclose(config["base_from_lidar_translation_m"], extrinsic[:3, 3]) or
+                not np.allclose(extrinsic[:2, :2], rotation)):
+            raise ValueError("unexpected lidar mount for self mask")
+        self._blocked = np.zeros(360, dtype=bool)
+        self._blocked[config["masked_ray_indices"]] = True
+        self._xy = extrinsic[:2, 3].copy()
+        angles = np.arange(360)*math.tau/360 + yaw
+        self._directions = np.column_stack((np.cos(angles), np.sin(angles)))
+
+    def __call__(self, ranges):
+        x, y = (self._xy + ranges[:, None]*self._directions).T
+        return self._blocked & (abs(x-.020) <= .045) & (abs(y) <= .095)
+
+
 class SimSensors:
     PERIOD_MS = MappingProxyType({"rgbd":100,"lidar":200})
     WIDTH, HEIGHT = 320, 240
     MIN_M, MAX_M = .12, 3.5
     STEP_RAD = math.tau/360
 
-    def __init__(self,plant,*,realism=None):
+    def __init__(self,plant,*,realism=None,measured_lidar=False):
         if realism is None:
             realism = Realism()
         if not isinstance(realism,Realism):
@@ -105,6 +136,7 @@ class SimSensors:
         extrinsic[:3,3] = mount["base_from_lidar_translation_m"]
         extrinsic[:2,:2] = ((c,-s),(s,c))
         self._laser = _freeze(extrinsic)
+        self._self_mask = LidarSelfMask(self._laser) if measured_lidar else None
         self._origin = extrinsic[:3,3].copy()
         self._origin[2] -= profile["ground_z_m"]
         angles = np.arange(360)*self.STEP_RAD+yaw
@@ -199,11 +231,11 @@ class SimSensors:
         ranges = np.empty(360,dtype=np.float64)
         mj.mj_multiRay(self._model,self._data,origin,directions.ravel(),None,True,-1,
                        ids,ranges,360,self.MAX_M)
-        valid = (ids>=0) & (ranges>=self.MIN_M) & (ranges<=self.MAX_M)
-        # Remove only self hits. A blocked beam stays unknown, with no
-        # second ray cast through the robot to expose obstacles behind it.
-        bodies = self._model.geom_bodyid[ids[valid]]
-        valid[valid] = self._model.body_rootid[bodies]!=self._base_id
+        valid = (ranges>=self.MIN_M) & (ranges<=self.MAX_M)
+        if self._self_mask is None:
+            # Legacy reference. No second cast through an occluded beam.
+            bodies = self._model.geom_bodyid[ids[valid]]
+            valid[valid] = self._model.body_rootid[bodies]!=self._base_id
         errors = self._errors
         if errors.lidar_sigma_m or errors.lidar_relative_sigma:
             sigma = np.where(ranges>=.5,np.maximum(errors.lidar_sigma_m,
@@ -212,6 +244,8 @@ class SimSensors:
             valid &= (ranges>=self.MIN_M) & (ranges<=self.MAX_M)
         if errors.lidar_dropout:
             valid &= self._lidar_drop_rng.random(ranges.shape)>=errors.lidar_dropout
+        if self._self_mask is not None:
+            valid &= ~self._self_mask(ranges)
         ranges[~valid] = 0.
         return MappingProxyType(dict(frame_id="lidar_a",ranges_m=_freeze(ranges.astype(np.float32)),
                                      valid=_freeze(valid),angle_min_rad=0.,angle_increment_rad=self.STEP_RAD,

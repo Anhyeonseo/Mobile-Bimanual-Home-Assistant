@@ -19,6 +19,65 @@ BASIC = START[:6]+(OPEN,)+START[7:13]+(OPEN,)+START[14:]
 DRIVES = ("base_x", "base_y", "base_heading")
 
 
+def _base_resistance(model, force):
+    """Bounded Coulomb resistance, active even before a STOP or motion command.
+
+    These are uncoupled generalized forces, not a tire/roller contact model.
+    Approximate yaw resistance with the mean radius of the three wheel mounts.
+    """
+    dofs = [model.joint(n).dofadr[0] for n in DRIVES]
+    lever = sum(math.hypot(*model.body(f"wheel_{i}_link").pos[:2]) for i in range(3)) / 3
+    model.dof_frictionloss[dofs] = (force, force, force * lever)
+    # Two solver steps, finite impedance. No pose or velocity is clamped.
+    model.dof_solref[dofs, 0] = 2 * model.opt.timestep
+    model.dof_solimp[dofs, :2] = .999
+
+
+class ServoSpeedLoop:
+    """Optional simulated servo integral term, updated at the physics rate.
+
+    Uses the reference delivered to the actuator and its own axis velocity.
+    The 50 ms integration time and 5% reserve are hypotheses for sensitivity
+    tests. They are independent of payload, guide resistance and arm motion.
+    MuJoCo still enforces the existing total force limit.
+    """
+
+    @classmethod
+    def from_model(cls, model, name):
+        for i in range(model.nnumeric):
+            entry = model.numeric(i)
+            if entry.name == ("sim_lift_pi" if name == "lift" else "sim_base_pi"):
+                tau, fraction = entry.data
+                return cls(model.actuator(name), model.opt.timestep, tau, fraction)
+        return None
+
+    def __init__(self, actuator, dt, tau, fraction):
+        if not (0 < dt <= tau < math.inf and 0 < fraction <= 1):
+            raise ValueError("invalid simulated drive velocity loop")
+        self.trim = float(actuator.biasprm[0])
+        self.low, self.high = map(float, actuator.forcerange)
+        self.gain = float(actuator.gainprm[0])
+        self.step_gain = self.gain * dt / tau
+        self.reserve = min(self.high, -self.low) * fraction
+        self.integral = self.direction = 0.
+
+    def update(self, reference, velocity, enabled):
+        if not enabled or reference == 0.:
+            self.integral = self.direction = 0.
+            return self.trim
+        direction = math.copysign(1., reference)
+        if direction != self.direction:
+            self.integral, self.direction = 0., direction
+        error = reference - velocity
+        candidate = self.integral + error * self.step_gain
+        candidate = max(-self.reserve, min(self.reserve, candidate))
+        force = self.trim + self.gain * error + candidate
+        # Allow unwinding, never accumulate against the total actuator limit.
+        if not ((error > 0 and force >= self.high) or (error < 0 and force <= self.low)):
+            self.integral = candidate
+        return self.trim + self.integral
+
+
 class PhysicsPlant(VirtualPlant):
     """Independent motor feedback. The block is never attached or repositioned."""
 
@@ -27,14 +86,18 @@ class PhysicsPlant(VirtualPlant):
 
         width = OPEN if bench else START[6]
         self.motor_dynamics = MotorDynamics.optional(realism, width)
-        if parity:
+        resistance = realism.base_resistance_n if realism is not None else 0.
+        if parity or resistance:
             from copy import copy
+            model = copy(model)
+        if resistance:
+            _base_resistance(model, resistance)
+        if parity:
             # The nominal fixture omits the servo's reflected output
             # inertia and uses a synthetic 1 mm/s per speed word. Reuse
             # the arm's shaft inertia, transformed through the actual lift
             # travel, and preserve the existing force authority at raw 100.
             # Both gains are fixture assumptions, not identified dynamics.
-            model = copy(model)
             lever = UM_PER_TURN / (1e6 * math.tau)
             hinge = model.joint(profile.axes[0].name).dofadr[0]
             lift = model.joint("lift").dofadr[0]
@@ -45,10 +108,21 @@ class PhysicsPlant(VirtualPlant):
             actuator.biasprm[2] = -gain
             mj.mj_setConst(model, mj.MjData(model))
         self.model = model
+        self.wheel_counts = (2048.,) * 3
         self.arms = {i:a.name for i,a in enumerate(profile.axes[:14]) if i not in (6,13)}
         self.maxima = {i:tuple(model.joint(name).range) for i,name in self.arms.items()}
+        self._nominal_limits = None
         super().__init__(profile, geometry, parity=parity)
         self.data = d = mj.MjData(model)
+        self.speed_loops = []
+        if parity:
+            # Cache the private model/data views. The planar actuators are
+            # generalized proxies for all three wheels in this fixture.
+            for axis in (*DRIVES, "lift"):
+                loop = ServoSpeedLoop.from_model(model, axis)
+                if loop is not None:
+                    self.speed_loops.append((axis, loop, model.actuator(axis).biasprm,
+                                             d.actuator(axis).ctrl, d.joint(axis).qvel))
         if not bench:
             # Move the robot back for the free-space sweep. The bench stays fixed.
             d.joint("base_x").qpos[0] = -.38
@@ -82,12 +156,37 @@ class PhysicsPlant(VirtualPlant):
     def logical_angle(self, i, angle):
         return angle if self.motor_dynamics is None else angle - self.motor_dynamics.zero_rad[i]
 
+    def use_nominal_limits(self):
+        """Configure the same encoder-frame endstops for every randomized trial.
+
+        No hidden zero offsets in planning or BATCH serialization. The 45 mrad
+        margin covers three 0.8-degree standard deviations plus quantization,
+        not an assertion about the physical joint limits or Gaussian tails.
+        """
+        from .upgrade_calibration import load_calibration
+        if self.parity_drive is None or self.writes:
+            raise ValueError("set nominal limits on an inactive parity fixture")
+        calibration = load_calibration()
+        limits = {}
+        for i, name in self.arms.items():
+            joint = calibration["chain"][i % 7]
+            if name != ("left_" if i < 7 else "right_")+joint["joint"]:
+                raise ValueError("joint map differs from nominal calibration")
+            low, high = joint["range_rad"]
+            limits[i] = low+.045, high-.045
+        self._nominal_limits = limits
+
     def to_wire(self, row):
         values = super().to_wire(row)
-        physical = self.physical_target(row)
-        for i, (lo, hi) in self.maxima.items():
-            if not lo <= physical[i] <= hi:
-                raise ValueError(f"{self.arms[i]} outside fixture limits")
+        if self._nominal_limits is not None:
+            for i, (lo, hi) in self._nominal_limits.items():
+                if not lo <= row[i] <= hi:
+                    raise ValueError(f"{self.arms[i]} outside nominal joint reserve")
+        else:
+            physical = self.physical_target(row)
+            for i, (lo, hi) in self.maxima.items():
+                if not lo <= physical[i] <= hi:
+                    raise ValueError(f"{self.arms[i]} outside fixture limits")
         return values
 
     def drive_jaw(self, side, half_gap):
@@ -164,13 +263,23 @@ class PhysicsPlant(VirtualPlant):
         for step_index in range(self.substeps):
             if motor is not None and (motor.step_ms() or step_index == 0):
                 self._actuate(motor.applied, True)
+            for axis, loop, bias, ctrl, velocity in self.speed_loops:
+                enabled = (self.lift_torque and self.torque_mask & (1 << 17)
+                           if axis == "lift" else (self.torque_mask >> 14) & 7 == 7)
+                bias[0] = loop.update(ctrl[0], velocity[0], enabled)
             mj.mj_step(m,d)
             if capture is not None:
                 capture(step_index+1)
             self.contacts.update(pairs(m,d))
         if not np.isfinite(d.qpos).all() or any(w.number for w in d.warning):
             raise RuntimeError("MuJoCo solver warning or nonfinite state")
+        before = self.pose
         self._sense()
+        if self.parity_drive is not None:
+            # Integrate *motion*, not a rounded speed word. Only actual steps
+            # advance encoders. Initial placement and repeated reads do not.
+            delta = self.parity_drive.encoder_delta(before, self.pose)
+            self.wheel_counts = tuple((x + dx) % 4096 for x, dx in zip(self.wheel_counts, delta))
 
 
 def pairs(model, data):

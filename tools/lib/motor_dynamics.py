@@ -14,6 +14,8 @@ from .realism import Realism
 
 
 JOINTS = (*range(6), *range(7, 13))
+# Absolute motion limits in the same order and units as the decoded MCU goals.
+_ARM_URAD = (1_500_000, 1_500_000, 1_500_000, 1_350_000, 1_450_000, 1_500_000)
 
 
 class MotorDynamics:
@@ -51,6 +53,7 @@ class MotorDynamics:
         self._active = [0]*18
         self._active[6] = self._active[13] = round(width * 20_000_000)
         self._requested = self._active.copy()
+        self._can_initialize = True
         self.elapsed_ms = 0
         self.stop_ms = None
         self.delay_min_ms = self.delay_max_ms = None
@@ -62,6 +65,29 @@ class MotorDynamics:
     def applied(self):
         """Decoded actuator references, using the same units as decode_goals()."""
         return tuple(self._active)
+
+    def initialize_pose(self, joint_words, *, jaw_words=None):
+        """Seed pre-existing position references before the first STS write.
+
+        A nonzero starting pose already has a corresponding servo hold.
+        Leaving the delay line at zero would introduce a fictitious motion
+        toward home while the very first command is still in flight.
+        """
+        if not self._can_initialize or self.elapsed_ms:
+            raise RuntimeError("initial pose must precede simulation and STS writes")
+        if (not isinstance(joint_words, dict) or not joint_words or
+                any(type(i) is not int or i not in JOINTS or type(v) is not int or
+                    abs(v) > _ARM_URAD[i % 7]
+                    for i, v in joint_words.items())):
+            raise ValueError("expected in-range arm joint words in microradians")
+        if jaw_words is not None:
+            if (not isinstance(jaw_words, dict) or set(jaw_words) != {6, 13}
+                    or any(type(i) is not int or type(v) is not int or not 0 <= v <= 1_000_000
+                           for i, v in jaw_words.items())):
+                raise ValueError("expected both initial rack references in fixture words")
+        for i, value in (joint_words | (jaw_words or {})).items():
+            self._active[i] = self._requested[i] = value
+        self._can_initialize = False
 
     @property
     def stopped(self):
@@ -79,6 +105,7 @@ class MotorDynamics:
         return self.stopped and any(self._active[14:])
 
     def submit(self, goals):
+        self._can_initialize = False
         # In register mode the C controller sends no writes before ARM and
         # always suppresses both position groups on the first STOP/FAULT tick.
         # Flush *before* the next plant substep, including an arrival due now.
