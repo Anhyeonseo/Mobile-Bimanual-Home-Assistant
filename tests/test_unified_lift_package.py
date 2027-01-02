@@ -62,7 +62,10 @@ def test_artifact_imports_all_dependencies_without_deployed_module_or_serial_acc
     result=run_environment(folder/'tools/run/unified_lift.py',old,baseline,tmp_path)
     assert result.returncode==0,result.stdout+result.stderr
     report=json.loads(result.stdout)
-    assert report['status']=='ENVIRONMENT_OK' and report['bundled_module_count']==len(collect(ROOT)[0])
+    manifest=json.loads((folder/'runtime_manifest.json').read_text())
+    assert report['status']=='ENVIRONMENT_OK'
+    assert report['bundled_module_count']==len(manifest['modules'])
+    assert 'so101_arm_bridge.servo_tuning' in manifest['modules']
     assert report['serial_opened'] is False and report['motion_commands']==report['torque_commands']==0
     assert report['code_root']==str(folder) and report['config_root']==str(old)
     assert 'OLD_RELEASE_CODE_IMPORTED' not in result.stdout+result.stderr

@@ -56,7 +56,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--runtime-root',type=Path,required=True)
     parser.add_argument('--report',type=Path,required=True)
-    parser.add_argument('--port',default='/dev/serial/by-id/usb-STMicroelectronics_STLINK-V3_005100393235511438363730-if02')
+    parser.add_argument('--port',default='/dev/ttyACM0')
     args=parser.parse_args()
     encoded=args.report.read_bytes()
     execution=json.loads(encoded)

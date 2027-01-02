@@ -29,7 +29,7 @@ import time
 import tty
 
 DEFAULT_ROOT = Path('/home/hyper/robot/releases/s4-unified-pick-20261116')
-DEVICE = '/dev/serial/by-id/usb-STMicroelectronics_STLINK-V3_005100393235511438363730-if02'
+DEVICE = '/dev/ttyACM0'
 FIRST_RISE_UM = 10000
 MAX_TARGET_UM = 550000
 AGE_MS = 250

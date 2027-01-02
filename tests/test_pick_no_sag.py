@@ -57,5 +57,3 @@ def test_encoder_extent_uses_existing_recorded_counts_without_changing_profile()
     assert p['lift']['travel_m']==pytest.approx(.6438468174282681)
     with pytest.raises(ValueError,match='outside model'):
         StationaryArm(p,geo.load_geometry(ROOT/'config/home_assistant/official_geometry.json'),json.loads((ROOT/'config/home_assistant/arm_ranges.development.json').read_text()),.7,arm.jaw)
-
-

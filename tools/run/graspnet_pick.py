@@ -59,8 +59,11 @@ def payload_for(args):
         if not top:
             raise ValueError('좌우 정렬 파지는 최상단에서만 시작합니다.')
         operation = 'top-align-pick'
-    return dict(text=args.text, operation=operation, supported_empty_top=top,
-                supported_empty_bottom=bottom, supported_startup_release=True)
+    payload = dict(text=args.text, operation=operation, supported_empty_top=top,
+                   supported_empty_bottom=bottom)
+    if args.supported_startup_release:
+        payload['supported_startup_release'] = True
+    return payload
 
 
 def wait_result(client, identifier, *, timeout=2100):
@@ -104,7 +107,7 @@ def start_argv(args):
         '--mobile-mesh-dir', str(root/'assets/mobile_meshes'),
         '--top-baseline', '/home/hyper/robot/diagnostics/tape-top-reference-20261117-preinstall-baseline.json',
         '--baseline', '/home/hyper/robot/shared/diagnostics/s4-trial-20261114/baseline.json',
-        '--serial-port', '/dev/serial/by-id/usb-STMicroelectronics_STLINK-V3_005100393235511438363730-if02'])
+        '--serial-port', args.serial_port])
     script = '\n'.join([
         'set -eo pipefail', 'cd '+shlex.quote(str(root)),
         'source tools/lib/pick_ros_env.sh', 'pick_source_ros',
@@ -119,6 +122,8 @@ def start_argv(args):
 
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--serial-port', default=os.environ.get('PICK_SERIAL', '/dev/ttyACM0'),
+                   help='Jetson controller serial device')
     p.add_argument('--port', type=int, default=18769, help='로컬/Jetson 포트 (기본 18769)')
     commands = p.add_subparsers(dest='command', required=True)
     start = commands.add_parser('start', help='Jetson 실행기와 SSH 연결 시작; 이 터미널 유지')
@@ -127,11 +132,13 @@ def parser():
     pick = commands.add_parser('pick', help='새 촬영 → GraspNet → 경로 검사 → 실제 파지')
     pick.add_argument('text', help='예: 리모컨 또는 리모컨을 집어줘')
     pick.add_argument('--align', action='store_true', help='최상단에서 필요한 경우 베이스 좌우 정렬 후 다시 촬영해 집기')
+    pick.add_argument('--supported-startup-release', action='store_true',
+                      help='빈 집게와 양팔·리프트의 독립 받침을 확인한 경우 준비 중 잔류 토크 해제 허용')
     confirmation = pick.add_mutually_exclusive_group(required=True)
     confirmation.add_argument('--supported-empty-top', action='store_true',
-                              help='실제 최상단, 양팔·리프트 받침 및 빈 집게 확인, 준비 시 잔류 토크 해제 허용')
+                              help='실제 최상단, 양팔·리프트 받침 및 빈 집게 확인')
     confirmation.add_argument('--supported-empty-bottom', action='store_true',
-                              help='실제 최하단, 양팔·리프트 받침 및 빈 집게 확인, 준비 시 잔류 토크 해제 허용')
+                              help='실제 최하단, 양팔·리프트 받침 및 빈 집게 확인')
     inspect = commands.add_parser('inspect', help='최상단 카메라·GraspNet 후보 검사; 모터 명령 없음')
     inspect.add_argument('text')
     commands.add_parser('status', help='실행기 상태 조회; 제어기 상태 직접 조회는 아님')

@@ -87,7 +87,7 @@ case "$pick_action" in
       --camera-mode wide --artifacts-dir "$pick_root/artifacts" --mobile-mesh-dir "$pick_root/assets/mobile_meshes" \
       --top-baseline "${PICK_TOP_BASELINE:-/home/hyper/robot/diagnostics/tape-top-reference-20261117-preinstall-baseline.json}" \
       --baseline "${PICK_BASELINE:-/home/hyper/robot/shared/diagnostics/s4-trial-20261114/baseline.json}" \
-      --serial-port "${PICK_SERIAL:-/dev/serial/by-id/usb-STMicroelectronics_STLINK-V3_005100393235511438363730-if02}" ;;
+      --serial-port "${PICK_SERIAL:-/dev/ttyACM0}" ;;
   plan-only|pick)
     if [[ $# != 1 || "$1" != --supported-empty-bottom ]]; then
         echo "Confirm both empty arms are supported and the lift is physically at the bottom, then pass --supported-empty-bottom." >&2
@@ -98,7 +98,7 @@ case "$pick_action" in
     exec "$pick_python" tools/run/pick_service.py --mode live --device cpu --camera-mode wide \
       --candidate-source so101 --artifacts-dir "$pick_root/artifacts" --mobile-mesh-dir "$pick_root/assets/mobile_meshes" \
       --baseline "${PICK_BASELINE:-/home/hyper/robot/shared/diagnostics/s4-trial-20261114/baseline.json}" \
-      --serial-port "${PICK_SERIAL:-/dev/serial/by-id/usb-STMicroelectronics_STLINK-V3_005100393235511438363730-if02}" \
+      --serial-port "${PICK_SERIAL:-/dev/ttyACM0}" \
       --lift-target-um 0 --execute --supported-empty-bottom "${pick_flags[@]}" ;;
   *) echo 'Usage: pick_kit.sh {env|preflight|demo|language|inspect-target|web|plan-only|pick}' >&2; exit 2 ;;
 esac

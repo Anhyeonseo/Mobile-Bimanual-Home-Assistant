@@ -18,7 +18,7 @@ import time
 RUNTIME = Path('/home/hyper/robot/shared/unified-lift-b2e3b28efcd6')
 ROOT = Path('/home/hyper/robot/releases/s4-unified-pick-20261116')
 BASELINE = Path('/home/hyper/robot/shared/diagnostics/s4-trial-20261114/baseline.json')
-DEVICE = '/dev/serial/by-id/usb-STMicroelectronics_STLINK-V3_005100393235511438363730-if02'
+DEVICE = '/dev/ttyACM0'
 OPENOCD = Path('/home/hyper/robot-archive/20261029-cleanup/home-assistant-s0-debug-4_vjtnwn/root/usr')
 EXPECTED_BOOT = 87
 EXPECTED_PROFILE = 2430209922
@@ -160,10 +160,13 @@ def main(argv=None):
     parser.add_argument('--runtime-root', type=Path, default=RUNTIME)
     parser.add_argument('--baseline', type=Path, default=BASELINE)
     parser.add_argument('--port', default=DEVICE)
+    parser.add_argument('--stlink-serial', help='ST-Link serial for the explicit reset operation')
     parser.add_argument('--execute', action='store_true')
     parser.add_argument('--supported-empty', action='store_true',
                         help='both arms and the empty lift are carried by independent mechanical supports')
     args = parser.parse_args(argv)
+    if args.execute and (not args.stlink_serial or not args.stlink_serial.isalnum()):
+        parser.error('--execute requires an alphanumeric --stlink-serial identifying this board')
     if args.execute and not args.supported_empty:
         parser.error('reset/release requires --supported-empty with current physical supports')
     sys.path.insert(0, str(args.runtime_root/'tools/run'))
@@ -197,7 +200,7 @@ def main(argv=None):
     reset_args = ['sudo', '-n', 'env', 'LD_LIBRARY_PATH='+str(OPENOCD/'lib/aarch64-linux-gnu'),
                   str(OPENOCD/'bin/openocd'), '-s', str(OPENOCD/'share/openocd/scripts'),
                   '-f', 'interface/stlink.cfg',
-                  '-c', 'adapter serial 005100393235511438363730; transport select hla_swd',
+                  '-c', 'adapter serial '+str(args.stlink_serial)+'; transport select hla_swd',
                   '-f', 'target/stm32g4x.cfg',
                   '-c', 'adapter speed 1000; reset_config none; stm32g4x.cpu configure -event examine-end {}; stm32g4x.cpu configure -event reset-init {}; gdb_port disabled; tcl_port disabled; telnet_port disabled; init; reset run; shutdown']
     def reset():

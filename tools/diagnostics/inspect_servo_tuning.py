@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'ros2_ws/src/so101_arm_bridge'))
 
 JOINTS = ('base', 'shoulder', 'elbow', 'wrist_flex', 'wrist_roll', 'gripper')
-DEVICE = '/dev/serial/by-id/usb-STMicroelectronics_STLINK-V3_005100393235511438363730-if02'
+DEVICE = '/dev/ttyACM0'
 
 
 def joint_address(name):

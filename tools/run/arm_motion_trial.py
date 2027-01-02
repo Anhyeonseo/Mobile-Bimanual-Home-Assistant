@@ -386,7 +386,7 @@ def parser():
                    help='actual top, empty grippers, supported mechanism; includes supported startup torque release if needed')
     p.add_argument('--clearance-confirmed', action='store_true',
                    help='operator checked entire excursion, static base, and supports clear of the moving arm')
-    p.add_argument('--port', default='/dev/serial/by-id/usb-STMicroelectronics_STLINK-V3_005100393235511438363730-if02')
+    p.add_argument('--port', default='/dev/ttyACM0')
     p.add_argument('--baseline', type=Path, default=Path('/home/hyper/robot/diagnostics/tape-top-reference-20261117-preinstall-baseline.json'))
     p.add_argument('--output', type=Path)
     return p

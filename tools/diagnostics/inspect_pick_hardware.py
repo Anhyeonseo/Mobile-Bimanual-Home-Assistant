@@ -22,7 +22,7 @@ import tempfile
 import time
 
 DEFAULT_ROOT = Path('/home/hyper/robot/releases/s4-unified-pick-20261116')
-DEVICE = '/dev/serial/by-id/usb-STMicroelectronics_STLINK-V3_005100393235511438363730-if02'
+DEVICE = '/dev/ttyACM0'
 FILES = tuple('config/home_assistant/'+name for name in (
     's2_coordinates.development.json', 's2_coordinates.wide.development.json',
     'camera_height.calibrated.json', 'left_pad_gap.observed.json',
