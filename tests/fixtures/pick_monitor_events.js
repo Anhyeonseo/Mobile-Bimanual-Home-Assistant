@@ -63,6 +63,17 @@ async function poll(){await vm.runInContext('poll()',context)}
   assert.equal($('stages').children[4].children[1].textContent,'리프트 상승');
   $('operation').value='top-pick';$('operation').onchange();
   assert.equal($('stages').children.length,6);
+  $('operation').value='top-align-pick';$('operation').onchange();
+  assert.match($('stages').children[3].children[1].textContent,/재계획/);
+  assert.equal($('submit').disabled,true);
+  $('supportedBottom').checked=true;$('supportedBottom').onchange();
+  await $('form').onsubmit({preventDefault(){}});
+  assert.equal(posts.at(-1).body.operation,'top-align-pick');
+  assert.equal(posts.at(-1).body.supported_empty_top,true);
+  $('operation').value='cabinet-align'; $('operation').onchange();
+  $('supportedBottom').checked=true; $('supportedBottom').onchange();
+  await $('form').onsubmit({preventDefault(){}});
+  assert.deepEqual(posts.at(-1).body,{text:'리모컨 집기',operation:'cabinet-align',supported_empty_bottom:false,supported_empty_top:true,supported_startup_release:true});
   $('operation').value='top-inspect'; $('operation').onchange();
   await $('form').onsubmit({preventDefault(){}});
   assert.equal(posts.at(-1).body.supported_empty_top,false);

@@ -188,7 +188,8 @@ class LiveCarryInputs:
         self.lock=threading.RLock();self.joints=deque(maxlen=40);self.generation=0
         self.tracker=None;self.failure=None;self.relation='unknown';self.phase='IDLE'
         self.scene_time=-1.;self.camera_time=-1.;self.latest_pair=None;self.latest_patch=None
-        self.monitor=CarryVisualMonitor(probe_duration_s=next(s.timing['duration_s'] for s in program.stages if s.name=='probe'))
+        self.monitor=(None if getattr(program,'inspection_only',False) else
+                      CarryVisualMonitor(probe_duration_s=next(s.timing['duration_s'] for s in program.stages if s.name=='probe')))
         self.validation=None;self.last_pair_stamp=-1.
         self.feedback_time=-1.
         self.epoch=0
@@ -293,7 +294,7 @@ class LiveCarryInputs:
                 sample=LiftSample(self.program.capture_id,self.program.candidate_id,patch.patch_id,j.observed_s,stamp,
                                   tuple(pose[:3,3]),patch.xyz_base_m,patch.error_bound_m)
                 self.latest_pair=(sample,pose,patch.sequence);self.last_pair_stamp=j.observed_s
-                if self.monitor.reference is not None:
+                if self.monitor is not None and self.monitor.reference is not None:
                     self.relation,_=self.monitor.observe(sample,pose,now)
         except (ValueError,RuntimeError) as exc:
             with self.lock:self.failure=exc;self.generation+=1

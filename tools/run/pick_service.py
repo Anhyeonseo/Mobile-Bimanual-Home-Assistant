@@ -38,7 +38,7 @@ def main(argv=None):
     parser.add_argument('--robot-report', type=Path, help='replay: robot evidence from this exact exposure')
     parser.add_argument('--artifacts-dir', type=Path, default=ROOT/'artifacts', help='existing model cache and pinned GraspNet artifacts')
     parser.add_argument('--mobile-mesh-dir', type=Path, help='directory of original calibrated mobile STL meshes')
-    parser.add_argument('--candidate-source', choices=('so101','graspnet','graspnet-first','flat-rule'))
+    parser.add_argument('--candidate-source', choices=('so101','graspnet','graspnet-first','graspnet-so101','flat-rule'))
     parser.add_argument('--device', choices=('auto','cpu','cuda'), default='auto')
     parser.add_argument('--camera-mode', choices=('wide','legacy','near'))
     parser.add_argument('--lift-height-model',choices=('field_effective','encoder_no_sag'),

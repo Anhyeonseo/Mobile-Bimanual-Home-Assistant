@@ -70,10 +70,12 @@ class CarryRouteBuilder:
         self.validate = validate_current_scene
         self.last_index = -1
         self.pregrasp_hold=None
+        if getattr(program,'inspection_only',False) and not pause_before_descent:
+            raise ValueError('inspection program requires an open-gripper checkpoint')
         if pause_before_descent:
             from .carry_trajectory import retime
             from .carry_program import CarryStage
-            if [s.name for s in program.stages[:3]]!=['open','pregrasp','approach']:
+            if not getattr(program,'inspection_only',False) and [s.name for s in program.stages[:3]]!=['open','pregrasp','approach']:
                 raise ValueError('checked pregrasp endpoint required for descent checkpoint')
             end=program.stages[1].points[-1].positions_rad
             points,timing=retime([end,end],program.bounds,dwell_s=1.)
@@ -95,7 +97,8 @@ class CarryRouteBuilder:
         if set(parameters) != {'carry_stage'} or type(parameters['carry_stage']) is not int:
             raise ValueError('explicit compiled stage required')
         index = parameters['carry_stage']
-        hold_repeat = index == self.last_index == len(self.program.stages)-1
+        hold_repeat = (index == self.last_index == len(self.program.stages)-1
+                       and self.program.stages[-1].name=='hold')
         if (index != self.last_index+1 and not hold_repeat) or not 0 <= index < len(self.program.stages):
             raise ValueError('carry stages cannot be reordered or replayed')
         raw = tuple(snapshot.positions_urad)
@@ -188,7 +191,7 @@ class CarrySession:
 
     def resume_descent(self):
         # Early input cannot pre-authorize a later checkpoint.
-        if self.state!='AWAITING_DESCENT_CONFIRMATION':
+        if self.state!='AWAITING_DESCENT_CONFIRMATION' or getattr(self.program,'inspection_only',False):
             raise ValueError('descent confirmation requires the active pregrasp checkpoint')
         self.descent_released=True
 
@@ -381,7 +384,7 @@ class CarrySession:
                     self.phase_s = now
                     if stage.name=='pregrasp' and self.pause_before_descent:
                         self.state='AWAITING_DESCENT_CONFIRMATION'
-                    if self.index == len(self.program.stages):
+                    elif self.index == len(self.program.stages):
                         self.state = 'HOLDING'
                         self.active = True  # Retire the completed /hold/0 first.
         except Exception as exc:

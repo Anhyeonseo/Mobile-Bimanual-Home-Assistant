@@ -30,11 +30,12 @@ class StagePath:
 
 
 class MoveItCarryPlanner:
-    def __init__(self, arm, initial_state, call, *, planning_budget_s=5., planning_attempts=2, vertical_grasp_policy=None):
+    def __init__(self, arm, initial_state, call, *, planning_budget_s=5., planning_attempts=2, vertical_grasp_policy=None, allow_target_touch=True):
         if not math.isfinite(planning_budget_s) or not 0 < planning_budget_s <= 5:
             raise ValueError('planning budget must be in (0, 5] seconds')
         if type(planning_attempts) is not int or not 1 <= planning_attempts <= 2:
             raise ValueError('expected one or two planning attempts')
+        self.allow_target_touch = allow_target_touch
         self.vertical_grasp_policy = vertical_grasp_policy
         self.arm, self.initial_state, self.transport = arm, deepcopy(initial_state), call
         self.planning_budget_s, self.planning_attempts = planning_budget_s, planning_attempts
@@ -143,7 +144,7 @@ class MoveItCarryPlanner:
                 matrix.entry_values.append(AllowedCollisionEntry(enabled=[False]*len(matrix.entry_names)))
         target = matrix.entry_names.index('carry_target')
         for i, name in enumerate(matrix.entry_names):
-            allowed = name in self.touch_links
+            allowed = self.allow_target_touch and name in self.touch_links
             matrix.entry_values[target].enabled[i] = allowed
             matrix.entry_values[i].enabled[target] = allowed
         request.scene.allowed_collision_matrix = matrix

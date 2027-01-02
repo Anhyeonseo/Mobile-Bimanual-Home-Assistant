@@ -4,7 +4,7 @@ import json
 import shutil
 import time
 
-from .pick_service import Rejected, PlanningRejected
+from .pick_service import CABINET_OPERATIONS, Rejected, PlanningRejected
 from .pick_worker import ComputeWorker
 
 
@@ -40,6 +40,8 @@ class PipelineBackend:
     def _prepare_hardware(self, ctx, options):
         from .pick_hardware import UnifiedPickHardware
         from .pick_capture import model_positions
+        if self.worker is None:
+            self._prepare_worker(ctx)
         self.hardware = (self.hardware_factory or UnifiedPickHardware)(options)
         try:
             self.hardware.prepare(ctx)
@@ -85,9 +87,15 @@ class PipelineBackend:
             shutil.copyfile(self.options['robot_report'],folder/'robot_capture.json')
             ctx.note('저장된 동일 노출의 RGB-D/관절 기록 재생 · 새 촬영 아님')
         else:
-            folder,images,evidence=self.hardware.capture(ctx)
-            self._compute(ctx,'save',folder=str(folder),images=images,evidence=evidence)
-        ctx.artifact(folder/'color.png','저장 영상 재생' if self.mode=='replay' else '이번 요청의 새 촬영')
+            return self._capture_held(ctx,request)
+        ctx.artifact(folder/'color.png','저장 영상 재생')
+        ctx.artifact(folder/'robot_capture.json','촬영 시 관절·리프트 관측')
+        return dict(request,snapshot=str(folder))
+
+    def _capture_held(self, ctx, request):
+        folder,images,evidence=self.hardware.capture(ctx)
+        self._compute(ctx,'save',folder=str(folder),images=images,evidence=evidence)
+        ctx.artifact(folder/'color.png','이번 요청의 새 촬영')
         ctx.artifact(folder/'robot_capture.json','촬영 시 관절·리프트 관측')
         return dict(request,snapshot=str(folder))
 
@@ -103,23 +111,42 @@ class PipelineBackend:
         return dict(value,detections=detections)
 
     def candidates(self, ctx, value):
-        output=str(ctx.folder/'prepared.json')
+        output=ctx.folder/'prepared.json'
+        for attempt in range(2):
+            prepared=self._candidate_result(ctx,value,str(output))
+            if not isinstance(prepared,dict):
+                ctx.artifact(prepared,'현재 촬영에 연결된 파지 후보')
+                return dict(value,prepared=prepared)
+
+            if prepared['capture_id']!=Path(value['snapshot']).name:
+                raise RuntimeError('observation request refers to a different capture')
+            reason=prepared['reason']
+            if attempt or self.mode not in ('station','live') or self.hardware is None or self.after_motion:
+                ctx.artifact(output,'파지 후보 거절 근거')
+                raise Rejected(f'물체와 주변 깊이를 구분하기 어렵습니다 ({reason}). 물체 주변 가림을 확인해 주세요.')
+            previous=output.replace(ctx.folder/'first-observation.json')
+            ctx.artifact(previous,'재촬영 전 관측 근거')
+            ctx.check()
+            ctx.note(f'깊이 경계 재확인 ({reason}) · 현재 자세에서 한 번 다시 촬영합니다.')
+            request={k:v for k,v in value.items() if k not in ('snapshot','detections','prepared')}
+            value=self.detect(ctx,self._capture_held(ctx,request))
+
+    def _candidate_result(self, ctx, value, output):
         try:
-            prepared=self._compute(ctx,'candidates',snapshot=value['snapshot'],detections=value['detections'],
+            return self._compute(ctx,'candidates',snapshot=value['snapshot'],detections=value['detections'],
                 prompt=value['prompt'],output=output,camera_mode=value.get('camera_mode', self.options.get('camera_mode')),
-                location=value.get('location'))
+                location=value.get('location'), **({'cabinet_top': True} if value.get('operation') in CABINET_OPERATIONS else {}))
         except RuntimeError as exc:
             if str(exc).startswith('capture/candidate rejected:'):
                 if Path(output).is_file():ctx.artifact(output,'파지 후보 거절 근거')
                 raise Rejected(str(exc).split('\n')[0]) from exc
             raise
-        ctx.artifact(prepared,'현재 촬영에 연결된 파지 후보')
-        return dict(value,prepared=prepared)
 
     def plan(self, ctx, value):
         try:
             result=self._compute(ctx,'plan',prepared=value['prepared'],detections=value['detections'],
-                snapshot=value['snapshot'],output=str(ctx.folder/'checked'))
+                snapshot=value['snapshot'],output=str(ctx.folder/'checked'),
+                **({'pregrasp_check':True} if value.get('pregrasp_check') else {}))
         except RuntimeError as exc:
             if str(exc).startswith('no executable route:'):
                 path=ctx.folder/'checked/planning/report.json'
@@ -135,6 +162,21 @@ class PipelineBackend:
                 raise Rejected(str(exc).split('\n')[0]) from exc
             raise
         ctx.artifact(result['report'],'경로 계획·충돌 검사 결과')
+        margin=result.get('contact_margin')
+        if margin:
+            ctx.note(f"선택된 파지 후보 · 높이·손목 오차 가정 {margin['trials']}개 중 "
+                     f"{margin['passed']}개에서 양쪽 접촉과 고정 손가락 상판 여유 확인 (모델)",
+                     contact_margin=margin)
+            pads = margin.get('entry_pad_gaps_m')
+            if pads:
+                ctx.note(f"열린 패드 옆 여유 추정 · 고정 {pads['fixed']*1000:.1f} mm · 이동 {pads['moving']*1000:.1f} mm")
+        alignment=result.get('pinch_alignment')
+        if alignment:
+            angle=alignment['short_axis_angle_deg']
+            offset=alignment['longitudinal_center_offset_m']
+            message=(f'파지선과 짧은 축의 각도 {angle:.1f}° · 길이 중심에서 {offset*1000:.1f} mm'
+                     if offset is not None else f'파지선과 짧은 축의 각도 {angle:.1f}° · 대안 경로 선택')
+            ctx.note(message,pinch_alignment=alignment)
         height=result.get('contact_height_review')
         if height is not None:
             observed=height.get('object_observed_height_m')
@@ -151,7 +193,8 @@ class PipelineBackend:
         if self.mode not in ('live','station') or self.options.get('plan_only'):
             ctx.note('계획 확인 모드: 팔 경로를 전송하지 않습니다.')
             return value
-        self.hardware.execution_phase='load_checked_bundle'
+        self.hardware.execution_phase='plan_to_execution'
+        ctx.service()
         checked=self._compute(ctx,'load_checked',folder=value['bundle'],binding=dict(
             prepared=value['prepared'],snapshot=value['snapshot'],profile=self.hardware.profile,
             session_id=self.hardware.session_id,prompt=value.get('prompt'),
@@ -160,6 +203,19 @@ class PipelineBackend:
         # Context.wait keeps the single serial owner servicing measured state.
         ctx.check()
         self.after_motion=True  # Failed dispatch is ambiguous, never a free hand.
+        if value.get('pregrasp_check'):
+            folder, images, evidence = self.hardware.execute(ctx, checked, pregrasp_check=True)
+            self.hardware.abort()
+            if not self.hardware.stop_confirmed:
+                raise RuntimeError('점검 자세에서 정지를 확인할 수 없습니다.')
+            self._compute(ctx, 'save', folder=str(folder), images=images, evidence=evidence)
+            ctx.artifact(folder/'color.png','하강 직전 실제 손끝과 상판')
+            ctx.artifact(folder/'robot_capture.json','하강 직전 동기화된 관절과 리프트')
+            overlay=self._compute(ctx,'pregrasp_overlay',folder=str(folder),bundle=value['bundle'])
+            ctx.artifact(overlay,'하강 직전 실물 사진 · 모델이 예상한 양쪽 손끝')
+            return dict(status='PREGRASP_OBSERVED',physical_success=False,
+                        reason='열린 집게 점검 자세에서 새 촬영과 제어기 정지를 확인했습니다.',
+                        snapshot=str(folder),bundle=value['bundle'])
         self.hardware.execute(ctx,checked)
         return value
 

@@ -1,0 +1,160 @@
+{
+  "revision": "97bb04cb9d820a87266b976c5a4263c2d1f1de45",
+  "setting": "STEP 6 mobile-36-36, default tools.lib.step6_bench.trial(number=36,seed=36,shift=(0,0,0),drop=10,level='typical',fault=None,stow_delta=0). Software Mesa EGL, one simulated run per condition.",
+  "intervention": "In a separate Python process, multiply all three synthetic wheel encoder increments from ParityDrive.encoder_delta by 1.04 before quantization. Configured for the full run or only the transfer phase. No changes to control logic, tolerances, or the independent scorer. A diagnostic counterexample probe. The 4% factor is hypothetical and is neither an acceptance threshold nor a hardware measurement.",
+  "reference": "Existing output/step6/mobile-36-36.json. Goal relative displacement [0,180,-10] mm. Controller and scorer have a 5 mm limit on horizontal object placement. 'reason' reports the online outcome. 'success' and 'issues' come from independent scoring. The extra observed_horizontal_error_mm field is derived from rounded observed_move_mm.",
+  "baseline": {
+    "number": 36,
+    "reason": "complete",
+    "events_ms": {
+      "survey": 0,
+      "dock": 960,
+      "unfold": 10300,
+      "position": 12280,
+      "view": 15440,
+      "stage": 16000,
+      "to_view": 16900,
+      "inspect": 18680,
+      "clear": 19240,
+      "approach": 20000,
+      "straddle": 21300,
+      "descend": 23340,
+      "close": 24620,
+      "lift": 26960,
+      "hold": 28200,
+      "transfer": 28760,
+      "lower": 48760,
+      "open": 50360,
+      "retreat": 52740,
+      "withdraw": 54340,
+      "verify": 55880,
+      "stow": 56460,
+      "fold": 59540,
+      "return": 62080,
+      "stop": 71520
+    },
+    "unexpected": [],
+    "stopped": true,
+    "observed_move_mm": [
+      0.9846,
+      179.2582,
+      -9.9937
+    ],
+    "success": true,
+    "issues": [],
+    "final_error_mm": 1.3705,
+    "delta_mm": [
+      1.2129,
+      179.3619,
+      -10.0785
+    ],
+    "home_error_mm": 0.2613,
+    "base_carry_mm": 179.8931,
+    "observed_horizontal_error_mm": 1.2328
+  },
+  "all_phases": {
+    "number": 36,
+    "reason": "complete",
+    "events_ms": {
+      "survey": 0,
+      "dock": 960,
+      "unfold": 10300,
+      "position": 12280,
+      "view": 15440,
+      "stage": 16000,
+      "to_view": 16900,
+      "inspect": 18680,
+      "clear": 19240,
+      "approach": 20000,
+      "straddle": 21300,
+      "descend": 23320,
+      "close": 24600,
+      "lift": 26940,
+      "hold": 28180,
+      "transfer": 28740,
+      "lower": 48340,
+      "open": 49940,
+      "retreat": 52320,
+      "withdraw": 53920,
+      "verify": 55480,
+      "stow": 56060,
+      "fold": 59160,
+      "return": 61700,
+      "stop": 70700
+    },
+    "unexpected": [],
+    "stopped": true,
+    "observed_move_mm": [
+      0.9526,
+      179.0699,
+      -9.9821
+    ],
+    "success": false,
+    "issues": [
+      "missed_placement",
+      "missed_dock"
+    ],
+    "final_error_mm": 7.8481,
+    "delta_mm": [
+      1.0953,
+      172.2287,
+      -10.0785
+    ],
+    "home_error_mm": 0.3197,
+    "base_carry_mm": 172.9484,
+    "observed_horizontal_error_mm": 1.3314
+  },
+  "transfer_only": {
+    "number": 36,
+    "reason": "complete",
+    "events_ms": {
+      "survey": 0,
+      "dock": 960,
+      "unfold": 10300,
+      "position": 12280,
+      "view": 15440,
+      "stage": 16000,
+      "to_view": 16900,
+      "inspect": 18680,
+      "clear": 19240,
+      "approach": 20000,
+      "straddle": 21300,
+      "descend": 23340,
+      "close": 24620,
+      "lift": 26960,
+      "hold": 28200,
+      "transfer": 28760,
+      "lower": 48360,
+      "open": 49960,
+      "retreat": 52340,
+      "withdraw": 53940,
+      "verify": 55520,
+      "stow": 56100,
+      "fold": 59180,
+      "return": 61720,
+      "stop": 71100
+    },
+    "unexpected": [],
+    "stopped": true,
+    "observed_move_mm": [
+      0.9149,
+      179.4712,
+      -9.9869
+    ],
+    "success": false,
+    "issues": [
+      "missed_placement",
+      "missed_dock",
+      "missed_return"
+    ],
+    "final_error_mm": 7.4992,
+    "delta_mm": [
+      1.0914,
+      172.5807,
+      -10.0785
+    ],
+    "home_error_mm": 6.7836,
+    "base_carry_mm": 172.9731,
+    "observed_horizontal_error_mm": 1.0567
+  }
+}

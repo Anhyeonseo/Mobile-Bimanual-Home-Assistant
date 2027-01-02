@@ -13,10 +13,18 @@ FIRMWARE = 0x0002492D
 # and CS profile identify the firmware-side lift scale before host conversion.
 # firmware -> (commissioning profile CRC32, lift micrometres per revolution)
 PICK_BOARDS = {0x2492D: (2430209922, 84000), 0x2492E: (2696088964, 87287), 0x2492F: (3399362976, 87287), 0x24930: (3399362976, 87287)}
+# 2026-12-02: 0x24930 rebuilt from the same source/profile with only the three
+# wheel max_velocity_raw entries raised 100 -> 200 (lift unchanged); the image
+# differs from wheel-thermal-d614c03a468f by exactly those 3 bytes.
+WHEEL_RAW200_CRC32 = 3026452955
+WHEEL_RAW400_CRC32 = 1234194733  # same image, wheels 400 (2 bytes each), lift 100
+PICK_BOARD_ALTERNATES = {0x24930: (WHEEL_RAW200_CRC32, WHEEL_RAW400_CRC32)}
 
 
 def pick_board_scale(firmware, profile_crc32):
     if (firmware,profile_crc32)==(0x2492E,3399362976):return 87287
+    if profile_crc32 in PICK_BOARD_ALTERNATES.get(firmware, ()):
+        return PICK_BOARDS[firmware][1]
     board = PICK_BOARDS.get(firmware)
     if board is None or board[0] != profile_crc32:
         raise ValueError('unknown pick controller firmware/profile pair')

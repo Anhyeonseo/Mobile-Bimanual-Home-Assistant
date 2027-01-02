@@ -23,6 +23,12 @@ CONFIG = ROOT/'config/home_assistant'
 OWNER = 'pick-station'
 
 
+def read_while_held(read, check):
+    """Reacquire timing-only failures during a stationary hold using new I/O."""
+    from .unified_carry_inputs import UnifiedPlatformGuard, read_stationary_sample
+    return read_stationary_sample(read, check, time.perf_counter, UnifiedPlatformGuard.maximum_age_s)
+
+
 def prepare_execution_inputs(checked, profile, guard, options):
     """Pure bundle admission/image setup; no controller or camera handles.
 
@@ -110,10 +116,6 @@ class UnifiedPickHardware:
         self.diagnostic_context=ctx
         import serial
         from .camera_evidence import load_capture_profile
-        from .s2_rgbd_acquisition import Capture
-        from .stationary_rgbd import pick_depth_exposure_us
-        from functools import partial
-        from .pick_camera_process import PickCameraProcess
         # Load execution-only modules before holding torque starts. A cold
         # import must not consume the short measured-evidence lease later.
         from . import carry_bundle, device_ports
@@ -160,6 +162,8 @@ class UnifiedPickHardware:
         check_anchor_inventory(setup, json.loads((CONFIG/'arm_ranges.development.json').read_text()))
         if setup.get('startup_release'):
             ctx.note('받침 확인에 따라 남아 있던 모터 힘 해제 완료 · 전체 토크 OFF 실측 확인')
+        if top and self.options.get('map_navigation'):
+            self.travel_inventory = setup['unpowered_observations'][-1]
         if top:
             # inspect() has already proven this inventory window stationary with
             # all drives unpowered. Raw position is modulo one revolution, so
@@ -169,10 +173,8 @@ class UnifiedPickHardware:
             if not self.options.get('resume_height_source') and not TOP_RAW_OBSERVED[0] <= pos <= TOP_RAW_OBSERVED[1]:
                 ctx.note(f'과거 상단 관측값 {TOP_RAW_OBSERVED[0]}–{TOP_RAW_OBSERVED[1]}과 다름 · '
                          '사용자가 확인한 기계적 최상단에서 새 기준을 등록합니다.')
-        self.camera=self.resources.enter_context(PickCameraProcess(
-            partial(Capture,self.profile,self.reference,retain_frame=True,depth_exposure_us=pick_depth_exposure_us(self.options.get('camera_mode', 'wide'))),
-            self._consume))
-        ctx.note('카메라 별도 프로세스 준비 완료',camera_runtime=self.camera.runtime_info)
+        if not self.options.get('map_navigation'):
+            self.start_camera(ctx)
         ctx.check()
         boot=setup['commission_final']['boot_id']
         preview=UnifiedArmAdapter(self.transport,CONFIG/'arm_ranges.development.json',pick_board=board)
@@ -196,8 +198,10 @@ class UnifiedPickHardware:
             ctx.check()
             if time.monotonic()>deadline:raise TimeoutError('initial hold timed out')
             self.adapter.poll(OWNER);time.sleep(.01)
-        def observe():
-            ctx.check();self.camera.check();self.adapter.keepalive()
+        def read_preparation():
+            ctx.check()
+            if self.camera is not None:self.camera.check()
+            self.adapter.keepalive()
             sent=time.monotonic();packet=self.adapter.feedback_snapshot();received=time.monotonic()
             measured_hold_source(packet,self.anchor.positions_urad,self.adapter.motion_limits,sent,received)
             self.evidence.publish_mcu_snapshot(packet,sent,received,arms_safe=True,lift_hold=False,payload_safe=True)
@@ -208,6 +212,10 @@ class UnifiedPickHardware:
                 error.lift_status=asdict(status)
                 raise error
             return status
+        def observe():
+            if self.rising or getattr(self, 'base_moving', False):
+                return read_preparation()
+            return read_while_held(read_preparation, ctx.check)
         top_reference = None
         if top:
             def observe_top():
@@ -244,7 +252,32 @@ class UnifiedPickHardware:
         self.prepared=True
         while len(self.history)<3:
             ctx.pause(.05)
-        ctx.note('카메라·컨트롤러 유지 준비 완료',actual_lift_m=actual)
+        endpoint = '상단' if top else '하단'
+        ctx.note(f'컨트롤러 {endpoint} 유지 준비 완료' if self.camera is None else '카메라·컨트롤러 유지 준비 완료',actual_lift_m=actual)
+
+    def start_camera(self, ctx):
+        from .s2_rgbd_acquisition import Capture
+        from .stationary_rgbd import pick_depth_exposure_us
+        from functools import partial
+        from .pick_camera_process import PickCameraProcess
+        camera = PickCameraProcess(
+            partial(Capture, self.profile, self.reference, retain_frame=True,
+                    depth_exposure_us=pick_depth_exposure_us(self.options.get('camera_mode', 'wide'))),
+            self._consume)
+        if self.prepared:
+            # The controller owner keeps renewing its hold during D415 startup.
+            pending = self.jobs.submit(camera.__enter__)
+            try:
+                ctx.wait(pending)
+            except BaseException:
+                if not pending.cancel():
+                    pending.add_done_callback(lambda _: camera.__exit__(None, None, None))
+                raise
+            self.resources.push(camera)
+            self.camera = camera
+        else:
+            self.camera = self.resources.enter_context(camera)
+        ctx.note('카메라 별도 프로세스 준비 완료', camera_runtime=camera.runtime_info)
 
     def _consume(self, record, images):
         with self.lock:
@@ -254,7 +287,7 @@ class UnifiedPickHardware:
             inputs.add_frame(record,images)
 
     def tick(self):
-        if not self.prepared or self.stopped or self.rising:
+        if not self.prepared or self.stopped or self.rising or getattr(self,'base_moving',False):
             return
         # In-memory only: file/UI I/O belongs after STOP. Record both idle gaps
         # and transaction time so host stalls differ from slow serial replies.
@@ -275,9 +308,7 @@ class UnifiedPickHardware:
             self.service_trace.append(record)
 
     def _tick(self):
-        from .carry_live_inputs import joint_exposure, ObservationNotFresh
-        from .platform_preparation import measured_hold_source
-        self.camera.check()
+        if self.camera is not None:self.camera.check()
         if self.session is not None:
             index=min(self.session.index,len(self.session.program.stages)-1)
             phase=self.session.program.stages[index].name
@@ -298,6 +329,12 @@ class UnifiedPickHardware:
             with self.inputs.lock:
                 self.history=deque(self.inputs.joints,maxlen=80)
             return
+        context = getattr(self, 'diagnostic_context', None)
+        return read_while_held(self._read_idle_hold, context.check if context else lambda: None)
+
+    def _read_idle_hold(self):
+        from .carry_live_inputs import joint_exposure, ObservationNotFresh
+        from .platform_preparation import measured_hold_source
         self.adapter.keepalive()
         sent=time.monotonic();packet=self.adapter.feedback_snapshot();received=time.monotonic()
         measured_hold_source(packet,self.anchor.positions_urad,self.adapter.motion_limits,sent,received)
@@ -417,11 +454,146 @@ class UnifiedPickHardware:
         while len(self.history)<3:ctx.pause(.05)
         ctx.note('리프트 상승·정지 확인 완료 · 하단 관측 좌표 유지',actual_lift_m=height)
 
-    def execute(self, ctx, checked):
+    def reposition_for_pick(self, ctx, plan):
+        """Keep arm feedback and lift hold live on the same port throughout the base move."""
+        from .base_alignment import run_lateral_shift
+        from .platform_preparation import arm_observed_stationary, supported_lift_is_holding
+        if (not self.prepared or self.stopped or self.session is not None or self.inputs is not None
+                or not self.guard.supported_top or self.options.get('fixed_base_station') or self.evidence.transport_only):
+            raise ValueError('an empty top hold with measured wheel feedback is required')
+        ctx.service()
+        self.guard.require_fresh(time.monotonic())
+        mobile = self.mobile
+        status = mobile.status()
+        if not status.capabilities & 8:
+            raise ValueError('현재 STM32 펌웨어는 통합 주행 후 주차 확인을 지원하지 않습니다.')
+        def observe():
+            ctx.check()
+            status = self.observe_preparation()
+            if not supported_lift_is_holding(status):
+                raise RuntimeError('재배치 중 리프트 유지 관측 실패')
+            return status
+        path = ctx.folder/'base-motion.jsonl'
+        with path.open('x') as stream:
+            def log(event, **data):
+                if 'reply' in data:
+                    data['reply'] = asdict(data['reply'])
+                stream.write(json.dumps(dict(event=event,host_s=time.monotonic(),**data))+'\n')
+            log('plan',plan=plan)
+            self.base_moving = True
+            try:
+                motion = run_lateral_shift(plan, mobile=mobile, observe=observe, enter_transport=None,
+                    admit=lambda: arm_observed_stationary(observe, mobile, session=mobile.sequence+1),
+                    check=ctx.check, log=log, settle_ms=900)
+                observe()
+                log('parked',reply=mobile.park())
+            except BaseException:
+                self.abort()
+                raise
+            finally:
+                self.base_moving = False
+                ctx.artifact(path,'통합 제어기 주행·주차 기록')
+        self.history.clear()
+        with self.lock:
+            self.latest = None
+        self.execution_phase = 'holding'
+        ctx.service()
+        self.guard.require_fresh(time.monotonic())
+        return motion
+
+    def lateral_shift(self, ctx, plan):
+        """Empty-hand timed strafe, then whole-system STOP; this owner then retires.
+
+        Same order as the supervised S4 navigation trial. Transport mode makes
+        the session wheel-only, so arm use needs a fresh controller reset.
+        """
+        from .base_alignment import run_lateral_shift
+        from .platform_preparation import arm_observed_stationary, enter_base_transport
+        if (not self.prepared or self.stopped or self.session is not None or self.inputs is not None
+                or not self.guard.supported_top):
+            raise ValueError('empty supported top hold required before base alignment')
+        ctx.service()
+        self.guard.require_fresh(time.monotonic())
+        path=ctx.folder/'base-motion.jsonl'
+        def log(event,**data):
+            reply=data.get('reply')
+            if reply is not None:data['reply']=asdict(reply)
+            with path.open('a') as stream:
+                stream.write(json.dumps(dict(event=event,host_s=time.monotonic(),**data))+'\n')
+        def observe(allow_stop=False):
+            state=self.transport.heartbeat()
+            if state.stop_latched and not allow_stop:
+                raise RuntimeError('controller STOP latched during base alignment')
+            if self.evidence.transport_only:
+                return None  # firmware keeps the resident hold; arm evidence is wheel-only now
+            return self.observe_preparation()
+        self.base_moving=True
+        self.execution_phase='base_alignment'
+        try:
+            log('plan',plan=plan)
+            result=run_lateral_shift(plan,mobile=self.mobile,observe=observe,
+                enter_transport=lambda:enter_base_transport(observe,self.evidence),
+                admit=lambda:arm_observed_stationary(observe,self.mobile,transport_only=True),
+                check=ctx.check,log=log)
+            log('settled',**result)
+        finally:
+            # Always end with STOP, also after success.
+            try:
+                if self.evidence.transport_only:
+                    self._stop_after_transport(observe,log)
+                else:
+                    self.abort()
+            finally:
+                self.base_moving=False
+                if path.is_file():ctx.artifact(path,'베이스 정렬 명령·응답 기록')
+        ctx.note('바퀴 영속도 유지와 정지 확인 완료',base_motion=result)
+        return result
+
+    def _stop_after_transport(self, observe, log):
+        """Transport-scope STOP proof is ``base_confirmed`` (scope 1), as in the navigation trial."""
+        if not hasattr(self,'transport_before_stop'):
+            try:self.transport_before_stop=self.transport.timing_diagnostics()
+            except Exception as error:self.transport_before_stop={'error':str(error)}
+        self.stopped=True
+        error=None
+        try:self.stop.request()
+        except Exception as exc:error=exc
+        deadline=time.monotonic()+4
+        last=None
+        try:
+            while time.monotonic()<deadline:
+                try:observe(allow_stop=True)
+                except Exception as exc:last=str(exc)
+                try:status,_=self.stop.status()
+                except Exception as exc:
+                    last=str(exc);time.sleep(.03);continue
+                if status.base_confirmed:
+                    self.stop_confirmed=True
+                    log('stop_confirmed',scope=status.scope,state=status.state,flags=status.flags)
+                    return
+                time.sleep(.03)
+            raise RuntimeError('base stop not confirmed'+(': '+str(error) if error else '')
+                               +(' · last observation error: '+last if last else ''))
+        finally:
+            self._record_controller_diagnostics()
+
+    def execute(self, ctx, checked, *, pregrasp_check=False):
         from .unified_carry_inputs import UnifiedObservationReader
         from .carry_execution import build_carry_session
         program,model,proof,reference,mask,sweep,metadata=checked
+        if bool(pregrasp_check) != (model.get('inspection_only') is True):
+            raise ValueError('손끝 점검과 실물 파지의 경로 종류가 다릅니다.')
+        if self.guard.supported_top and not pregrasp_check and model.get('close_at_pregrasp') is not True:
+            raise ValueError('최상단 파지는 추가 하강 없이 닫는 경로로 다시 계획해야 합니다.')
         self.execution_phase='execution_input_setup'
+        gaps = []
+        for tick in reversed(self.service_trace):
+            if tick['phase'] not in ('plan_to_execution', 'compute:load_checked'):
+                break
+            if tick['gap_ms'] is not None:
+                gaps.append(tick['gap_ms'])
+        if gaps:
+            ctx.note(f'계획→실행 전환 · 상태 갱신 {len(gaps)}회 · 최대 갱신 공백 {max(gaps):.1f} ms')
         ctx.note('실행 자료 확인·관측 준비 중 · 제어기 상태 갱신 유지')
         ctx.service()
         inputs,calibration_review=ctx.wait(self.jobs.submit(
@@ -429,6 +601,10 @@ class UnifiedPickHardware:
         if calibration_review and not calibration_review['within_recorded_ranges']:
             ctx.note('과거 보정 시험 자세 범위 밖 · 관절 한계·충돌 검사 통과, 실제 위치 오차는 검증되지 않음',
                      calibration_review=calibration_review)
+        if pregrasp_check or (self.guard.supported_top and calibration_review
+                              and not calibration_review['within_recorded_ranges']):
+            from .pick_table_clearance import require_table_clearance
+            require_table_clearance(proof, pregrasp_check=pregrasp_check)
         # These checks use the observations acquired during the worker job,
         # never the pre-job cached pose. No dispatch on a changed anchor.
         if abs(program.planned_lift_m-self.guard.current_height)>.003:
@@ -452,7 +628,8 @@ class UnifiedPickHardware:
         self.execution_phase='session_start'
         self.session=build_carry_session(program,adapter=self.adapter,coordinated_stop=self.coordinated,transport_owner=OWNER,
             observe=self.reader.read,clock=time.monotonic,validate_current_scene=inputs.validate_stage,
-            observation_policy='snapshot_then_verify',ready_for_route=inputs.route_start_ready,recoverable_handoffs=True)
+            observation_policy='snapshot_then_verify',ready_for_route=inputs.route_start_ready,recoverable_handoffs=True,
+            pause_before_descent=pregrasp_check)
         self.session.start(OWNER)
         inputs.admit_snapshot()
         previous=None
@@ -463,20 +640,43 @@ class UnifiedPickHardware:
             if current!=previous:
                 ctx.note('팔 동작: '+inputs.phase,controller_state=self.session.state)
                 previous=current
+            if pregrasp_check and self.session.state=='AWAITING_DESCENT_CONFIRMATION':
+                ctx.progress('열린 집게 점검 자세 · 하강 전 RGB-D 재촬영')
+                return self.capture(ctx, subfolder='pregrasp-check')
             if self.session.state=='AWAITING_ROUTE_REPLAN':
+                from home_robot_tasks import demo_mode
+                if demo_mode.enabled() and any(h['stage']=='lift' for h in self.session.history):
+                    # Demo ends lifted: servo goals and heartbeat stay active, holding this pose.
+                    ctx.note('시연 모드 · 들어 올린 자세에서 유지 (운반 자세 전환 생략)')
+                    return
                 raise RuntimeError('handoff requires replan; automatic loaded recovery is not allowed')
             ctx.pause(.005)
+        if pregrasp_check:
+            raise RuntimeError('하강 전 점검 자세에 도달하지 못했습니다.')
         if self.contact_tcp is None:
             raise RuntimeError('measured grasp reference pose missing')
 
     def hold_pose(self):
         if self.session is None or self.session.state!='HOLDING' or not self.history:
             raise ValueError('stationary post-pick hold required')
-        self.guard.require_fresh(time.monotonic())
-        sample=self.history[-1]
-        if not 0<=time.monotonic()-sample.lower_s<=.2:
-            raise ValueError('post-pick joints stale')
-        return np.asarray(sample.positions_rad),self.inputs.fk(sample.positions_rad)
+        def measured_pose():
+            self.guard.require_fresh(time.monotonic())
+            sample = self.history[-1]
+            if not 0 <= time.monotonic()-sample.lower_s <= .2:
+                from .carry_live_inputs import ObservationNotFresh
+                raise ObservationNotFresh('post-pick joints stale')
+            return np.asarray(sample.positions_rad), self.inputs.fk(sample.positions_rad)
+
+        from .carry_live_inputs import ObservationNotFresh
+        try:
+            return measured_pose()
+        except ObservationNotFresh:
+            def refresh():
+                self.reader.refresh()
+                with self.inputs.lock:
+                    self.history = deque(self.inputs.joints, maxlen=80)
+                return measured_pose()
+            return read_while_held(refresh, self.diagnostic_context.check)
 
     def confirm_verification_frame(self, ctx, snapshot, detection_path, prompt):
         """Recheck the verified object's depth/pixels in a fresh held frame.
@@ -553,9 +753,12 @@ class UnifiedPickHardware:
         self.guard.require_fresh(time.monotonic())
         from .platform_preparation import measured_hold_source
         from .carry_live_inputs import joint_exposure
-        sent=time.monotonic();packet=self.adapter.feedback_snapshot();received=time.monotonic()
-        measured_hold_source(packet,packet.positions_urad,self.adapter.motion_limits,sent,received)
-        sample=joint_exposure(packet,sent,received)
+        def read_next_anchor():
+            self.adapter.keepalive()
+            sent=time.monotonic();packet=self.adapter.feedback_snapshot();received=time.monotonic()
+            measured_hold_source(packet,packet.positions_urad,self.adapter.motion_limits,sent,received)
+            return packet, joint_exposure(packet,sent,received)
+        packet,sample=read_while_held(read_next_anchor,ctx.check)
         with self.lock:
             self.session=self.inputs=self.reader=None
             self.latest=None

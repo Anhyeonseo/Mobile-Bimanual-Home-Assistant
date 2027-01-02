@@ -30,7 +30,7 @@ fi
 mkdir -p "$task_root/output/pick-request-review"
 task_output=$(mktemp -d "$task_root/output/pick-request-review/request-XXXXXXXX")
 rsync -a --protect-args --include='*/' --include='*.json' --include='*.jsonl' \
-    --include='color.png' --include='depth_aligned.png' --exclude='*' \
+    --include='color.png' --include='depth_aligned.png' --include='planned-fingers.png' --exclude='*' \
     "$task_host:$task_remote/" "$task_output/"
 printf '%s\n' "$task_remote" > "$task_output/source-request.txt"
 printf 'SAVED_REQUEST: %s\nMOTION_COMMANDS: 0\n' "$task_output"

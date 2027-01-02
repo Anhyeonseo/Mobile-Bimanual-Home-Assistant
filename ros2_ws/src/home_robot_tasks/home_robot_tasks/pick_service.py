@@ -19,6 +19,8 @@ import uuid
 
 from .pick_target import parse_pick_request, translate_target
 
+CABINET_OPERATIONS = ('cabinet-pick', 'cabinet-align')
+
 STAGES = (
     ('CAPTURING', '새 촬영', 'capture'),
     ('DETECTING', '물체 탐지', 'detect'),
@@ -152,7 +154,7 @@ class PickStation:
             return result
 
     def submit(self, text, *, operation=None, supported_empty_bottom=False, supported_empty_top=False,
-               supported_startup_release=False, scene_unchanged=False):
+               supported_startup_release=False, scene_unchanged=False, initial_pose=None):
         try:
             target, prompt, location = parse_pick_request(text)
         except ValueError as exc:
@@ -170,6 +172,10 @@ class PickStation:
                 operation = self.backend.check_operation(operation, supported_empty_bottom, supported_empty_top)
             elif operation is not None or supported_empty_bottom or supported_empty_top or supported_startup_release:
                 raise Rejected('현재 실행 모드에서 지원하지 않는 요청입니다.')
+            if operation in CABINET_OPERATIONS and initial_pose is not None and (
+                    not isinstance(initial_pose, (list, tuple)) or len(initial_pose) != 3
+                    or not all(type(v) in (int, float) and math.isfinite(v) for v in initial_pose)):
+                raise Rejected('요청에 포함된 기존 지도 좌표 형식이 잘못됐습니다.')
             identifier = uuid.uuid4().hex
             self.pending = dict(id=identifier, text=text.strip(), target=target, prompt=prompt,
                                 submitted_at=datetime.now(timezone.utc).isoformat())
@@ -273,6 +279,21 @@ class PickStation:
                 stages=stages[:-1]+(('VERIFYING','동작 완료 확인','verify'),)
             if request.get('operation')=='resume-top-pick':
                 stages=(('PREPARING_PICK','이전 관측·현재 자세 연결','prepare_resume'),)+STAGES[3:]
+            if request.get('operation') in ('top-align-pick', 'cabinet-pick'):
+                stages = STAGES[:3] + (
+                    ('PLANNING', '현재 위치 계획 · 필요 시 재배치·재계획', 'plan_with_reposition'),
+                    STAGES[4], ('VERIFYING', '동작 완료 확인', 'verify'))
+            if request.get('operation') == 'cabinet-align':
+                stages = STAGES[:3] + (('ALIGNING', '파지 위치 정렬·도달 확인', 'align_cabinet'),)
+            if request.get('operation') in CABINET_OPERATIONS:
+                navigation = (('NAVIGATING', '수납장까지 지도 주행', 'navigate_cabinet'),)
+                if request.get('supported_empty_bottom'):
+                    navigation += (('LIFTING', '하단 관측·리프트 상승', 'prepare_cabinet_height'),)
+                stages = navigation + stages
+            if request.get('operation')=='top-pregrasp-check':
+                stages=STAGES[:4]+(('EXECUTING','열린 집게 접근·재촬영','execute'),)
+            if request.get('operation')=='top-align':
+                stages=STAGES[:3]+(('ALIGNING','베이스 좌우 정렬','align'),)
         with self.lock:
             self.active = True
             self.assets.clear()
@@ -316,6 +337,10 @@ class PickStation:
                 with self.lock:
                     stage.update(status='done', seconds=time.monotonic()-started)
             allowed = ('OBSERVED_ONLY',) if camera_only else ('SUCCEEDED', 'FAILED', 'UNVERIFIED', 'PLANNED_ONLY')
+            if request.get('operation') == 'cabinet-align':
+                allowed = ('ALIGNED',)
+            if request.get('operation')=='top-pregrasp-check':
+                allowed=('PREGRASP_OBSERVED',)
             if not isinstance(value, dict) or value.get('status') not in allowed:
                 raise ValueError('explicit verification outcome required')
             if (camera_only or self.backend.mode not in ('live', 'station')) and value.get('physical_success') is True:

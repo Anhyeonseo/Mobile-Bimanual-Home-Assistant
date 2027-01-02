@@ -5,7 +5,10 @@ from hashlib import sha256
 REVISION = '05b1ae603e6b1fbe57a99992db17ba85ac86e7fb'
 TOP_BOARD = (0x2492E, 2696088964)
 RISE_BOARD = (0x24930, 3399362976)
-RISE_BOARDS = ((0x2492E, 3399362976), (0x2492F, 3399362976), RISE_BOARD)
+RISE_BOARD_WHEEL_RAW200 = (0x24930, 3026452955)  # same image, wheel limit 200
+RISE_BOARD_WHEEL_RAW400 = (0x24930, 1234194733)  # same image, wheel limit 400
+RISE_BOARDS = ((0x2492E, 3399362976), (0x2492F, 3399362976), RISE_BOARD, RISE_BOARD_WHEEL_RAW200,
+               RISE_BOARD_WHEEL_RAW400)
 TOP_BOARDS = (TOP_BOARD, *RISE_BOARDS)
 # Recorded full travel; independent of the old floor-height conversion.
 # config/home_assistant/lift_geometry.measured.json: descent_encoder_delta_raw.
@@ -218,7 +221,8 @@ def audit_top_program(program, profile, *, expected_lift_m=TOP_MODEL_M):
     if (not 0 <= program.planned_lift_m <= planning_lift_limit(profile)
             or abs(program.planned_lift_m - expected_lift_m) > .002001 or program.hypothetical_lift):
         raise ValueError('상단 계획 높이와 등록 기준이 다릅니다.')
-    contact_stages = {'approach', 'close', 'probe', 'lift'}
+    contact_stages = ({'open','pregrasp'} if getattr(program,'inspection_only',False) else
+                      {'approach', 'close', 'probe', 'lift'})
     seen = set(); reviewed = []
     for stage in program.stages:
         if stage.name in contact_stages:

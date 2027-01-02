@@ -121,11 +121,17 @@ def select_observation(answer,observations,profile,meta,source,label,location):
             continue
         points[field] = s2.optical_to_base(profile['base_from_optical'], o[field])
     if not points:
-        return dict(answer, status='REOBSERVE', reason='no_3d_point')
+        return dict(answer, status='REOBSERVE', reason='no_3d_point',
+                    next_observation=target_depth_observation(box))
     return dict(answer, status='TARGET_DISPLAY_ONLY', label=label, box_xyxy=box, observation_index=index,
                 source_sha256=source, calibration_id=profile['calibration_id'],
                 base_points_m=points, point_semantics='measured surface point / visible surface center; neither is a jaw contact',
                 **({'target_selection': choice['target_selection']} if choice.get('target_selection') else {}))
+
+
+def target_depth_observation(box):
+    return dict(action='recapture_target_depth', roi_xyxy=box,
+                retryable=True, robot_motion_required=False)
 
 
 def choose_observation(observations, capture_id, profile, meta, source, label, location):
@@ -142,7 +148,7 @@ def choose_observation(observations, capture_id, profile, meta, source, label, l
             raise ValueError('unknown observation status')
         # A detected object with unusable depth still occupies its image position.
         # Dropping it could turn the right-hand cup into a false 'left cup'.
-        if o['label'] == label and (o['status'] != 'rejected' or o.get('failure')=='INVALID_DEPTH'):
+        if o.get('on_requested_support', True) and o['label'] == label and (o['status'] != 'rejected' or o.get('failure')=='INVALID_DEPTH'):
             box = np.asarray(o['box_xyxy'], dtype=float)
             if (box.shape != (4,) or not np.isfinite(box).all() or not 0 <= box[0] < box[2] <= meta['color_intrinsics']['width']
                     or not 0 <= box[1] < box[3] <= meta['color_intrinsics']['height']):
@@ -187,6 +193,7 @@ def choose_observation(observations, capture_id, profile, meta, source, label, l
     box, o, index = candidates[0]
     if o['status'] != 'accepted':
         return dict(status='REOBSERVE', reason=o.get('reason'),
+                    next_observation=target_depth_observation(box),
                     **({'target_selection': selection} if selection else {}))
     return dict(status='SELECTED', observation_index=index, box_xyxy=box,
                 **({'target_selection': selection} if selection else {}))

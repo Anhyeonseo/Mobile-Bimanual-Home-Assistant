@@ -23,11 +23,21 @@ def validate_pick_plan(report_path, prepared, mobile_mesh_dir, output, *, sessio
     kwargs = {} if session_factory is None else {'session_factory': session_factory}
     summary['native_geometry'] = validate_native(
         program, inputs, Path(mobile_mesh_dir), output/'moveit', **kwargs)
-    faults = (None, 'no_follow', 'slip', 'empty_close', 'timeout', 'dispatch',
-              'stale', 'cancel', 'base_moved', 'stop_unconfirmed')
-    summary['rehearsals'] = [simulate(program, fault=fault) for fault in faults]
-    summary['simulation_passed'] = [r['state'] for r in summary['rehearsals']] == (
-        ['HOLDING'] + ['FAILED']*6 + ['CANCELLED', 'FAILED', 'STOPPING'])
+    if program.inspection_only:
+        from home_robot_tasks.pick_table_clearance import require_table_clearance
+        require_table_clearance(summary,pregrasp_check=True)
+        trials=[simulate(program,pause_before_descent=True,checkpoint_action=action)
+                for action in ('cancel','stale')]
+        summary['rehearsals']=trials
+        summary['simulation_passed']=all(r['checkpoint_ticks']>=200 and
+            [s['stage'] for s in r['stages']]==['open','pregrasp'] and r['simulated_stop_calls']>0
+            and r['state']==expected for r,expected in zip(trials,('CANCELLED','FAILED'),strict=True))
+    else:
+        faults = (None, 'no_follow', 'slip', 'empty_close', 'timeout', 'dispatch',
+                  'stale', 'cancel', 'base_moved', 'stop_unconfirmed')
+        summary['rehearsals'] = [simulate(program, fault=fault) for fault in faults]
+        summary['simulation_passed'] = [r['state'] for r in summary['rehearsals']] == (
+            ['HOLDING'] + ['FAILED']*6 + ['CANCELLED', 'FAILED', 'STOPPING'])
     if not summary['simulation_passed']:
         raise ValueError('execution rehearsal failed')
     summary['status'] = 'OFFLINE_PREFLIGHT_PASSED'

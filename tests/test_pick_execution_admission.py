@@ -18,7 +18,7 @@ def test_slow_admission_keeps_owner_servicing_and_rechecks_live_anchor(monkeypat
     h.history.append(NS(positions_rad=(0.,)*12))
     p=NS(planned_lift_m=.63,stages=[NS(points=[NS(positions_rad=(0.,)*12)])])
     model=dict(lift_reference_basis=pick_calibration.TOP_BASIS,
-               calibration_revision=pick_calibration.REVISION,approach_mode='vertical',
+               calibration_revision=pick_calibration.REVISION,approach_mode='vertical',close_at_pregrasp=True,
                fk={},profile={'base_from_optical':None})
     checked=(p,model,{},None,None,None,{'aligned_depth_intrinsics':None})
     monkeypatch.setattr(carry_bundle,'sha',lambda _: 'hash')
@@ -49,6 +49,18 @@ def test_slow_admission_keeps_owner_servicing_and_rechecks_live_anchor(monkeypat
         assert worker_threads and owner not in worker_threads
         assert h.session is None and h.inputs is None
     finally:h.jobs.shutdown()
+
+
+def test_normal_top_pick_rejects_previous_descent_bundle_before_dispatch():
+    hardware=UnifiedPickHardware({})
+    hardware.guard=NS(supported_top=True)
+    try:
+        checked=(None,{'approach_mode':'vertical'},None,None,None,None,None)
+        with pytest.raises(ValueError,match='추가 하강 없이'):
+            hardware.execute(None,checked)
+        assert hardware.session is None
+    finally:
+        hardware.jobs.shutdown()
 
 
 def test_service_trace_distinguishes_owner_gap_from_failed_transaction(monkeypatch):

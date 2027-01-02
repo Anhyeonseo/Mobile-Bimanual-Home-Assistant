@@ -125,6 +125,21 @@ def test_rgbd_clock_rejects_hardware_domain_and_wall_steps():
     with pytest.raises(ValueError):clock.convert(1000950.,'timestamp_domain.global_time')
 
 
+def test_camera_clock_discards_delayed_pairs_on_startup_and_conversion():
+    from home_robot_tasks.s2_rgbd_acquisition import GlobalClock
+    mono = iter([10., 10.010, 10.010, 10.010, 10.020, 10.034, 10.034, 10.034, 10.034])
+    wall = iter([1234., 1000.010, 2345., 1000.034])
+    clock = GlobalClock(wall=wall.__next__, mono=mono.__next__)
+    assert clock.convert(1000000., 'timestamp_domain.global_time') == pytest.approx(10.)
+
+
+def test_camera_clock_stops_after_consecutive_delayed_pairs():
+    from home_robot_tasks.s2_rgbd_acquisition import GlobalClock
+    mono = iter([10., 10.01, 10.01, 10.02, 10.02, 10.03])
+    with pytest.raises(ValueError, match='3 consecutive measurements'):
+        GlobalClock(wall=lambda: 1000., mono=mono.__next__)
+
+
 def test_association_accounts_for_motor_read_interval():
     from home_robot_tasks.s2_rgbd_acquisition import association
     motors={'samples':[{'acquired_s':10.,'time_uncertainty_s':.01},{'acquired_s':10.02,'time_uncertainty_s':.01}]}

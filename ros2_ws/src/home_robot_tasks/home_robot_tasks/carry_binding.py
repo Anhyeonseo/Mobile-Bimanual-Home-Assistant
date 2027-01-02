@@ -75,7 +75,8 @@ def bind_grasp(arm, review, group, index, payload, installed_left_jaw, *,
                maximum_tilt_rad=None, orientation_evidence=None, hypothetical_lift_m=None,
                jaw_sign=1, entry_clearance_m=.004, fixed_finger_clearance_m=0., grasp_policy=None,
                close_allowance_m=RIGID_CLOSE_ALLOWANCE_M, close_extra_raw=0, approach_mode='tool_axis',
-               contact_clearance_m=0., support_normal_base=(0.,0.,1.)):
+               contact_clearance_m=0., support_normal_base=(0.,0.,1.), close_at_pregrasp=False,
+               grasp_base_x_offset_m=0.):
     """Return (offline candidate, jaw command preview); neither authorizes motion.
 
     An IK pregrasp seed is not a path. MoveIt must subsequently plan/check the
@@ -91,7 +92,10 @@ def bind_grasp(arm, review, group, index, payload, installed_left_jaw, *,
             payload.source_sha256 != review.get('source_sha256') or
             payload.calibration_id != arm.profile['calibration_id']):
         raise PlanRejected('payload, grasp and robot must share the capture and fixed lift')
-    if not .005 <= approach_distance_m <= .05:
+    if close_at_pregrasp and approach_mode != 'vertical':
+        raise ValueError('closing at pregrasp requires a vertical entry')
+    minimum_distance=0. if close_at_pregrasp else .005
+    if not minimum_distance <= approach_distance_m <= .05:
         raise ValueError('bounded approach distance required')
     if (not np.isfinite(fixed_finger_clearance_m)
             or not 0 <= fixed_finger_clearance_m <= .010
@@ -110,10 +114,6 @@ def bind_grasp(arm, review, group, index, payload, installed_left_jaw, *,
         object_pose=geo.rigid(payload.base_from_object)
         target_vertices=np.asarray(payload.mesh['vertices'])@object_pose[:3,:3].T+object_pose[:3,3]
     grip=_bound_candidate(review,group,source,arm,target_vertices_base=target_vertices)
-    close=closure_plan(arm.jaw,source,entry_clearance_m=entry_clearance_m,close_allowance_m=close_allowance_m,close_extra_raw=close_extra_raw)
-    gap=installed_left_jaw.preview(close)
-    if gap['status'] not in ('MEASURED_GAP_PREVIEW','NOMINAL_STL_GAP_PREVIEW'):
-        raise PlanRejected(gap['status'])
     # GraspNet Y points from the fixed side to the moving side (-TCP X).
     # Align the fixed face with the observed low contact, independent of the
     # entry opening. Centring the OPEN gap would leave the fixed finger outside
@@ -121,16 +121,26 @@ def bind_grasp(arm, review, group, index, payload, installed_left_jaw, *,
     fixed_extent=-source['closing_section']['low_m']
     shift=fixed_extent-source['width_m']/2
     grip[:3,3]+=grip[:3,0]*shift
+    if not np.isfinite(grasp_base_x_offset_m):
+        raise ValueError('finite base X grasp offset required')
+    # Direct closure has one endpoint. Select the line at its final height
+    # and fore/aft aim before measuring its two boundaries on the fixed scene.
+    before_trim=grip[:3,3].copy()
+    if close_at_pregrasp:
+        if target_vertices is None:
+            raise PlanRejected('direct closure requires observed target geometry')
+        grip[0,3]+=grasp_base_x_offset_m
+        grip[2,3]+=approach_distance_m
     section_binding=None
     if target_vertices is not None:
         grip,effective,section_binding=bind_observed_fixed_contact(
             arm,grip,target_vertices,entry_clearance_m=entry_clearance_m)
         source=dict(source,**effective)
-        close=closure_plan(arm.jaw,source,entry_clearance_m=entry_clearance_m,close_allowance_m=close_allowance_m,close_extra_raw=close_extra_raw)
-        gap=installed_left_jaw.preview(close)
-        if gap['status'] not in ('MEASURED_GAP_PREVIEW','NOMINAL_STL_GAP_PREVIEW'):
-            raise PlanRejected(gap['status'])
         fixed_extent=source['width_m']/2
+    close=closure_plan(arm.jaw,source,entry_clearance_m=entry_clearance_m,close_allowance_m=close_allowance_m,close_extra_raw=close_extra_raw)
+    gap=installed_left_jaw.preview(close)
+    if gap['status'] not in ('MEASURED_GAP_PREVIEW','NOMINAL_STL_GAP_PREVIEW'):
+        raise PlanRejected(gap['status'])
     observed_object=geo.rigid(payload.base_from_object)
     held_object=observed_object.copy()
     planned_slide=np.zeros(3)
@@ -148,6 +158,9 @@ def bind_grasp(arm, review, group, index, payload, installed_left_jaw, *,
         planned_slide=contact_clearance_m*tangent/projection
         grip[:3,3]+=planned_slide
         held_object[:3,3]+=planned_slide
+    if not close_at_pregrasp:
+        before_trim=grip[:3,3].copy()
+        grip[0,3]+=grasp_base_x_offset_m
     seed=checked_joints(arm,[review['left_anchor_rad'][n] for n in geo.JOINTS[:5]])
     # Roll is free only for an observed pinch-line section. Legacy rectangular
     # sampling bands cannot justify changing the approach orientation.
@@ -157,11 +170,20 @@ def bind_grasp(arm, review, group, index, payload, installed_left_jaw, *,
         # Seed the contact IK with the field-observed extended arm posture.
         # MoveIt still connects from the actual measured twelve-joint start.
         seed = np.clip([seed[0], 1.032, -.239, .127, seed[4]], arm.lo, arm.hi)
-    ok,pre_joints,grip,fit=fit_pregrasp(arm,grip,seed,approach_distance_m,contact_roll=contact_roll,
+    ok,pre_joints,grip,fit=fit_pregrasp(arm,grip,seed,0. if close_at_pregrasp else approach_distance_m,contact_roll=contact_roll,
                                      fixed_finger_clearance_m=fixed_finger_clearance_m,grasp_policy=grasp_policy,
                                      approach_mode=approach_mode)
+    fit.update(grasp_base_x_offset_m=grasp_base_x_offset_m,
+               untrimmed_contact_xyz_base_m=before_trim.tolist())
     if not ok:
         raise PregraspRejected(fit)
+    if close_at_pregrasp:
+        # Preserve the observed payload in world coordinates. An elevated hand
+        # must still intersect the object on the real jaw closing line.
+        grip=arm.fk(pre_joints)[0]
+        source_pose=np.asarray(fit['source_base_from_grasp_tcp'])
+        fit.update(planned_base_from_grasp_tcp=grip.tolist(),
+                   pinch_center_displacement_m=float(np.linalg.norm(grip[:3,3]-source_pose[:3,3])))
     relative=np.linalg.inv(grip)@held_object
     constraint=None
     if upright_object_axis is not None:
@@ -181,6 +203,10 @@ def bind_grasp(arm, review, group, index, payload, installed_left_jaw, *,
         review['capture_id'],pre_joints,grip,relative,tuple(payload.size_m),
         angle(gap['entry_raw']),angle(held_raw),constraint,payload.mesh,
         observed_object if contact_clearance_m else None,contact_clearance_m)
+    if close_at_pregrasp:
+        from .carry_planning import fixed_contact_review
+        if not fixed_contact_review(arm,candidate)['accepted']:
+            raise PlanRejected('object is outside the jaw contact section at pregrasp height')
     preview_key='measured_gap_preview' if gap['status']=='MEASURED_GAP_PREVIEW' else 'nominal_gap_preview'
     return candidate, dict(closure=close,**{preview_key:gap},
                            observed_directed_section=section_binding,

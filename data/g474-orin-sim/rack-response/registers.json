@@ -1,0 +1,165 @@
+{
+  "simulation_only": true,
+  "trials": [
+    {
+      "axis": 6,
+      "delayed": false,
+      "blocked": false,
+      "request_mm": 7.0,
+      "elapsed_ms": 1140,
+      "state": "RUNNING",
+      "reason": null,
+      "stop_confirmation_ms": 180
+    },
+    {
+      "axis": 6,
+      "delayed": false,
+      "blocked": false,
+      "request_mm": 45.0,
+      "elapsed_ms": 1240,
+      "state": "RUNNING",
+      "reason": null,
+      "stop_confirmation_ms": 180
+    },
+    {
+      "axis": 6,
+      "delayed": false,
+      "blocked": true,
+      "request_mm": 7.0,
+      "elapsed_ms": 240,
+      "state": "STOPPING",
+      "reason": "jaw_obstruction/left/closing",
+      "stop_confirmation_ms": 180
+    },
+    {
+      "axis": 6,
+      "delayed": false,
+      "blocked": true,
+      "request_mm": 45.0,
+      "elapsed_ms": 240,
+      "state": "STOPPING",
+      "reason": "jaw_obstruction/left/opening",
+      "stop_confirmation_ms": 180
+    },
+    {
+      "axis": 6,
+      "delayed": true,
+      "blocked": false,
+      "request_mm": 7.0,
+      "elapsed_ms": 1160,
+      "state": "RUNNING",
+      "reason": null,
+      "stop_confirmation_ms": 200
+    },
+    {
+      "axis": 6,
+      "delayed": true,
+      "blocked": false,
+      "request_mm": 45.0,
+      "elapsed_ms": 1260,
+      "state": "RUNNING",
+      "reason": null,
+      "stop_confirmation_ms": 200
+    },
+    {
+      "axis": 6,
+      "delayed": true,
+      "blocked": true,
+      "request_mm": 7.0,
+      "elapsed_ms": 260,
+      "state": "STOPPING",
+      "reason": "jaw_obstruction/left/closing",
+      "stop_confirmation_ms": 200
+    },
+    {
+      "axis": 6,
+      "delayed": true,
+      "blocked": true,
+      "request_mm": 45.0,
+      "elapsed_ms": 260,
+      "state": "STOPPING",
+      "reason": "jaw_obstruction/left/opening",
+      "stop_confirmation_ms": 200
+    },
+    {
+      "axis": 13,
+      "delayed": false,
+      "blocked": false,
+      "request_mm": 7.0,
+      "elapsed_ms": 1140,
+      "state": "RUNNING",
+      "reason": null,
+      "stop_confirmation_ms": 180
+    },
+    {
+      "axis": 13,
+      "delayed": false,
+      "blocked": false,
+      "request_mm": 45.0,
+      "elapsed_ms": 1240,
+      "state": "RUNNING",
+      "reason": null,
+      "stop_confirmation_ms": 180
+    },
+    {
+      "axis": 13,
+      "delayed": false,
+      "blocked": true,
+      "request_mm": 7.0,
+      "elapsed_ms": 240,
+      "state": "STOPPING",
+      "reason": "jaw_obstruction/right/closing",
+      "stop_confirmation_ms": 180
+    },
+    {
+      "axis": 13,
+      "delayed": false,
+      "blocked": true,
+      "request_mm": 45.0,
+      "elapsed_ms": 240,
+      "state": "STOPPING",
+      "reason": "jaw_obstruction/right/opening",
+      "stop_confirmation_ms": 180
+    },
+    {
+      "axis": 13,
+      "delayed": true,
+      "blocked": false,
+      "request_mm": 7.0,
+      "elapsed_ms": 1160,
+      "state": "RUNNING",
+      "reason": null,
+      "stop_confirmation_ms": 200
+    },
+    {
+      "axis": 13,
+      "delayed": true,
+      "blocked": false,
+      "request_mm": 45.0,
+      "elapsed_ms": 1260,
+      "state": "RUNNING",
+      "reason": null,
+      "stop_confirmation_ms": 200
+    },
+    {
+      "axis": 13,
+      "delayed": true,
+      "blocked": true,
+      "request_mm": 7.0,
+      "elapsed_ms": 260,
+      "state": "STOPPING",
+      "reason": "jaw_obstruction/right/closing",
+      "stop_confirmation_ms": 200
+    },
+    {
+      "axis": 13,
+      "delayed": true,
+      "blocked": true,
+      "request_mm": 45.0,
+      "elapsed_ms": 260,
+      "state": "STOPPING",
+      "reason": "jaw_obstruction/right/opening",
+      "stop_confirmation_ms": 200
+    }
+  ]
+}

@@ -38,8 +38,8 @@ def bundle(report_path,prepared_path,proof_dir,snapshot,mask,output):
         if sha(snapshot/name)!=checksum:raise ValueError('capture changed')
     report,profile,geometry,arms,boxes=inputs
     arm=arms['left'];alignment=profile['arms']['left']['alignment']
-    model=dict(profile=profile,jaw_basis=report.get('jaw_basis','measured_front'),
-        approach_mode=report.get('approach_mode','tool_axis'),
+    model=dict(inspection_only=program.inspection_only,profile=profile,jaw_basis=report.get('jaw_basis','measured_front'),
+        approach_mode=report.get('approach_mode','tool_axis'), close_at_pregrasp=report.get('close_at_pregrasp',False),
         grasp_posture_policy=report.get('grasp_posture_policy'),
         jaw_geometry_physically_verified=False,
         range_sha256=sha(ROOT/'config/home_assistant/arm_ranges.development.json'),

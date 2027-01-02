@@ -25,7 +25,7 @@ def check(options):
     for snapshot in model_snapshots(root):
         path=artifacts/snapshot
         if not path.is_dir():files.append(str(path))
-    if options.get('candidate_source') in ('graspnet','graspnet-first'):
+    if options.get('candidate_source') in ('graspnet','graspnet-first','graspnet-so101'):
         for path in (artifacts/'models/checkpoint-rs.tar',artifacts/'graspnet-baseline'):
             if not path.exists():files.append(str(path))
     meshes=Path(options['mobile_mesh_dir'])

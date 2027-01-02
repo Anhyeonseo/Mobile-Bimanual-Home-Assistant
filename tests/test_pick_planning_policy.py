@@ -39,6 +39,9 @@ def test_web_and_saved_capture_use_identical_geometry_and_arrival_basis(
         runtime.plan(prepared, None, None, output)
     replay = station_plan_options(prepared, output/'planning', meshes)
     assert calls == [vars(replay)]
+    assert replay.approach_distance_m == (0. if expected == 'vertical' else .02)
+    assert replay.grasp_base_x_offset_m == (-.005 if expected == 'vertical' else 0.)
+    assert replay.close_at_pregrasp == (expected == 'vertical')
     assert replay.approach_mode == expected
     assert replay.nominal_jaw and replay.exhaust_candidates
     assert replay.entry_clearance_mm-replay.contact_clearance_mm == 4

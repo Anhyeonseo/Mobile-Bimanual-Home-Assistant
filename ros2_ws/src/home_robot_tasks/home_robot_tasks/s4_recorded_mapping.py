@@ -61,10 +61,10 @@ def encoder_path(records, geometry):
         timestamp_basis='host command/reply midpoint, wheel acquisitions are sequential')
 
 
-def scan_points(scan,mount,odom=None):
+def scan_points(scan,mount,odom=None,*,minimum_range=.25):
     ranges=np.array(scan['ranges'],dtype=float)
     angles=scan['angle_min']+np.arange(len(ranges))*scan['angle_increment']
-    valid=np.isfinite(ranges)&(ranges>=.25)&(ranges<=3.5)
+    valid=np.isfinite(ranges)&(ranges>=minimum_range)&(ranges<=3.5)
     p=np.column_stack((ranges[valid]*np.cos(angles[valid]),ranges[valid]*np.sin(angles[valid]),np.ones(valid.sum())))
     p=(mount@p.T).T
     if odom is not None:

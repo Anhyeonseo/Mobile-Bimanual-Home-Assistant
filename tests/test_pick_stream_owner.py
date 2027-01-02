@@ -22,7 +22,7 @@ def test_prepared_station_retains_single_owner_through_carry_routes(monkeypatch,
     stops=[]
     stop=NS(request=lambda *a:stops.append(a),poll=lambda *a:NS(status='STOPPED'))
     session=build_carry_session(p,adapter=adapter,coordinated_stop=stop,observe=lambda:None,
-        clock=clock,validate_current_scene=lambda *a:True,transport_owner=owner)
+        clock=clock,validate_current_scene=lambda *a:True,transport_owner=owner,pause_before_descent=True)
     before=len(transport.goal_log)
     session.motion.start('open',{'carry_stage':0})
     if owner!=OWNER:

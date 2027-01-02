@@ -15,7 +15,8 @@ def test_fixed_contacts_both_sides_and_tilts():
     points, plane = scene()
     group = candidates(points, plane, (.0024, .0633))
     assert len(group['refined_grasps']) == 24
-    assert group['counts']['generated'] <= 72
+    assert group['counts']['generated'] <= 84
+    assert {-10, 0, 10}.issubset(c['yaw_deg'] for c in group['refined_grasps'])
     assert {c['jaw_sign'] for c in group['refined_grasps']} == {-1, 1}
     assert {c['tilt_deg'] for c in group['refined_grasps']} == {-25, 0, 25}
     for c in group['refined_grasps']:

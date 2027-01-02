@@ -140,15 +140,23 @@ def capture_scene_boxes(scene, review):
     return boxes
 
 
+def add_so101_supplement(primary, geometric):
+    if (primary['mask_sha256'], primary['tcp_convention']) != (geometric['mask_sha256'], geometric['tcp_convention']):
+        raise ValueError('SO-101 proposals must use the same mask and TCP convention as GraspNet')
+    return dict(primary, supplemental_revision=geometric['producer_revision'],
+                supplemental_counts=geometric['counts'],
+                refined_grasps=primary['refined_grasps'] + geometric['refined_grasps'])
+
+
 def replay(snapshot, detections, label, side=None, *, robot_report=None, scene_boxes=None,
            grasp_run=None, perception_run=None, surface_variants=False, height_only=False, above_support_m=0., previous_preset=None,
            tabletop_calibration=False, candidate_source='graspnet-first', scene_preview=False, near_field=False,
-           left_pad_record=None, prepare_carry=False, trial_contact_offset_m=0., nominal_jaw=False, camera_mode=None, grasp_inference=None, grasp_checkpoint=None, grasp_audit=True):
-    if candidate_source == 'so101' and grasp_run:
+           left_pad_record=None, prepare_carry=False, trial_contact_offset_m=0., nominal_jaw=False, camera_mode=None, grasp_inference=None, grasp_checkpoint=None, grasp_audit=True, cabinet_top=False):
+    if candidate_source in ('so101', 'graspnet-so101') and grasp_run:
         raise ValueError('so101 requires saved detections, not precomputed grasp exports')
     if trial_contact_offset_m and not prepare_carry:
         raise ValueError('trial contact offset requires capture-bound carry preparation')
-    if candidate_source not in ('graspnet-first', 'graspnet', 'flat-rule', 'so101') or (surface_variants and candidate_source != 'flat-rule'):
+    if candidate_source not in ('graspnet-first', 'graspnet', 'graspnet-so101', 'flat-rule', 'so101') or (surface_variants and candidate_source != 'flat-rule'):
         raise ValueError('surface variants require the explicit flat-rule comparison')
     if height_only and (robot_report is None or scene_boxes is not None):
         raise ValueError('height-only replay requires the capture-time robot report and no arm scene')
@@ -188,6 +196,23 @@ def replay(snapshot, detections, label, side=None, *, robot_report=None, scene_b
         up_in_optical = s2_geometry.rigid(profile['base_from_optical'])[2, :3]
         observations, masks = grounding_observations(snapshot, detections, meta, depth, plane, source, clouds,
                                                      support_planes=support_planes, up_in_optical=up_in_optical)
+    if cabinet_top:
+        # Use the plane fitted around each mask, in this exposure. Keep every
+        # mask for collision geometry and preserve detector indices.
+        if grasp_run or camera_mode != 'near':
+            raise ValueError('cabinet selection requires calibrated near RGB-D masks')
+        from home_robot_tasks.pick_calibration import check_top_surface
+        cabinet = read(CONFIG/'cabinet_navigation.json')
+        for index, obj in enumerate(observations):
+            support = support_planes.get(index)
+            point = obj.get('center_xyz_m')
+            on_top = False
+            if support is not None and point is not None:
+                xyz = s2_geometry.optical_to_base(profile['base_from_optical'], point)
+                height = check_top_surface(support.to_dict(), xyz, profile) - profile['ground_z_m']
+                obj['observed_support_height_m'] = height
+                on_top = abs(height - cabinet['table_height_m']) <= cabinet['support_height_tolerance_m']
+            obj['on_requested_support'] = on_top
     result = dict(mode='offline_grasp_replay', capture_id=snapshot.name, label=label,
                   jaw_geometry_source='measured_installed_pads' if installed_jaw is not None else 'nominal_official_stl',
                   base_placement='manual_stationary', candidate_source=candidate_source,
@@ -200,7 +225,8 @@ def replay(snapshot, detections, label, side=None, *, robot_report=None, scene_b
         review = review_s3_capture.review(snapshot, robot_report, observations, profile, geometry, label, side)
         result['review'] = review
         if review['status'] != 'TARGET_DISPLAY_ONLY':
-            return dict(result, status=review['status'])
+            return dict(result, status=review['status'],
+                        **{k: review[k] for k in ('reason', 'next_observation') if k in review})
         index = review['observation_index']
     else:
         choice = review_s3_capture.choose_observation(observations, snapshot.name, profile, meta, source, label, side)
@@ -229,7 +255,8 @@ def replay(snapshot, detections, label, side=None, *, robot_report=None, scene_b
             mask = verified_mask(perception_run / snapshot.name / f'mask_{index:03}.png', mask_sha, depth.shape)
             geometry = measure(mask, depth, meta['aligned_depth_intrinsics'], plane)
             if geometry.status != 'accepted':
-                return dict(result, status='SCENE_REOBSERVE', reason=geometry.reason)
+                return dict(result, status='SCENE_REOBSERVE', reason=geometry.reason,
+                            next_observation=review_s3_capture.target_depth_observation(selected['box_xyxy']))
             cloud = clouds[index] = geometry.points
         else:
             mask, cloud, mask_sha = masks[index], clouds[index], selected['mask_sha256']
@@ -245,13 +272,14 @@ def replay(snapshot, detections, label, side=None, *, robot_report=None, scene_b
             observed_scene = build_pick_scene(depth, meta['aligned_depth_intrinsics'], plane, mask, cloud,
                                              protected=protected)
         except InsufficientScene as exc:
-            return dict(result, status='SCENE_REOBSERVE', reason=str(exc))
+            return dict(result, status='SCENE_REOBSERVE', reason=str(exc),
+                        next_observation=review_s3_capture.target_depth_observation(selected['box_xyxy']))
         result['observed_scene'] = dict(observed_scene.describe(), capture_id=snapshot.name, source_sha256=source,
                                         mask_sha256=mask_sha, observation_index=index,
                                         session_id=None if review is None else review['session_id'],
                                         calibration_id=None if review is None else review['calibration_id'])
         assessment=observed_scene.ownership_assessment
-        if assessment['status']!='CONSISTENT':
+        if assessment['status'] not in ('CONSISTENT', 'CHECK_RETAINED_BOUNDARY_IN_PLANNER'):
             return dict(result,status='SCENE_REOBSERVE',reason=assessment['status'],
                         next_observation=dict(action=assessment['next_action'],roi_xyxy=assessment['roi_xyxy'],
                                               retryable=True,robot_motion_required=False))
@@ -295,7 +323,9 @@ def replay(snapshot, detections, label, side=None, *, robot_report=None, scene_b
             group = flat_candidates(section_points, scene, plane, surface_variants=surface_variants)
         return dict(group, mask_sha256=selected['mask_sha256'])
 
-    if candidate_source == 'graspnet-first':
+    if candidate_source == 'graspnet-so101':
+        group = add_so101_supplement(group_for('graspnet'), group_for('so101'))
+    elif candidate_source == 'graspnet-first':
         group = group_for('graspnet')
         auxiliary = group_for('flat-rule')
         if (group['mask_sha256'], group['tcp_convention']) != (auxiliary['mask_sha256'], auxiliary['tcp_convention']):
@@ -354,7 +384,7 @@ def main():
     evidence.add_argument('--detections', type=Path, help='hash-bound Grounding DINO + SAM detections.json')
     evidence.add_argument('--grasp-run', type=Path, help='original Yeoeun tabletop grasp export directory')
     parser.add_argument('--perception-run', type=Path, help='original perception export used by --grasp-run')
-    parser.add_argument('--candidate-source', choices=['graspnet-first', 'graspnet', 'flat-rule', 'so101'], default='graspnet-first',
+    parser.add_argument('--candidate-source', choices=['graspnet-first', 'graspnet', 'graspnet-so101', 'flat-rule', 'so101'], default='graspnet-first',
                         help='network plus flat rule, either baseline alone, or network-free SO101 geometry')
     parser.add_argument('--surface-variants', action='store_true', help='try filtered surface-height poses after the original rule')
     parser.add_argument('--label', required=True)

@@ -10,6 +10,8 @@ def contact_height_review(report, prepared):
     plan = report.get('plan') or {}
     grasp = plan.get('resolved_grasp')
     plane = report.get('observed_support_plane_base')
+    if report.get('inspection_only'):
+        return None
     if report.get('status') != 'OFFLINE_ROUTE_FOUND' or grasp is None or plane is None:
         return None
     plane = np.asarray(plane, dtype=float)
@@ -42,6 +44,9 @@ def contact_height_review(report, prepared):
     selected = next((row for row in report.get('candidates', [])
                      if row.get('candidate', {}).get('candidate_id') == plan['candidate_id']), None)
     pre = ((selected or {}).get('jaw_preview', {}).get('contact_fit') or {}).get('desired_base_from_tcp')
+    if report.get('close_at_pregrasp'):
+        # The checked connection endpoint is also the closing endpoint.
+        pre=pose
     if pre is not None:
         result['pregrasp_tcp_height_above_support_m'] = height(np.asarray(pre)[:3,3])
         result['planned_vertical_drop_m'] = float(np.asarray(pre)[2,3]-pose[2,3])

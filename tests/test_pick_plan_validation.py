@@ -9,6 +9,7 @@ from tools.lib.pick_plan_validation import validate_pick_plan
 
 @dataclass
 class Program:
+    inspection_only = False
     capture_id: str = 'capture-one'
 
 

@@ -35,18 +35,22 @@ def candidates(target_points, plane, opening_range, *, limit=24, entry_clearance
     evaluated = 0
     if reference is not None and len(points) >= 20:
         short = footprint_short_axis(reference)
+        elongated = short is not None
         if short is None:
             short = np.eye(3)[np.argmin(abs(normal))]
             short -= normal * (short @ normal)
             short /= np.linalg.norm(short)
         tangent = np.cross(normal, short)
         # Include multiple directions for round footprints and non-box targets.
-        for yaw in (0, -30, 30, 90):
+        # For long objects also try modest yaw either side of the middle.
+        # Preserve wide alternatives and keep the downstream route budget fixed.
+        yaws = (0, -10, 10, -30, 30, 90) if elongated else (0, -30, 30, 90)
+        for yaw in yaws:
             angle = np.deg2rad(yaw)
             axis = np.cos(angle)*short + np.sin(angle)*tangent
             lateral = np.cross(normal, axis)
             extent = np.percentile((points-reference['center']) @ lateral, [10, 90])
-            for fraction in (0., -.35, .35):
+            for fraction in ((0.,) if abs(yaw) == 10 else (0., -.35, .35)):
                 tip = reference['center'] + fraction*(extent[1]-extent[0])*lateral
                 band = abs((points-tip) @ lateral) <= .01
                 if np.count_nonzero(band) < 20:
@@ -90,9 +94,9 @@ def candidates(target_points, plane, opening_range, *, limit=24, entry_clearance
                             robot_feasibility_checked=False, motion_authorized=False)
                         pool.append(candidate)
     pool.sort(key=lambda c: -c['score'])
-    # Keep both fixed-finger sides and tilt alternatives; bounded at 72 seeds.
+    # Retain both fixed-finger sides and tilt alternatives.
     kept = pool[:limit]
-    return dict(tcp_convention=CONVENTION, producer_revision='so101-geometric-v1',
+    return dict(tcp_convention=CONVENTION, producer_revision='so101-geometric-v2',
         candidate_reason='so101_proposals_require_robot_check' if kept else 'no_observed_so101_proposal',
         refined_grasps=kept, counts=dict(generated=evaluated, refined=len(kept)),
         proposal_selection=dict(evaluated_contact_variants=evaluated, eligible=len(pool),

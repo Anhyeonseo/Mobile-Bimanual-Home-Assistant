@@ -1,0 +1,106 @@
+{
+  "commit": "97bb04cb9d820a87266b976c5a4263c2d1f1de45",
+  "test": "STEP 6 mobile eraser carry — forced payload loss",
+  "mode": "Offline host SIL with MuJoCo and Mesa EGL",
+  "hardware_connected": false,
+  "entrypoint": "tools.lib.step6_bench.trial",
+  "arguments": {
+    "number": 36,
+    "seed": 36,
+    "shift": [
+      0,
+      0,
+      0
+    ],
+    "drop": 10,
+    "level": "typical"
+  },
+  "mass_g": 12,
+  "fin_friction": 1,
+  "baseline": {
+    "source": "data/g474-orin-sim/step6/results.json#mobile-36-36",
+    "success": true,
+    "final_error_mm": 1.3705,
+    "base_carry_mm": 179.8931
+  },
+  "intervention": {
+    "type": "single forced loss, not a natural slip",
+    "method": "A process-local subclass of tools.lib.eraser_bench.Audit wrapped plant.capture_registers after the original sampler. Saved the block_free qpos after 2,000 samples. At transfer start + 1,000 samples (1 ms each) set only this free joint qpos to the saved tabletop pose and qvel to zero. No change to the policy, guard, thresholds, friction or simulated sensor data.",
+    "at_ms": 29760,
+    "from_transfer_ms": 1000,
+    "before_fin_forces_N": [
+      1.0904020600376167,
+      1.0978473147105006
+    ],
+    "before_clearance_mm": 39.828351229891865,
+    "offset_from_source_before_mm": [
+      0.28044603,
+      9.46205712,
+      40.10963345
+    ]
+  },
+  "limits": "One diagnostic probes the controller response to separation. It does not estimate natural slip frequency, contact physics during a fall or real hardware safety.",
+  "outcome": {
+    "events_ms": {
+      "survey": 0,
+      "dock": 960,
+      "unfold": 10300,
+      "position": 12280,
+      "view": 15440,
+      "stage": 16000,
+      "to_view": 16900,
+      "inspect": 18680,
+      "clear": 19240,
+      "approach": 20000,
+      "straddle": 21300,
+      "descend": 23340,
+      "close": 24620,
+      "lift": 26960,
+      "hold": 28200,
+      "transfer": 28760,
+      "lower": 48760,
+      "open": 50360,
+      "retreat": 52740,
+      "withdraw": 54340,
+      "verify": 55880,
+      "stop": 56160
+    },
+    "reason": "expected one visible eraser",
+    "success": false,
+    "stopped": true,
+    "stop_ms": 200,
+    "stop_revoked": false,
+    "issues": [
+      "incomplete",
+      "failed_lift_or_transfer",
+      "missed_placement",
+      "incomplete_route"
+    ],
+    "final_error_mm": 180,
+    "base_carry_mm": null,
+    "unexpected": [],
+    "dock": {
+      "dock": [
+        -3.980283916471323e-07,
+        0.0001418294928464335,
+        0.598207
+      ],
+      "transfer": [
+        -0.0001034197308187611,
+        0.1800445858876598,
+        0.58817
+      ]
+    }
+  },
+  "measurements": {
+    "min_fin_force_N_second_before_intervention": 1.0215322842990666,
+    "max_fin_force_N_after_intervention": 0,
+    "estimated_base_y_delta_after_loss_mm": 171.24733772784356,
+    "base_y_source": "traces.telemetry column 20, wheel odometry from first timestamp >= 29760 ms to final observation",
+    "loss_to_lower_ms": 19000,
+    "loss_to_open_ms": 20600,
+    "loss_to_stop_request_ms": 26400,
+    "stop_confirmation_after_request_ms": 200
+  },
+  "interpretation": "No live loss intervention. Lowering and opening executed without a payload. Visual verification rejected completion, then the robot stopped."
+}

@@ -35,9 +35,13 @@ def planning_failure_message(report):
         parts.append(f"IK 잔차 최소 시도: 위치 {fit['position_error_m']*1000:.1f} mm, 자세 {fit['orientation_error_deg']:.1f}°")
     failures = report.get('plan', {}).get('failures', [])
     labels = {'calibration_domain': '보정 실험 자세 범위', 'pregrasp': '사전 접근',
-              'approach': '접근', 'lift': '들어 올리기'}
+              'table_clearance':'손가락 상판 여유', 'approach': '접근', 'lift': '들어 올리기'}
     parts.extend(f'{labels.get(stage, stage)} {count}회'
                  for stage, count in Counter(f['stage'] for f in failures).items())
+    clearance = [f for f in failures if f.get('stage') == 'table_clearance']
+    if clearance:
+        first = clearance[0]
+        parts.append(f"상판 여유 탈락 예시 {first['candidate']} · {first['reason']}")
     names = {'position': '접근 위치 조건', 'orientation': '접근 자세 조건',
              'joint_step': '관절 변화량', 'solver': 'IK 수렴'}
     violations = Counter(v for f in failures for v in (f.get('diagnostics') or {}).get('violations', []))
@@ -56,8 +60,9 @@ def station_plan_options(prepared, output, mobile_mesh_dir, *, maximum_grasps=8)
     top = start.get('lift_reference_basis') in TOP_BASES
     return SimpleNamespace(
         prepared=prepared, output=Path(output), mobile_mesh_dir=Path(mobile_mesh_dir),
-        exhaust_candidates=True, maximum_grasps=maximum_grasps, compare_all_routes=False,
-        approach_mode='vertical' if top else 'tool_axis', nominal_jaw=True,
+        exhaust_candidates=True, screen_table_clearance=top, maximum_grasps=maximum_grasps, compare_all_routes=False,
+        approach_mode='vertical' if top else 'tool_axis', close_at_pregrasp=top, nominal_jaw=True,
+        approach_distance_m=0. if top else .02, grasp_base_x_offset_m=-.005 if top else 0.,
         grasp_posture='tabletop', entry_clearance_mm=10, contact_clearance_mm=6,
         close_allowance_mm=5, close_extra_raw=50, fixed_finger_clearance_mm=0,
         preview_lift=None, nominal_obstacles=None, obstacle_padding_mm=1)

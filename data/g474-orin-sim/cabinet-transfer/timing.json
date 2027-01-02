@@ -1,0 +1,378 @@
+{
+  "hardware_connected": false,
+  "motion_authorized": false,
+  "host_only": true,
+  "period_ms": 20,
+  "motor_max_age_ms": 40,
+  "map": {
+    "task": 36,
+    "seed": 36,
+    "values_ms": [
+      0.0606,
+      0.0439,
+      0.0396,
+      0.0401,
+      0.0388,
+      0.0385,
+      0.0377,
+      0.038,
+      0.0378,
+      0.0378
+    ],
+    "median_ms": 0.038650000000000004,
+    "max_ms": 0.0606,
+    "min_ms": 0.0377
+  },
+  "planning_interval": "control.update to robot.submit_action, excluding robot.step",
+  "simulation": {
+    "number": 37,
+    "seed": 3370,
+    "level": "stress",
+    "shift": [
+      0,
+      0,
+      0
+    ],
+    "drop": 10,
+    "fault": null,
+    "reason": "complete",
+    "events_ms": {
+      "localize": 0,
+      "approach_front": 2180,
+      "park": 16900,
+      "survey": 18500,
+      "dock": 19100,
+      "unfold": 29060,
+      "position": 31040,
+      "view": 34080,
+      "stage": 34700,
+      "to_view": 35600,
+      "inspect": 37420,
+      "clear": 38040,
+      "approach": 38800,
+      "straddle": 40100,
+      "descend": 42180,
+      "close": 43460,
+      "lift": 45980,
+      "hold": 47220,
+      "transfer": 47780,
+      "lower": 72100,
+      "open": 73700,
+      "retreat": 76240,
+      "withdraw": 77840,
+      "verify": 79420,
+      "stow": 80020,
+      "fold": 82980,
+      "return": 85520,
+      "back_out": 95420,
+      "stop": 111880
+    },
+    "unexpected": [],
+    "stopped": true,
+    "stop_ms": 200,
+    "stop_revoked": false,
+    "revocations_ms": [],
+    "first_confirmed_ms": 200,
+    "stop_observed_ms": 1200,
+    "survey": [
+      0.7323970846766225,
+      -0.009966452691306816
+    ],
+    "dock": {
+      "dock": [
+        -0.0005866617050369616,
+        9.529814666591461e-05,
+        0.598207
+      ],
+      "transfer": [
+        -0.0006639759523392153,
+        0.17998330669774684,
+        0.588234
+      ],
+      "return": [
+        -0.0006607153149164603,
+        0.09017158436887522,
+        0.588234
+      ]
+    },
+    "fits": [
+      {
+        "correlation": 0.9875,
+        "surface": 0.989,
+        "edges": 0.913,
+        "angle_deg": 2.194,
+        "stage": 0,
+        "stamp_ms": 37930,
+        "offset_mm": [
+          23.9037,
+          80.9188,
+          31.3662
+        ]
+      },
+      {
+        "correlation": 0.9694,
+        "surface": 0.9378,
+        "edges": 0.9171,
+        "angle_deg": 2.26,
+        "stage": 1,
+        "stamp_ms": 42090,
+        "offset_mm": [
+          17.0115,
+          -0.6709,
+          30.2268
+        ]
+      }
+    ],
+    "observed_move_mm": [
+      -0.1339,
+      179.1824,
+      -9.9659
+    ],
+    "map_heights": [
+      0.7352780324645279,
+      0.7355825101528862
+    ],
+    "stow_delta": 0.0,
+    "host_planning_ms": {
+      "p99": 12.9484,
+      "peak": 14.1535,
+      "phase": "stow"
+    },
+    "approach": {
+      "planner": "nav2_navfn_planner::NavFn/A*",
+      "points": [
+        [
+          0.8603600016092903,
+          -0.5491216503220974
+        ],
+        [
+          0.8910702832191211,
+          -0.49144362485119064
+        ],
+        [
+          0.9064702834485994,
+          -0.47174362455763763
+        ],
+        [
+          0.9182202836236879,
+          -0.44969362422906745
+        ],
+        [
+          0.9263202837443867,
+          -0.4260436238766543
+        ],
+        [
+          0.9629387057180803,
+          -0.382537712561106
+        ]
+      ],
+      "start_gap_m": 0.2548457628503119,
+      "target_gap_m": 0.059211924119389636,
+      "distance_m": 0.19563383873092233,
+      "start_angle_rad": 0.008293590900278591,
+      "park_gap_m": 0.05979823932637393,
+      "park_angle_rad": 0.009490186466127523,
+      "corrections": 0,
+      "final_gap_m": 0.25487494593019533
+    },
+    "approach_gap_m": 0.25,
+    "encoder_gain": 1.0,
+    "encoder_scope": "all",
+    "registrations": [
+      {
+        "phase": "dock",
+        "measured_m": [
+          3.059256962295587e-05,
+          -0.08991335103695602
+        ],
+        "wheel_m": -0.08990470185333409
+      },
+      {
+        "phase": "transfer",
+        "measured_m": [
+          -4.611022094594408e-05,
+          0.16995287135185788
+        ],
+        "wheel_m": 0.16985088388671982
+      },
+      {
+        "phase": "transfer",
+        "measured_m": [
+          -5.760415649225248e-05,
+          0.17980426608224576
+        ],
+        "wheel_m": 0.17988800855108092
+      },
+      {
+        "phase": "return",
+        "measured_m": [
+          -2.6220264829346362e-05,
+          3.1230897902898014e-05
+        ],
+        "wheel_m": 0.00017158436887522444
+      }
+    ],
+    "payload": {
+      "state": "handover",
+      "empty_counts": 4.594630817875989,
+      "loaded_delta_counts": 9.394123467400371,
+      "minimum_delta_counts": 5.331243371979316,
+      "alert_ms": null
+    },
+    "injected_ms": null,
+    "delay_ms": 0,
+    "jobs": [
+      {
+        "name": "locate",
+        "holds": 15,
+        "max_hold_gap_ms": 20.356,
+        "state": "complete",
+        "work_ms": 1.82,
+        "elapsed_ms": 301.939,
+        "command_wait_ms": 300
+      },
+      {
+        "name": "plan",
+        "holds": 15,
+        "max_hold_gap_ms": 22.127,
+        "state": "complete",
+        "work_ms": 17.171,
+        "elapsed_ms": 303.693,
+        "command_wait_ms": 300
+      },
+      {
+        "name": "locate",
+        "holds": 15,
+        "max_hold_gap_ms": 20.338,
+        "state": "complete",
+        "work_ms": 2.278,
+        "elapsed_ms": 302.073,
+        "command_wait_ms": 300
+      },
+      {
+        "name": "_survey",
+        "holds": 15,
+        "max_hold_gap_ms": 20.528,
+        "state": "complete",
+        "work_ms": 33.383,
+        "elapsed_ms": 302.161,
+        "command_wait_ms": 300
+      },
+      {
+        "name": "cabinet_home",
+        "holds": 15,
+        "max_hold_gap_ms": 20.32,
+        "state": "complete",
+        "work_ms": 9.273,
+        "elapsed_ms": 302.032,
+        "command_wait_ms": 300
+      },
+      {
+        "name": "_target",
+        "holds": 15,
+        "max_hold_gap_ms": 20.553,
+        "state": "complete",
+        "work_ms": 38.471,
+        "elapsed_ms": 302.266,
+        "command_wait_ms": 300
+      },
+      {
+        "name": "register_tip",
+        "holds": 15,
+        "max_hold_gap_ms": 20.273,
+        "state": "complete",
+        "work_ms": 127.465,
+        "elapsed_ms": 302.001,
+        "command_wait_ms": 300
+      },
+      {
+        "name": "register_tip",
+        "holds": 15,
+        "max_hold_gap_ms": 20.287,
+        "state": "complete",
+        "work_ms": 89.544,
+        "elapsed_ms": 302.075,
+        "command_wait_ms": 300
+      },
+      {
+        "name": "cabinet_travel",
+        "holds": 15,
+        "max_hold_gap_ms": 20.399,
+        "state": "complete",
+        "work_ms": 8.288,
+        "elapsed_ms": 302.586,
+        "command_wait_ms": 300
+      },
+      {
+        "name": "cabinet_travel",
+        "holds": 15,
+        "max_hold_gap_ms": 20.385,
+        "state": "complete",
+        "work_ms": 8.18,
+        "elapsed_ms": 302.608,
+        "command_wait_ms": 300
+      },
+      {
+        "name": "_verify",
+        "holds": 15,
+        "max_hold_gap_ms": 20.454,
+        "state": "complete",
+        "work_ms": 29.583,
+        "elapsed_ms": 302.145,
+        "command_wait_ms": 300
+      },
+      {
+        "name": "cabinet_home",
+        "holds": 15,
+        "max_hold_gap_ms": 20.355,
+        "state": "complete",
+        "work_ms": 9.346,
+        "elapsed_ms": 302.065,
+        "command_wait_ms": 300
+      },
+      {
+        "name": "locate",
+        "holds": 15,
+        "max_hold_gap_ms": 20.468,
+        "state": "complete",
+        "work_ms": 1.775,
+        "elapsed_ms": 302.059,
+        "command_wait_ms": 300
+      }
+    ],
+    "map_update_ms": [
+      0.075562,
+      0.106119
+    ],
+    "success": true,
+    "issues": [],
+    "final_error_mm": 0.956,
+    "final_tilt_deg": 0.0,
+    "min_edge_mm": 98.536,
+    "delta_mm": [
+      -0.128,
+      179.0526,
+      -10.0785
+    ],
+    "moved_before_close": false,
+    "max_rise_mm": 41.0403,
+    "supported_before_release": true,
+    "carry_min_mm": 40.0548,
+    "min_fin_n": 0.63651,
+    "unsupported_gap_mm": 0.0,
+    "peak_tilt_deg": 0.806,
+    "hold_ms": 560,
+    "home_error_mm": 0.1665,
+    "stow_error_rad": 0.00374,
+    "rest_verified": true,
+    "stop_base_span_mm": 0.0,
+    "stop_joint_span_rad": 0.0,
+    "stowed_max_x_mm": 179.84,
+    "physical_park_gap_mm": 54.4835,
+    "base_carry_mm": 179.7465,
+    "lift_change_mm": -9.9906,
+    "survey_error_mm": 0.0335,
+    "expected": true,
+    "label": "cabinet-5"
+  }
+}

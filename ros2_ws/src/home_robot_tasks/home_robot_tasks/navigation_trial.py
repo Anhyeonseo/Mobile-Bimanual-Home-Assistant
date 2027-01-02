@@ -4,6 +4,7 @@ This commissioning controller measures goal progress with LiDAR registration.
 Raw output is bounded; it is not a calibrated SI-speed or full Nav2 acceptance.
 Construction, preview and readiness never authorize wheel output.
 """
+from functools import lru_cache
 import math
 import hashlib
 import numpy as np
@@ -102,7 +103,8 @@ class NearGoal:
         elif not corridor_clear:
             self.pause(now,'WAITING_OBSTACLE')
         if self.state in self.WAITING:
-            if now-self.bad_since>=2:self.resume_required=True
+            from home_robot_tasks import demo_mode
+            if now-self.bad_since>=(demo_mode.WAIT_LIMIT_S if demo_mode.enabled() else 2):self.resume_required=True
             good=sensors_fresh and 0<=now-pose_stamp<=.5 and corridor_clear and self.route_valid(pose)
             if not good:
                 self.recovery_since=None;self.recovery_samples=0;self.recovery_stamp=None
@@ -241,7 +243,22 @@ class TurnDriveTrial(NearGoal):
         return tuple(round(v/peak*limit) for v in pattern)+(0,)
 
 
-def swept_path_obstacle(points_base,path_base,*,footprint,margin=.03,return_hits=False):
+@lru_cache(maxsize=64)
+def _sweep_geometry(footprint, margin):
+    # Fixed component geometry is shared by every scan, depth frame and twist.
+    poly=np.asarray(footprint,float);edges=np.roll(poly,-1,axis=0)-poly
+    normals=np.column_stack((edges[:,1],-edges[:,0]))/np.linalg.norm(edges,axis=1)[:,None]
+    bounds=np.sum(normals*poly,axis=1)
+    inflated=[]
+    for i in range(len(poly)):
+        pair=np.stack((normals[i-1],normals[i]))
+        if abs(np.linalg.det(pair))>1e-12:
+            inflated.append(np.linalg.solve(pair,[bounds[i-1]+margin,bounds[i]+margin]))
+    radius=max(float(np.max(np.linalg.norm(poly,axis=1))),max((float(np.linalg.norm(v)) for v in inflated),default=math.inf))
+    return normals, bounds, radius
+
+
+def swept_path_obstacle(points_base,path_base,*,footprint,margin=.03,return_hits=False,self_mask=None,all_hits=False):
     """Full fixed body swept through sampled translations AND rotations."""
     p=np.asarray(points_base,dtype=float)
     if p.size==0:return [] if return_hits else False
@@ -249,16 +266,16 @@ def swept_path_obstacle(points_base,path_base,*,footprint,margin=.03,return_hits
     if not np.isfinite(xy).all():
         if return_hits:raise ValueError('nonfinite obstacle observation')
         return True
-    poly=np.asarray(footprint,float);edges=np.roll(poly,-1,axis=0)-poly
-    normals=np.column_stack((edges[:,1],-edges[:,0]))/np.linalg.norm(edges,axis=1)[:,None]
-    bounds=np.sum(normals*poly,axis=1)
-    p=p[~np.all(xy@normals.T<=bounds+1e-12,axis=1)]
-    inflated=[]
-    for i in range(len(poly)):
-        pair=np.stack((normals[i-1],normals[i]))
-        if abs(np.linalg.det(pair))>1e-12:
-            inflated.append(np.linalg.solve(pair,[bounds[i-1]+margin,bounds[i]+margin]))
-    radius=max(float(np.max(np.linalg.norm(poly,axis=1))),max((float(np.linalg.norm(v)) for v in inflated),default=math.inf))
+    normals,bounds,radius=_sweep_geometry(tuple(map(tuple,footprint)),margin)
+    if self_mask is None:
+        inside_self=np.all(xy@normals.T<=bounds+1e-12,axis=1)
+    else:
+        mask=np.asarray(self_mask,float)
+        edges=np.roll(mask,-1,axis=0)-mask
+        outward=np.column_stack((edges[:,1],-edges[:,0]))/np.linalg.norm(edges,axis=1)[:,None]
+        inside_self=np.all(xy@outward.T<=np.sum(mask*outward,axis=1)+1e-12,axis=1)
+    p=p[~inside_self]
+    encountered = np.zeros(len(p),bool) if all_hits else None
     for x,y,yaw in path_base:
         c,s=math.cos(yaw),math.sin(yaw)
         delta=p[:,:2]-[x,y]
@@ -266,7 +283,12 @@ def swept_path_obstacle(points_base,path_base,*,footprint,margin=.03,return_hits
         if not np.any(near):continue
         q=delta[near]@np.array([[c,-s],[s,c]])
         hits=np.all(q@normals.T<=bounds+margin+1e-12,axis=1)
-        if np.any(hits):return p[near][hits][:8].tolist() if return_hits else True
+        if np.any(hits):
+            if not all_hits:
+                return p[near][hits][:8].tolist() if return_hits else True
+            encountered[near] |= hits
+    if all_hits:
+        return p[encountered].tolist() if return_hits else bool(encountered.any())
     return [] if return_hits else False
 
 def validate_navigation_body(body, area, map_path):

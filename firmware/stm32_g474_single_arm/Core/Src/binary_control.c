@@ -4111,7 +4111,15 @@ static void Host_HandleBinaryFrame(
                 for(unsigned i=3;i<36;i++)if(request->payload[i])valid=false;
                 if(valid){
                     uint8_t op=request->payload[2];bool ok=true;
-                    if(MobileBoard_IsConfigured())ok=false;
+                    if(MobileBoard_IsConfigured()){
+#if HOST_S4_UNIFIED_CANDIDATE
+                        if(op==0){
+                            MobileBoard_CopyPositions(HAL_GetTick(),response.payload+1);
+                            response.payload[0]=0;response.payload_length=45;
+                        }
+#endif
+                        ok=false; /* unified firmware retains its own bus reader */
+                    }
                     if(op && (host_v2_executor_clock_active || host_v2_terminal_settle_active))ok=false;
                     if(ok && op==1){
                         if(host_stop_latched||MobileBoard_TransportOnly())ok=false;
@@ -4181,7 +4189,11 @@ static void Host_HandleBinaryFrame(
             }
             if (host_mobile_endpoint != NULL && request->payload_length == ACTUATOR_MOBILE_WIRE_SIZE &&
                 (request->payload[3] == 1U || request->payload[3] == 2U) &&
-                !MobileServoOutput_CommandAllowed(host_mobile_endpoint->supervisor))
+                (!MobileServoOutput_CommandAllowed(host_mobile_endpoint->supervisor)
+#if HOST_S4_UNIFIED_CANDIDATE
+                 || (MobileBoard_IsConfigured() && !MobileBoard_TransportOnly() && !MobileArmObserver_OwnsFeedback())
+#endif
+                ))
             {
                 memset(&response, 0, sizeof(response));
                 response.message_type = ACTUATOR_V2_MSG_MOBILE_RESPONSE;

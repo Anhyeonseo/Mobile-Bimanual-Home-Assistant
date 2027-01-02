@@ -1,0 +1,286 @@
+{
+  "simulation_only": true,
+  "before": [
+    {
+      "profile": "ideal",
+      "seed": 24,
+      "request_step_mm": 1.0,
+      "admitted_peak_step_mm": 0.5,
+      "measured_peak_lag_mm": 3.1105,
+      "minimum_mm": 6.2767,
+      "maximum_mm": 43.0982,
+      "settled_mm": [
+        7.9844,
+        41.9954
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 200
+    },
+    {
+      "profile": "ideal",
+      "seed": 24,
+      "request_step_mm": 2.2,
+      "admitted_peak_step_mm": 0.5,
+      "measured_peak_lag_mm": 3.1105,
+      "minimum_mm": 6.2767,
+      "maximum_mm": 43.0982,
+      "settled_mm": [
+        7.9844,
+        41.9954
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 200
+    },
+    {
+      "profile": "ideal",
+      "seed": 24,
+      "request_step_mm": 50.0,
+      "admitted_peak_step_mm": 0.5,
+      "measured_peak_lag_mm": 3.1105,
+      "minimum_mm": 6.2767,
+      "maximum_mm": 43.0982,
+      "settled_mm": [
+        7.9844,
+        41.9954
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 200
+    },
+    {
+      "profile": "typical",
+      "seed": 24,
+      "request_step_mm": 1.0,
+      "admitted_peak_step_mm": 0.5,
+      "measured_peak_lag_mm": 3.3241,
+      "minimum_mm": 7.4151,
+      "maximum_mm": 42.778,
+      "settled_mm": [
+        7.9844,
+        41.9954
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 200
+    },
+    {
+      "profile": "typical",
+      "seed": 24,
+      "request_step_mm": 2.2,
+      "admitted_peak_step_mm": 0.5,
+      "measured_peak_lag_mm": 3.3241,
+      "minimum_mm": 7.4151,
+      "maximum_mm": 42.778,
+      "settled_mm": [
+        7.9844,
+        41.9954
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 200
+    },
+    {
+      "profile": "typical",
+      "seed": 24,
+      "request_step_mm": 50.0,
+      "admitted_peak_step_mm": 0.5,
+      "measured_peak_lag_mm": 3.3241,
+      "minimum_mm": 7.4151,
+      "maximum_mm": 42.778,
+      "settled_mm": [
+        7.9844,
+        41.9954
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 200
+    },
+    {
+      "profile": "stress",
+      "seed": 24,
+      "request_step_mm": 1.0,
+      "admitted_peak_step_mm": 0.5,
+      "measured_peak_lag_mm": 3.3952,
+      "minimum_mm": 7.2729,
+      "maximum_mm": 43.2405,
+      "settled_mm": [
+        7.9844,
+        41.9954
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 200
+    },
+    {
+      "profile": "stress",
+      "seed": 24,
+      "request_step_mm": 2.2,
+      "admitted_peak_step_mm": 0.5,
+      "measured_peak_lag_mm": 3.3952,
+      "minimum_mm": 7.2729,
+      "maximum_mm": 43.2405,
+      "settled_mm": [
+        7.9844,
+        41.9954
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 200
+    },
+    {
+      "profile": "stress",
+      "seed": 24,
+      "request_step_mm": 50.0,
+      "admitted_peak_step_mm": 0.5,
+      "measured_peak_lag_mm": 3.3952,
+      "minimum_mm": 7.2729,
+      "maximum_mm": 43.2405,
+      "settled_mm": [
+        7.9844,
+        41.9954
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 200
+    }
+  ],
+  "after": [
+    {
+      "profile": "ideal",
+      "seed": 24,
+      "request_step_mm": 1.0,
+      "overshoot_mm": 0.0156,
+      "admitted_peak_step_mm": 0.24,
+      "measured_peak_lag_mm": 0.0952,
+      "minimum_mm": 7.9844,
+      "maximum_mm": 41.9597,
+      "settled_mm": [
+        7.9844,
+        41.9597
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 260
+    },
+    {
+      "profile": "ideal",
+      "seed": 24,
+      "request_step_mm": 2.2,
+      "overshoot_mm": 0.0156,
+      "admitted_peak_step_mm": 0.356,
+      "measured_peak_lag_mm": 0.132,
+      "minimum_mm": 7.9844,
+      "maximum_mm": 41.9954,
+      "settled_mm": [
+        7.9844,
+        41.9954
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 200
+    },
+    {
+      "profile": "ideal",
+      "seed": 24,
+      "request_step_mm": 50.0,
+      "overshoot_mm": 0.0156,
+      "admitted_peak_step_mm": 0.4355,
+      "measured_peak_lag_mm": 0.1859,
+      "minimum_mm": 7.9844,
+      "maximum_mm": 41.9954,
+      "settled_mm": [
+        7.9844,
+        41.9954
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 200
+    },
+    {
+      "profile": "typical",
+      "seed": 24,
+      "request_step_mm": 1.0,
+      "overshoot_mm": 0.0156,
+      "admitted_peak_step_mm": 0.24,
+      "measured_peak_lag_mm": 0.3366,
+      "minimum_mm": 7.9844,
+      "maximum_mm": 41.9597,
+      "settled_mm": [
+        7.9844,
+        41.9597
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 260
+    },
+    {
+      "profile": "typical",
+      "seed": 24,
+      "request_step_mm": 2.2,
+      "overshoot_mm": 0.0156,
+      "admitted_peak_step_mm": 0.356,
+      "measured_peak_lag_mm": 0.4508,
+      "minimum_mm": 7.9844,
+      "maximum_mm": 41.9954,
+      "settled_mm": [
+        7.9844,
+        41.9954
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 200
+    },
+    {
+      "profile": "typical",
+      "seed": 24,
+      "request_step_mm": 50.0,
+      "overshoot_mm": 0.0156,
+      "admitted_peak_step_mm": 0.4114,
+      "measured_peak_lag_mm": 0.5074,
+      "minimum_mm": 7.9844,
+      "maximum_mm": 41.9954,
+      "settled_mm": [
+        7.9844,
+        41.9954
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 200
+    },
+    {
+      "profile": "stress",
+      "seed": 24,
+      "request_step_mm": 1.0,
+      "overshoot_mm": 0.0156,
+      "admitted_peak_step_mm": 0.24,
+      "measured_peak_lag_mm": 0.4248,
+      "minimum_mm": 7.9844,
+      "maximum_mm": 41.8886,
+      "settled_mm": [
+        7.9844,
+        41.8886
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 400
+    },
+    {
+      "profile": "stress",
+      "seed": 24,
+      "request_step_mm": 2.2,
+      "overshoot_mm": 0.0156,
+      "admitted_peak_step_mm": 0.356,
+      "measured_peak_lag_mm": 0.6183,
+      "minimum_mm": 7.9844,
+      "maximum_mm": 41.9954,
+      "settled_mm": [
+        7.9844,
+        41.9954
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 200
+    },
+    {
+      "profile": "stress",
+      "seed": 24,
+      "request_step_mm": 50.0,
+      "overshoot_mm": 0.0156,
+      "admitted_peak_step_mm": 0.3954,
+      "measured_peak_lag_mm": 0.6764,
+      "minimum_mm": 7.9844,
+      "maximum_mm": 41.9954,
+      "settled_mm": [
+        7.9844,
+        41.9954
+      ],
+      "state": "STOPPED",
+      "stop_confirmation_ms": 200
+    }
+  ]
+}

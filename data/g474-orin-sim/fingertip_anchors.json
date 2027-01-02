@@ -1,0 +1,178 @@
+{
+  "record_kind": "archived_s2_control_samples",
+  "source_calibration_id": "s2-dev-4683680db9f74ce58184eced",
+  "joint_order": ["base", "shoulder", "elbow", "wrist_flex", "wrist_roll", "gripper"],
+  "side_order": ["left", "right"],
+  "motion_authorized": false,
+  "samples": [
+    {
+      "capture": "tape-contact-live-20261117-04",
+      "anchor_sha256": "9067cf42eb567e47d6f187114825488ce0919a65f49a89e6eaa3c8e26e6b3781",
+      "height_um": 643847,
+      "positions_urad": [96641, -1474155, -1018563, -1208777, 1716524, -138058, 6136, -1443476, -1109068, -1313087, 1521709, -173340],
+      "left_plan": {
+        "sha256": "0023e4d34907c1d879b86f2c08e8970c06a30a4870cc3f17220e40a026a7d8e4",
+        "fixed_lift_m": 0.6438468174282681,
+        "lift_reference": "operator-confirmed mechanical upper limit",
+        "goal_model_rad": [0.12290534199777077, 1.059105982489651, -0.178787313740524, 0.08487711665088003, 1.359603914226178],
+        "goal_tip_m": [0.4072051036189996, 0.10334256359117289, 0.7347725696139602]
+      }
+    },
+    {
+      "capture": "tape-frozen-execution-20261118-09",
+      "anchor_sha256": "05db5401ccc5a0b12c224099b4646f8f4bf8f005d67b493b2379f4436dca0d22",
+      "height_um": 643847,
+      "positions_urad": [35282, -1773282, -1124408, -1555456, 1702719, -141126, 6136, -1656699, -880505, -1313087, 1520175, -173340],
+      "left_plan": {
+        "sha256": "c42b4df39256df41dc8ea778414547de934250a30c25d3146088973825818594",
+        "fixed_lift_m": 0.6438468174282681,
+        "lift_reference": "operator-confirmed mechanical upper limit",
+        "goal_model_rad": [0.046817159116326355, 0.9974392025111259, -0.1094489918807277, 0.14006951630819942, 1.3318308314020513],
+        "goal_tip_m": [0.3983940868731012, 0.12862158153622588, 0.735268052679567]
+      }
+    },
+    {
+      "capture": "tape-frozen-execution-20261118-11",
+      "anchor_sha256": "8cb2974ef201265492ff1df813df44350b88df7579d306f4b89610bb1d20dd4b",
+      "height_um": 643847,
+      "positions_urad": [41417, -1420466, -851359, -1610680, 1711922, 33748, 6136, -1659767, -1081456, -1524777, 1521709, -173340],
+      "left_plan": {
+        "sha256": "dccc115cb82836bea5d7f2e59e5a97e7459241bf54edada24e6a5f5a3b41be90",
+        "fixed_lift_m": 0.6438468174282681,
+        "lift_reference": "operator-confirmed mechanical upper limit",
+        "goal_model_rad": [0.04397436169951603, 1.1671898753725638, -0.33712268839112086, 0.15830794499924594, 1.2350730140238093],
+        "goal_tip_m": [0.413851047962884, 0.12891100342653883, 0.7244723276311082]
+      }
+    },
+    {
+      "capture": "tape-frozen-execution-20261118-13",
+      "anchor_sha256": "d7a20b436f4dda175191e89e1ec1bb1af4eb97ba7ee342b5014b75746c41de9a",
+      "height_um": 643847,
+      "positions_urad": [41417, -1420466, -852893, -1610680, 1711922, 33748, 6136, -1659767, -1081456, -1524777, 1521709, -173340],
+      "left_plan": {
+        "sha256": "f71ebba1cba2773f20ee579aaf04e345e65e2e56ad2d3a8253d6d0b0ff6b80d8",
+        "fixed_lift_m": 0.6438468174282681,
+        "lift_reference": "operator-confirmed mechanical upper limit",
+        "goal_model_rad": [0.04397435933691949, 1.1671897215120133, -0.33712198563932855, 0.15830701193470395, 1.2350732609558492],
+        "goal_tip_m": [0.41385104791303884, 0.12891100343056003, 0.7244723282811966]
+      }
+    },
+    {
+      "capture": "tape-frozen-execution-20261118-20",
+      "anchor_sha256": "01daa024908076cc55898c264fb0ec604d79df3c6c6ca53ef5cc3b61721b2e1c",
+      "height_um": 643847,
+      "positions_urad": [-21476, -1587670, -776194, -1581534, 1231787, 35282, 7670, -1659767, -1017029, -1662835, 1521709, -173340],
+      "left_plan": {
+        "sha256": "ec9a3adc4e35f13f8d9ebd40002bf0d5975ae2ff467c2d6f017384c3f043315c",
+        "fixed_lift_m": 0.6438468174282681,
+        "lift_reference": "operator-confirmed mechanical upper limit",
+        "goal_model_rad": [0.28350312926424887, 1.6329651555311808, -1.2876042285425036, 0.5224358184819087, 1.2962785383234376],
+        "goal_tip_m": [0.44259550809510456, 0.038335000873831904, 0.7382880101757627]
+      }
+    },
+    {
+      "capture": "tape-frozen-execution-20261118-22",
+      "anchor_sha256": "cf2ec4826e5e3871ea0bede2c0b79ebbeda0e12bfc21f7cb8bcd2b09cdb8f79b",
+      "height_um": 643847,
+      "positions_urad": [124252, -1411262, -1118272, -1202641, 1481825, 47553, 7670, -1659767, -1018563, -1664369, 1520175, -173340],
+      "left_plan": {
+        "sha256": "28520b3ad7c997da4fdb8240ed5a8c63afb5496a98f299c97d8cadfbab5d059e",
+        "fixed_lift_m": 0.6438468174282681,
+        "lift_reference": "operator-confirmed mechanical upper limit",
+        "goal_model_rad": [0.28250083773515905, 1.2411589887018841, -0.5318404886688736, 0.02118354326731632, 1.5445926881625434],
+        "goal_tip_m": [0.4426170504032346, 0.03832788945326649, 0.757227408325131]
+      }
+    },
+    {
+      "capture": "tape-frozen-execution-20261118-23",
+      "anchor_sha256": "8c49a8f84768f84c633dd5f59180d6b45eb722f6d6348e7c61ecd0e4c80782f8",
+      "height_um": 643847,
+      "positions_urad": [248505, -1115204, -1133612, -1079922, 1541651, 49087, 7670, -1659767, -1018563, -1664369, 1521709, -173340],
+      "left_plan": {
+        "sha256": "bfc5c627936c89fa5364af2ebb2cf1b031c5ee0ed6c7cfd1b96e6e51499abe9d",
+        "fixed_lift_m": 0.6438468174282681,
+        "lift_reference": "operator-confirmed mechanical upper limit",
+        "goal_model_rad": [0.28247092752998354, 1.2401382079846792, -0.5183226637658936, 0.001960421077353715, 1.5996672823745033],
+        "goal_tip_m": [0.44261705117595984, 0.03832788900439061, 0.7572274075839255]
+      }
+    },
+    {
+      "capture": "tape-frozen-execution-20261118-26",
+      "anchor_sha256": "6210d98ce36f519c945a059e18c35c6053a1fa235abc9602901eb516aaa3ca58",
+      "height_um": 643847,
+      "positions_urad": [107379, -1310020, -1244058, -1179631, 1593806, 50621, 9204, -1659767, -1313087, -1573864, 1521709, -173340],
+      "left_plan": {
+        "sha256": "32d22aab25d653496ef0725ee094d31ed556bc1a52c240ddc3ecd7b6a619088a",
+        "fixed_lift_m": 0.6438468174282681,
+        "lift_reference": "operator-confirmed mechanical upper limit",
+        "goal_model_rad": [0.38902348165159784, 1.1856047061718897, -0.43085884999410323, 0.02481047146129966, 1.6562689519040856],
+        "goal_tip_m": [0.41933703711930015, 0.004872969968443064, 0.7537524402463176]
+      }
+    },
+    {
+      "capture": "tape-frozen-execution-20261118-28",
+      "anchor_sha256": "d06d2aa72ada06477199b85fe0de3301e029b4d07c6673dcd8a07a359c6e9c98",
+      "height_um": 643847,
+      "positions_urad": [-119650, -1546253, -1135146, -1454214, 1650563, 49087, 6136, -1662835, -1322291, -1570796, 1521709, -176408],
+      "left_plan": {
+        "sha256": "f59788f2e8962cb9304ae263f19012b33f0b545a3ea3e72dbd1f49045e4ff684",
+        "fixed_lift_m": 0.635,
+        "lift_reference": "controller CAD top; arm model at tape-measured 0.635 m",
+        "goal_model_rad": [0.3542225748485522, 1.0110509567100274, -0.26910860634441197, 0.14671554972389433, 1.720217835951524],
+        "goal_tip_m": [0.4091520868993713, 0.02244176709342171, 0.754112676123635]
+      }
+    },
+    {
+      "capture": "tape-frozen-execution-20261118-31",
+      "anchor_sha256": "e7eb0e8f82758a90951fdf9128f8679ba70097b8874b2a61477842d990403e08",
+      "height_um": 643847,
+      "positions_urad": [214757, -1342233, -1202641, -1165825, 1705787, 49087, 7670, -1662835, -1322291, -1570796, 1521709, -176408],
+      "left_plan": {
+        "sha256": "b2c04c63579b51894b3289d462780ee310090e4a1626132345c8e840c04ce30f",
+        "fixed_lift_m": 0.635,
+        "lift_reference": "controller CAD top; arm model at tape-measured 0.635 m",
+        "goal_model_rad": [0.439048821658898, 1.110094625059486, -0.3642101510293411, 0.044952820717143765, 1.7664751548871365],
+        "goal_tip_m": [0.410175652490867, -0.010860254422928706, 0.7537999772429312]
+      }
+    },
+    {
+      "capture": "tape-frozen-execution-20261118-32",
+      "anchor_sha256": "4d2bad9845aa0b1ed07a04cfaf295cfeca012c28bdf2e9b8d7a786248163d05f",
+      "height_um": 643847,
+      "positions_urad": [32214, -1698117, -1351437, -1526311, 1751806, 47553, 9204, -1662835, -1322291, -1570796, 1521709, -176408],
+      "left_plan": {
+        "sha256": "be076af8409b456162be92b19191884291b2021f8de78fef75e6ea4902a3f716",
+        "fixed_lift_m": 0.63,
+        "lift_reference": "controller CAD top; arm model at effective 0.630 m (635 tape - 5 sag)",
+        "goal_model_rad": [0.4125456759078511, 1.0320152867928885, -0.23887182614936514, 0.1266381084225073, 1.5049798716291898],
+        "goal_tip_m": [0.3922193466061772, 0.007720327901366645, 0.7372892306609307]
+      }
+    },
+    {
+      "capture": "tape-frozen-execution-20261118-39",
+      "anchor_sha256": "dab6bd176a7487cd4f968585d8450984ed846b65b8e70b91779db1dd2427d726",
+      "height_um": 643847,
+      "positions_urad": [-35282, -1240990, -1181165, -1495631, 1592272, -179476, 15340, -1533981, -1234854, -1425068, 1518641, -170272],
+      "left_plan": {
+        "sha256": "55550dcf3744e27a21cfc6cef64dec61e4d4a1a8cfec4c7ac14e59c4bd0879ed",
+        "fixed_lift_m": 0.63,
+        "lift_reference": "controller CAD top; arm model at effective 0.630 m (635 tape - 5 sag)",
+        "goal_model_rad": [0.33442603046281155, 1.0772335600837777, -0.3098769094270659, 0.13324636836873732, 1.5171253914451959],
+        "goal_tip_m": [0.4088210072338424, 0.029849602815069015, 0.73678587513894]
+      }
+    },
+    {
+      "capture": "tape-hover-live-20261117-02",
+      "anchor_sha256": "c320daefd161d3cdf572007e8aa71fda997c144be936871a3fa9ffe7d848d234",
+      "height_um": 643847,
+      "positions_urad": [96641, -1474155, -1017029, -1208777, 1716524, -138058, 6136, -1443476, -1109068, -1313087, 1521709, -173340],
+      "left_plan": {
+        "sha256": "bb55b435a4af5f047cdb3e56c77811913d2fe6148bde1e1e16ca4572569cffc0",
+        "fixed_lift_m": 0.6438468174282681,
+        "lift_reference": "operator-confirmed mechanical upper limit",
+        "goal_model_rad": [0.1601020291676483, 1.1167613256923492, -0.3057790843614226, 0.14091540933104907, 1.365402605017668],
+        "goal_tip_m": [0.4150849384395622, 0.08969924614783563, 0.7360089654214015]
+      }
+    }
+  ]
+}

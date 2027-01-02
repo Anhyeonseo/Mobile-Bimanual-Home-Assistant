@@ -42,7 +42,7 @@ class Client:
 
 
 def require_ready(status):
-    if status.get('mode') != 'station' or status.get('candidate_source') != 'graspnet':
+    if status.get('mode') != 'station' or status.get('candidate_source') not in ('graspnet', 'graspnet-so101'):
         raise ValueError('GraspNet station이 아닙니다. 이 명령의 start로 실행기를 시작하세요.')
     if not status.get('accepting'):
         raise ValueError(status.get('blocked_reason') or '실행기가 준비 중이거나 작업 중입니다. status로 확인하세요.')
@@ -54,8 +54,16 @@ def payload_for(args):
     top, bottom = args.supported_empty_top, args.supported_empty_bottom
     if top == bottom:
         raise ValueError('실제 위치와 받침·빈 집게 상태를 확인한 옵션 하나가 필요합니다.')
-    return dict(text=args.text, operation='top-pick' if top else 'bottom-pick',
-                supported_empty_top=top, supported_empty_bottom=bottom)
+    operation = 'top-pick' if top else 'bottom-pick'
+    if args.align:
+        if not top:
+            raise ValueError('좌우 정렬 파지는 최상단에서만 시작합니다.')
+        operation = 'top-align-pick'
+    payload = dict(text=args.text, operation=operation, supported_empty_top=top,
+                   supported_empty_bottom=bottom)
+    if args.supported_startup_release:
+        payload['supported_startup_release'] = True
+    return payload
 
 
 def wait_result(client, identifier, *, timeout=2100):
@@ -71,7 +79,7 @@ def wait_result(client, identifier, *, timeout=2100):
                 print(event['message'], flush=True)
         for request in state.get('history', []):
             if request.get('id') == identifier:
-                result = request['result']
+                result = request.get('result', request)
                 print(json.dumps(result, ensure_ascii=False, indent=2), flush=True)
                 if result.get('status') == 'SUCCEEDED' and result.get('physical_success') is True:
                     return 0
@@ -123,11 +131,14 @@ def parser():
     start.add_argument('--remote-root', default=DEFAULT_ROOT)
     pick = commands.add_parser('pick', help='새 촬영 → GraspNet → 경로 검사 → 실제 파지')
     pick.add_argument('text', help='예: 리모컨 또는 리모컨을 집어줘')
+    pick.add_argument('--align', action='store_true', help='최상단에서 필요한 경우 베이스 좌우 정렬 후 다시 촬영해 집기')
+    pick.add_argument('--supported-startup-release', action='store_true',
+                      help='빈 집게와 양팔·리프트의 독립 받침을 확인한 경우 준비 중 잔류 토크 해제 허용')
     confirmation = pick.add_mutually_exclusive_group(required=True)
     confirmation.add_argument('--supported-empty-top', action='store_true',
-                              help='실제 최상단, 양팔 받침, 빈 집게를 현장에서 확인')
+                              help='실제 최상단, 양팔·리프트 받침 및 빈 집게 확인')
     confirmation.add_argument('--supported-empty-bottom', action='store_true',
-                              help='실제 최하단, 양팔 받침, 빈 집게를 현장에서 확인')
+                              help='실제 최하단, 양팔·리프트 받침 및 빈 집게 확인')
     inspect = commands.add_parser('inspect', help='최상단 카메라·GraspNet 후보 검사; 모터 명령 없음')
     inspect.add_argument('text')
     commands.add_parser('status', help='실행기 상태 조회; 제어기 상태 직접 조회는 아님')

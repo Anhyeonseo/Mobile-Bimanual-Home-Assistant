@@ -1,0 +1,6131 @@
+{
+  "simulation_only": true,
+  "fixture": {
+    "geometry_sha256": "2e093acb3cb865f2aa7859fa2b57a557be766cf08ccccbe7c73199646e0b98b0",
+    "mcu_sha256": "b9f876646134c3aa9456b351a5e4ac05e37e7124a252a5f9494aae36fe07ab3a",
+    "mujoco": "3.3.7",
+    "rack_sample_ms": 1,
+    "sts_receipt_ms": 20,
+    "band_mm": 0.2,
+    "dwell_ms": 200,
+    "scenarios": {
+      "step": [
+        [
+          8,
+          105
+        ],
+        [
+          42,
+          155
+        ]
+      ],
+      "ramp": [
+        [
+          8,
+          105
+        ],
+        [
+          42,
+          155
+        ]
+      ],
+      "small": [
+        [
+          23,
+          60
+        ],
+        [
+          27,
+          60
+        ],
+        [
+          25,
+          60
+        ]
+      ],
+      "reverse": [
+        [
+          8,
+          20
+        ],
+        [
+          42,
+          140
+        ]
+      ]
+    }
+  },
+  "host_sha256": "b9f5793f5faa409a96ca12d14481bbaba10f0c69fe0c85e821ceef4c2c0b8658",
+  "trial_count": 52,
+  "failures": 0,
+  "complete_legs": 208,
+  "unsettled": 9,
+  "mean_settled_ms": 1392.73,
+  "max_settled_ms": 2500,
+  "mean_overshoot_mm": 1.32741,
+  "max_overshoot_mm": 3.46377,
+  "max_sts_overshoot_mm": 3.4665,
+  "max_opposite_excursion_mm": 5.1917,
+  "trials": [
+    {
+      "profile": "ideal",
+      "seed": 24,
+      "scenario": "step",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.73698,
+            "peak_ms": 848,
+            "first_entry_ms": 694,
+            "settled_ms": 1386,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.72325,
+            "peak_ms": 840,
+            "first_entry_ms": 720,
+            "settled_ms": 1400,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.78718,
+            "peak_ms": 859,
+            "first_entry_ms": 704,
+            "settled_ms": 1405,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00223
+          },
+          "sts": {
+            "overshoot_mm": 1.77415,
+            "peak_ms": 860,
+            "first_entry_ms": 720,
+            "settled_ms": 1440,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.11268,
+            "peak_ms": 1576,
+            "first_entry_ms": 1448,
+            "settled_ms": 1895,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.0982,
+            "peak_ms": 1580,
+            "first_entry_ms": 1480,
+            "settled_ms": 1920,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.13217,
+            "peak_ms": 1576,
+            "first_entry_ms": 1447,
+            "settled_ms": 1986,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.1185,
+            "peak_ms": 1580,
+            "first_entry_ms": 1460,
+            "settled_ms": 1920,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.1106,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "ideal",
+      "seed": 24,
+      "scenario": "ramp",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.73698,
+            "peak_ms": 848,
+            "first_entry_ms": 694,
+            "settled_ms": 1386,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.72325,
+            "peak_ms": 840,
+            "first_entry_ms": 720,
+            "settled_ms": 1400,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.78718,
+            "peak_ms": 859,
+            "first_entry_ms": 704,
+            "settled_ms": 1405,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00223
+          },
+          "sts": {
+            "overshoot_mm": 1.77415,
+            "peak_ms": 860,
+            "first_entry_ms": 720,
+            "settled_ms": 1440,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.11268,
+            "peak_ms": 1576,
+            "first_entry_ms": 1448,
+            "settled_ms": 1895,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.0982,
+            "peak_ms": 1580,
+            "first_entry_ms": 1480,
+            "settled_ms": 1920,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.13217,
+            "peak_ms": 1576,
+            "first_entry_ms": 1447,
+            "settled_ms": 1986,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.1185,
+            "peak_ms": 1580,
+            "first_entry_ms": 1460,
+            "settled_ms": 1920,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.1106,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "ideal",
+      "seed": 24,
+      "scenario": "small",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.81266,
+            "peak_ms": 320,
+            "first_entry_ms": 207,
+            "settled_ms": 581,
+            "final_mm": 22.99759,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.82065,
+            "peak_ms": 320,
+            "first_entry_ms": 240,
+            "settled_ms": 600,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.83359,
+            "peak_ms": 332,
+            "first_entry_ms": 217,
+            "settled_ms": 591,
+            "final_mm": 27.01774,
+            "opposite_excursion_mm": 0.00223
+          },
+          "sts": {
+            "overshoot_mm": 0.83595,
+            "peak_ms": 340,
+            "first_entry_ms": 240,
+            "settled_ms": 620,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.53114,
+            "peak_ms": 471,
+            "first_entry_ms": 325,
+            "settled_ms": 972,
+            "final_mm": 27.0227,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5475,
+            "peak_ms": 480,
+            "first_entry_ms": 340,
+            "settled_ms": 1000,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.51582,
+            "peak_ms": 471,
+            "first_entry_ms": 326,
+            "settled_ms": 968,
+            "final_mm": 22.99262,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5322,
+            "peak_ms": 480,
+            "first_entry_ms": 340,
+            "settled_ms": 1000,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "left",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.82832,
+            "peak_ms": 339,
+            "first_entry_ms": 224,
+            "settled_ms": 600,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.00064
+          },
+          "sts": {
+            "overshoot_mm": 0.8284,
+            "peak_ms": 340,
+            "first_entry_ms": 240,
+            "settled_ms": 620,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.79456,
+            "peak_ms": 336,
+            "first_entry_ms": 223,
+            "settled_ms": 598,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.00064
+          },
+          "sts": {
+            "overshoot_mm": 0.77255,
+            "peak_ms": 340,
+            "first_entry_ms": 240,
+            "settled_ms": 620,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.0
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 2.8437,
+      "elapsed_ms": 3800
+    },
+    {
+      "profile": "ideal",
+      "seed": 24,
+      "scenario": "reverse",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 18.64159,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.0486,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 31.06223,
+            "opposite_excursion_mm": 0.00223
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.6465,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 3.34514,
+            "peak_ms": 1625,
+            "first_entry_ms": 1421,
+            "settled_ms": 2487,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 4.74159
+          },
+          "sts": {
+            "overshoot_mm": 3.3395,
+            "peak_ms": 1620,
+            "first_entry_ms": 1440,
+            "settled_ms": 2520,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 4.75154
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 3.21618,
+            "peak_ms": 1612,
+            "first_entry_ms": 1412,
+            "settled_ms": 2437,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 4.65584
+          },
+          "sts": {
+            "overshoot_mm": 3.21745,
+            "peak_ms": 1620,
+            "first_entry_ms": 1900,
+            "settled_ms": 2380,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 4.67167
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 5.2951,
+      "elapsed_ms": 3400
+    },
+    {
+      "profile": "typical",
+      "seed": 24,
+      "scenario": "step",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.58204,
+            "peak_ms": 870,
+            "first_entry_ms": 769,
+            "settled_ms": 1064,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.58485,
+            "peak_ms": 880,
+            "first_entry_ms": 800,
+            "settled_ms": 1080,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.50992,
+            "peak_ms": 868,
+            "first_entry_ms": 772,
+            "settled_ms": 1055,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00144
+          },
+          "sts": {
+            "overshoot_mm": 0.4934,
+            "peak_ms": 860,
+            "first_entry_ms": 800,
+            "settled_ms": 1080,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.79256,
+            "peak_ms": 1617,
+            "first_entry_ms": 1505,
+            "settled_ms": 1878,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.778,
+            "peak_ms": 1620,
+            "first_entry_ms": 1520,
+            "settled_ms": 1900,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.36176,
+            "peak_ms": 1634,
+            "first_entry_ms": 1459,
+            "settled_ms": 2268,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.36365,
+            "peak_ms": 1640,
+            "first_entry_ms": 1480,
+            "settled_ms": 2280,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.32405,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "typical",
+      "seed": 5,
+      "scenario": "step",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.45695,
+            "peak_ms": 861,
+            "first_entry_ms": 767,
+            "settled_ms": 938,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.44255,
+            "peak_ms": 860,
+            "first_entry_ms": 780,
+            "settled_ms": 960,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.6433,
+            "peak_ms": 882,
+            "first_entry_ms": 778,
+            "settled_ms": 1108,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00224
+          },
+          "sts": {
+            "overshoot_mm": 0.6357,
+            "peak_ms": 880,
+            "first_entry_ms": 800,
+            "settled_ms": 1140,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.16756,
+            "peak_ms": 1649,
+            "first_entry_ms": 1481,
+            "settled_ms": 2256,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.1655,
+            "peak_ms": 1660,
+            "first_entry_ms": 1500,
+            "settled_ms": 2280,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.45184,
+            "peak_ms": 1645,
+            "first_entry_ms": 1503,
+            "settled_ms": 2133,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.43865,
+            "peak_ms": 1640,
+            "first_entry_ms": 1520,
+            "settled_ms": 2160,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.28845,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "typical",
+      "seed": 61,
+      "scenario": "step",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.52058,
+            "peak_ms": 869,
+            "first_entry_ms": 772,
+            "settled_ms": 955,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.5137,
+            "peak_ms": 880,
+            "first_entry_ms": 800,
+            "settled_ms": 980,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.35893,
+            "peak_ms": 861,
+            "first_entry_ms": 773,
+            "settled_ms": 922,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00225
+          },
+          "sts": {
+            "overshoot_mm": 0.3511,
+            "peak_ms": 860,
+            "first_entry_ms": 800,
+            "settled_ms": 940,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.15999,
+            "peak_ms": 1626,
+            "first_entry_ms": 1457,
+            "settled_ms": 2232,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.1655,
+            "peak_ms": 1640,
+            "first_entry_ms": 1480,
+            "settled_ms": 2260,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.24419,
+            "peak_ms": 1646,
+            "first_entry_ms": 1475,
+            "settled_ms": 2266,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.2569,
+            "peak_ms": 1660,
+            "first_entry_ms": 1500,
+            "settled_ms": 2280,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.324,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "typical",
+      "seed": 101,
+      "scenario": "step",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.35721,
+            "peak_ms": 857,
+            "first_entry_ms": 768,
+            "settled_ms": 917,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.3358,
+            "peak_ms": 860,
+            "first_entry_ms": 800,
+            "settled_ms": 940,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.49101,
+            "peak_ms": 863,
+            "first_entry_ms": 767,
+            "settled_ms": 1041,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.4934,
+            "peak_ms": 860,
+            "first_entry_ms": 800,
+            "settled_ms": 1060,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.92483,
+            "peak_ms": 1658,
+            "first_entry_ms": 1497,
+            "settled_ms": 2228,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.91645,
+            "peak_ms": 1660,
+            "first_entry_ms": 1520,
+            "settled_ms": 2260,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.05116,
+            "peak_ms": 1628,
+            "first_entry_ms": 1463,
+            "settled_ms": 2219,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.04345,
+            "peak_ms": 1620,
+            "first_entry_ms": 1480,
+            "settled_ms": 2240,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.3596,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "typical",
+      "seed": 207,
+      "scenario": "step",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.69255,
+            "peak_ms": 888,
+            "first_entry_ms": 780,
+            "settled_ms": 1116,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.69155,
+            "peak_ms": 900,
+            "first_entry_ms": 800,
+            "settled_ms": 1140,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.38502,
+            "peak_ms": 841,
+            "first_entry_ms": 753,
+            "settled_ms": 906,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00082
+          },
+          "sts": {
+            "overshoot_mm": 0.38665,
+            "peak_ms": 840,
+            "first_entry_ms": 780,
+            "settled_ms": 940,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.57552,
+            "peak_ms": 1643,
+            "first_entry_ms": 1461,
+            "settled_ms": 2307,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.5924,
+            "peak_ms": 1660,
+            "first_entry_ms": 1480,
+            "settled_ms": 2340,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.54551,
+            "peak_ms": 1640,
+            "first_entry_ms": 1494,
+            "settled_ms": 2146,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5454,
+            "peak_ms": 1640,
+            "first_entry_ms": 1520,
+            "settled_ms": 2160,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.3213,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "typical",
+      "seed": 3215,
+      "scenario": "step",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.51678,
+            "peak_ms": 866,
+            "first_entry_ms": 769,
+            "settled_ms": 952,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.5137,
+            "peak_ms": 880,
+            "first_entry_ms": 800,
+            "settled_ms": 980,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.46348,
+            "peak_ms": 875,
+            "first_entry_ms": 781,
+            "settled_ms": 953,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00323
+          },
+          "sts": {
+            "overshoot_mm": 0.4578,
+            "peak_ms": 880,
+            "first_entry_ms": 800,
+            "settled_ms": 980,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.79162,
+            "peak_ms": 1618,
+            "first_entry_ms": 1463,
+            "settled_ms": 2164,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.77415,
+            "peak_ms": 1620,
+            "first_entry_ms": 1480,
+            "settled_ms": 2180,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.37763,
+            "peak_ms": 1644,
+            "first_entry_ms": 1468,
+            "settled_ms": 2280,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.36365,
+            "peak_ms": 1640,
+            "first_entry_ms": 1900,
+            "settled_ms": 2300,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.32405,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "typical",
+      "seed": 24,
+      "scenario": "ramp",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.58204,
+            "peak_ms": 870,
+            "first_entry_ms": 769,
+            "settled_ms": 1064,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.58485,
+            "peak_ms": 880,
+            "first_entry_ms": 800,
+            "settled_ms": 1080,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.50992,
+            "peak_ms": 868,
+            "first_entry_ms": 772,
+            "settled_ms": 1055,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00144
+          },
+          "sts": {
+            "overshoot_mm": 0.4934,
+            "peak_ms": 860,
+            "first_entry_ms": 800,
+            "settled_ms": 1080,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.79256,
+            "peak_ms": 1617,
+            "first_entry_ms": 1505,
+            "settled_ms": 1878,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.778,
+            "peak_ms": 1620,
+            "first_entry_ms": 1520,
+            "settled_ms": 1900,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.36176,
+            "peak_ms": 1634,
+            "first_entry_ms": 1459,
+            "settled_ms": 2268,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.36365,
+            "peak_ms": 1640,
+            "first_entry_ms": 1480,
+            "settled_ms": 2280,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.32405,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "typical",
+      "seed": 5,
+      "scenario": "ramp",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.45695,
+            "peak_ms": 861,
+            "first_entry_ms": 767,
+            "settled_ms": 938,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.44255,
+            "peak_ms": 860,
+            "first_entry_ms": 780,
+            "settled_ms": 960,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.6433,
+            "peak_ms": 882,
+            "first_entry_ms": 778,
+            "settled_ms": 1108,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00224
+          },
+          "sts": {
+            "overshoot_mm": 0.6357,
+            "peak_ms": 880,
+            "first_entry_ms": 800,
+            "settled_ms": 1140,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.16756,
+            "peak_ms": 1649,
+            "first_entry_ms": 1481,
+            "settled_ms": 2256,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.1655,
+            "peak_ms": 1660,
+            "first_entry_ms": 1500,
+            "settled_ms": 2280,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.45184,
+            "peak_ms": 1645,
+            "first_entry_ms": 1503,
+            "settled_ms": 2133,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.43865,
+            "peak_ms": 1640,
+            "first_entry_ms": 1520,
+            "settled_ms": 2160,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.28845,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "typical",
+      "seed": 61,
+      "scenario": "ramp",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.52058,
+            "peak_ms": 869,
+            "first_entry_ms": 772,
+            "settled_ms": 955,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.5137,
+            "peak_ms": 880,
+            "first_entry_ms": 800,
+            "settled_ms": 980,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.35893,
+            "peak_ms": 861,
+            "first_entry_ms": 773,
+            "settled_ms": 922,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00225
+          },
+          "sts": {
+            "overshoot_mm": 0.3511,
+            "peak_ms": 860,
+            "first_entry_ms": 800,
+            "settled_ms": 940,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.15999,
+            "peak_ms": 1626,
+            "first_entry_ms": 1457,
+            "settled_ms": 2232,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.1655,
+            "peak_ms": 1640,
+            "first_entry_ms": 1480,
+            "settled_ms": 2260,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.24419,
+            "peak_ms": 1646,
+            "first_entry_ms": 1475,
+            "settled_ms": 2266,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.2569,
+            "peak_ms": 1660,
+            "first_entry_ms": 1500,
+            "settled_ms": 2280,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.324,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "typical",
+      "seed": 101,
+      "scenario": "ramp",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.35721,
+            "peak_ms": 857,
+            "first_entry_ms": 768,
+            "settled_ms": 917,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.3358,
+            "peak_ms": 860,
+            "first_entry_ms": 800,
+            "settled_ms": 940,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.49101,
+            "peak_ms": 863,
+            "first_entry_ms": 767,
+            "settled_ms": 1041,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.4934,
+            "peak_ms": 860,
+            "first_entry_ms": 800,
+            "settled_ms": 1060,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.92483,
+            "peak_ms": 1658,
+            "first_entry_ms": 1497,
+            "settled_ms": 2228,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.91645,
+            "peak_ms": 1660,
+            "first_entry_ms": 1520,
+            "settled_ms": 2260,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.05116,
+            "peak_ms": 1628,
+            "first_entry_ms": 1463,
+            "settled_ms": 2219,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.04345,
+            "peak_ms": 1620,
+            "first_entry_ms": 1480,
+            "settled_ms": 2240,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.3596,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "typical",
+      "seed": 207,
+      "scenario": "ramp",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.69255,
+            "peak_ms": 888,
+            "first_entry_ms": 780,
+            "settled_ms": 1116,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.69155,
+            "peak_ms": 900,
+            "first_entry_ms": 800,
+            "settled_ms": 1140,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.38502,
+            "peak_ms": 841,
+            "first_entry_ms": 753,
+            "settled_ms": 906,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00082
+          },
+          "sts": {
+            "overshoot_mm": 0.38665,
+            "peak_ms": 840,
+            "first_entry_ms": 780,
+            "settled_ms": 940,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.57552,
+            "peak_ms": 1643,
+            "first_entry_ms": 1461,
+            "settled_ms": 2307,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.5924,
+            "peak_ms": 1660,
+            "first_entry_ms": 1480,
+            "settled_ms": 2340,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.54551,
+            "peak_ms": 1640,
+            "first_entry_ms": 1494,
+            "settled_ms": 2146,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5454,
+            "peak_ms": 1640,
+            "first_entry_ms": 1520,
+            "settled_ms": 2160,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.3213,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "typical",
+      "seed": 3215,
+      "scenario": "ramp",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.51678,
+            "peak_ms": 866,
+            "first_entry_ms": 769,
+            "settled_ms": 952,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.5137,
+            "peak_ms": 880,
+            "first_entry_ms": 800,
+            "settled_ms": 980,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.46348,
+            "peak_ms": 875,
+            "first_entry_ms": 781,
+            "settled_ms": 953,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00323
+          },
+          "sts": {
+            "overshoot_mm": 0.4578,
+            "peak_ms": 880,
+            "first_entry_ms": 800,
+            "settled_ms": 980,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.79162,
+            "peak_ms": 1618,
+            "first_entry_ms": 1463,
+            "settled_ms": 2164,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.77415,
+            "peak_ms": 1620,
+            "first_entry_ms": 1480,
+            "settled_ms": 2180,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.37763,
+            "peak_ms": 1644,
+            "first_entry_ms": 1468,
+            "settled_ms": 2280,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.36365,
+            "peak_ms": 1640,
+            "first_entry_ms": 1900,
+            "settled_ms": 2300,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.32405,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "typical",
+      "seed": 24,
+      "scenario": "small",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.80778,
+            "peak_ms": 340,
+            "first_entry_ms": 227,
+            "settled_ms": 600,
+            "final_mm": 22.99759,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.82065,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 620,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.8323,
+            "peak_ms": 347,
+            "first_entry_ms": 232,
+            "settled_ms": 606,
+            "final_mm": 27.01774,
+            "opposite_excursion_mm": 0.00144
+          },
+          "sts": {
+            "overshoot_mm": 0.83595,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 620,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.53114,
+            "peak_ms": 490,
+            "first_entry_ms": 344,
+            "settled_ms": 991,
+            "final_mm": 27.00503,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5475,
+            "peak_ms": 500,
+            "first_entry_ms": 360,
+            "settled_ms": 1020,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.51582,
+            "peak_ms": 489,
+            "first_entry_ms": 344,
+            "settled_ms": 986,
+            "final_mm": 23.00955,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5322,
+            "peak_ms": 500,
+            "first_entry_ms": 360,
+            "settled_ms": 1020,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "left",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.82681,
+            "peak_ms": 359,
+            "first_entry_ms": 245,
+            "settled_ms": 620,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01831
+          },
+          "sts": {
+            "overshoot_mm": 0.8284,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01267
+          }
+        },
+        {
+          "side": "right",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.7957,
+            "peak_ms": 351,
+            "first_entry_ms": 239,
+            "settled_ms": 615,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01756
+          },
+          "sts": {
+            "overshoot_mm": 0.8081,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01195
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.07745,
+      "elapsed_ms": 3800
+    },
+    {
+      "profile": "typical",
+      "seed": 5,
+      "scenario": "small",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.80517,
+            "peak_ms": 338,
+            "first_entry_ms": 225,
+            "settled_ms": 598,
+            "final_mm": 22.99759,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.7851,
+            "peak_ms": 340,
+            "first_entry_ms": 240,
+            "settled_ms": 620,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.83372,
+            "peak_ms": 353,
+            "first_entry_ms": 238,
+            "settled_ms": 612,
+            "final_mm": 27.01774,
+            "opposite_excursion_mm": 0.00224
+          },
+          "sts": {
+            "overshoot_mm": 0.83595,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.53114,
+            "peak_ms": 491,
+            "first_entry_ms": 345,
+            "settled_ms": 992,
+            "final_mm": 27.00436,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5475,
+            "peak_ms": 500,
+            "first_entry_ms": 360,
+            "settled_ms": 1020,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.51581,
+            "peak_ms": 489,
+            "first_entry_ms": 344,
+            "settled_ms": 986,
+            "final_mm": 23.00955,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5322,
+            "peak_ms": 500,
+            "first_entry_ms": 360,
+            "settled_ms": 1020,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "left",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.81965,
+            "peak_ms": 357,
+            "first_entry_ms": 243,
+            "settled_ms": 617,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01898
+          },
+          "sts": {
+            "overshoot_mm": 0.8284,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01334
+          }
+        },
+        {
+          "side": "right",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.79219,
+            "peak_ms": 363,
+            "first_entry_ms": 251,
+            "settled_ms": 625,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01756
+          },
+          "sts": {
+            "overshoot_mm": 0.8081,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 640,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01195
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.07745,
+      "elapsed_ms": 3800
+    },
+    {
+      "profile": "typical",
+      "seed": 61,
+      "scenario": "small",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.80915,
+            "peak_ms": 337,
+            "first_entry_ms": 224,
+            "settled_ms": 598,
+            "final_mm": 22.99759,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.82065,
+            "peak_ms": 340,
+            "first_entry_ms": 240,
+            "settled_ms": 620,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.83371,
+            "peak_ms": 353,
+            "first_entry_ms": 238,
+            "settled_ms": 612,
+            "final_mm": 27.01774,
+            "opposite_excursion_mm": 0.00225
+          },
+          "sts": {
+            "overshoot_mm": 0.83595,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.53114,
+            "peak_ms": 490,
+            "first_entry_ms": 344,
+            "settled_ms": 991,
+            "final_mm": 27.00503,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5475,
+            "peak_ms": 500,
+            "first_entry_ms": 360,
+            "settled_ms": 1020,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.51582,
+            "peak_ms": 496,
+            "first_entry_ms": 351,
+            "settled_ms": 993,
+            "final_mm": 23.01294,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.49665,
+            "peak_ms": 500,
+            "first_entry_ms": 380,
+            "settled_ms": 1020,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "left",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.82832,
+            "peak_ms": 358,
+            "first_entry_ms": 243,
+            "settled_ms": 619,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01831
+          },
+          "sts": {
+            "overshoot_mm": 0.8284,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01267
+          }
+        },
+        {
+          "side": "right",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.7957,
+            "peak_ms": 358,
+            "first_entry_ms": 246,
+            "settled_ms": 622,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.02095
+          },
+          "sts": {
+            "overshoot_mm": 0.8081,
+            "peak_ms": 380,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01534
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.1639,
+      "elapsed_ms": 3800
+    },
+    {
+      "profile": "typical",
+      "seed": 101,
+      "scenario": "small",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.81255,
+            "peak_ms": 346,
+            "first_entry_ms": 233,
+            "settled_ms": 607,
+            "final_mm": 22.99759,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.82065,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.82981,
+            "peak_ms": 347,
+            "first_entry_ms": 233,
+            "settled_ms": 606,
+            "final_mm": 27.01774,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.83595,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 620,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.53114,
+            "peak_ms": 496,
+            "first_entry_ms": 350,
+            "settled_ms": 997,
+            "final_mm": 27.00239,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5119,
+            "peak_ms": 500,
+            "first_entry_ms": 380,
+            "settled_ms": 1020,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.51581,
+            "peak_ms": 493,
+            "first_entry_ms": 348,
+            "settled_ms": 990,
+            "final_mm": 23.01202,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.49665,
+            "peak_ms": 500,
+            "first_entry_ms": 700,
+            "settled_ms": 1020,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "left",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.82451,
+            "peak_ms": 359,
+            "first_entry_ms": 245,
+            "settled_ms": 620,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.02095
+          },
+          "sts": {
+            "overshoot_mm": 0.8284,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01531
+          }
+        },
+        {
+          "side": "right",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.78562,
+            "peak_ms": 360,
+            "first_entry_ms": 248,
+            "settled_ms": 622,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.02004
+          },
+          "sts": {
+            "overshoot_mm": 0.77255,
+            "peak_ms": 360,
+            "first_entry_ms": 280,
+            "settled_ms": 640,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01442
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.1486,
+      "elapsed_ms": 3800
+    },
+    {
+      "profile": "typical",
+      "seed": 207,
+      "scenario": "small",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.81255,
+            "peak_ms": 346,
+            "first_entry_ms": 233,
+            "settled_ms": 607,
+            "final_mm": 22.99759,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.82065,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.83121,
+            "peak_ms": 347,
+            "first_entry_ms": 233,
+            "settled_ms": 607,
+            "final_mm": 27.01774,
+            "opposite_excursion_mm": 0.00082
+          },
+          "sts": {
+            "overshoot_mm": 0.83595,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 620,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.53114,
+            "peak_ms": 489,
+            "first_entry_ms": 343,
+            "settled_ms": 990,
+            "final_mm": 27.00578,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5475,
+            "peak_ms": 500,
+            "first_entry_ms": 360,
+            "settled_ms": 1020,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.51581,
+            "peak_ms": 492,
+            "first_entry_ms": 347,
+            "settled_ms": 989,
+            "final_mm": 23.01154,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.49665,
+            "peak_ms": 480,
+            "first_entry_ms": 700,
+            "settled_ms": 1020,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "left",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.82681,
+            "peak_ms": 358,
+            "first_entry_ms": 244,
+            "settled_ms": 619,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01756
+          },
+          "sts": {
+            "overshoot_mm": 0.8284,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01192
+          }
+        },
+        {
+          "side": "right",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.79249,
+            "peak_ms": 361,
+            "first_entry_ms": 248,
+            "settled_ms": 623,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01955
+          },
+          "sts": {
+            "overshoot_mm": 0.8081,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 640,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01394
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.09275,
+      "elapsed_ms": 3800
+    },
+    {
+      "profile": "typical",
+      "seed": 3215,
+      "scenario": "small",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.81255,
+            "peak_ms": 339,
+            "first_entry_ms": 226,
+            "settled_ms": 600,
+            "final_mm": 22.99759,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.82065,
+            "peak_ms": 340,
+            "first_entry_ms": 240,
+            "settled_ms": 620,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.83543,
+            "peak_ms": 356,
+            "first_entry_ms": 241,
+            "settled_ms": 615,
+            "final_mm": 27.01774,
+            "opposite_excursion_mm": 0.00323
+          },
+          "sts": {
+            "overshoot_mm": 0.83595,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.53114,
+            "peak_ms": 489,
+            "first_entry_ms": 343,
+            "settled_ms": 990,
+            "final_mm": 27.00578,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5475,
+            "peak_ms": 500,
+            "first_entry_ms": 360,
+            "settled_ms": 1020,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.51582,
+            "peak_ms": 490,
+            "first_entry_ms": 345,
+            "settled_ms": 987,
+            "final_mm": 23.0103,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5322,
+            "peak_ms": 500,
+            "first_entry_ms": 360,
+            "settled_ms": 1020,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "left",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.82007,
+            "peak_ms": 367,
+            "first_entry_ms": 253,
+            "settled_ms": 627,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01756
+          },
+          "sts": {
+            "overshoot_mm": 0.8284,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 660,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01192
+          }
+        },
+        {
+          "side": "right",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.79515,
+            "peak_ms": 360,
+            "first_entry_ms": 248,
+            "settled_ms": 624,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01831
+          },
+          "sts": {
+            "overshoot_mm": 0.8081,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 640,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.0127
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.09275,
+      "elapsed_ms": 3800
+    },
+    {
+      "profile": "typical",
+      "seed": 24,
+      "scenario": "reverse",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.22386,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.61785,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.6321,
+            "opposite_excursion_mm": 0.00144
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.25515,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.24562,
+            "peak_ms": 1554,
+            "first_entry_ms": 1421,
+            "settled_ms": 1988,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 5.0269
+          },
+          "sts": {
+            "overshoot_mm": 1.2405,
+            "peak_ms": 1560,
+            "first_entry_ms": 1440,
+            "settled_ms": 2020,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 5.01361
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.81018,
+            "peak_ms": 1521,
+            "first_entry_ms": 1408,
+            "settled_ms": 1776,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 4.87316
+          },
+          "sts": {
+            "overshoot_mm": 0.7983,
+            "peak_ms": 1520,
+            "first_entry_ms": 1440,
+            "settled_ms": 1800,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 4.88835
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 5.4749,
+      "elapsed_ms": 3400
+    },
+    {
+      "profile": "typical",
+      "seed": 5,
+      "scenario": "reverse",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.18145,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.5823,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.46322,
+            "opposite_excursion_mm": 0.00224
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.0773,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.94337,
+            "peak_ms": 1578,
+            "first_entry_ms": 1417,
+            "settled_ms": 2149,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 5.00553
+          },
+          "sts": {
+            "overshoot_mm": 1.952,
+            "peak_ms": 1580,
+            "first_entry_ms": 1440,
+            "settled_ms": 2180,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 5.0068
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.98629,
+            "peak_ms": 1590,
+            "first_entry_ms": 1396,
+            "settled_ms": 2305,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 4.8375
+          },
+          "sts": {
+            "overshoot_mm": 2.96845,
+            "peak_ms": 1580,
+            "first_entry_ms": 1420,
+            "settled_ms": 2320,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 4.84378
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 5.4749,
+      "elapsed_ms": 3400
+    },
+    {
+      "profile": "typical",
+      "seed": 61,
+      "scenario": "reverse",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.14788,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.5467,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.46322,
+            "opposite_excursion_mm": 0.00225
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.0773,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.05844,
+            "peak_ms": 1582,
+            "first_entry_ms": 1417,
+            "settled_ms": 2175,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 4.97971
+          },
+          "sts": {
+            "overshoot_mm": 2.05875,
+            "peak_ms": 1580,
+            "first_entry_ms": 1440,
+            "settled_ms": 2200,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 4.97323
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.65963,
+            "peak_ms": 1543,
+            "first_entry_ms": 1392,
+            "settled_ms": 2069,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 4.8375
+          },
+          "sts": {
+            "overshoot_mm": 1.6521,
+            "peak_ms": 1540,
+            "first_entry_ms": 1420,
+            "settled_ms": 2080,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 4.84378
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 5.43935,
+      "elapsed_ms": 3400
+    },
+    {
+      "profile": "typical",
+      "seed": 101,
+      "scenario": "reverse",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.39492,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.7957,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.60489,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.2196,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.88055,
+            "peak_ms": 1558,
+            "first_entry_ms": 1399,
+            "settled_ms": 2118,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 4.90492
+          },
+          "sts": {
+            "overshoot_mm": 1.88085,
+            "peak_ms": 1560,
+            "first_entry_ms": 1420,
+            "settled_ms": 2140,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 4.90007
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.05257,
+            "peak_ms": 1576,
+            "first_entry_ms": 1411,
+            "settled_ms": 2166,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 5.03028
+          },
+          "sts": {
+            "overshoot_mm": 2.04345,
+            "peak_ms": 1580,
+            "first_entry_ms": 1800,
+            "settled_ms": 2180,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 5.02231
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 5.44125,
+      "elapsed_ms": 3400
+    },
+    {
+      "profile": "typical",
+      "seed": 207,
+      "scenario": "reverse",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.39492,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.7957,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.60433,
+            "opposite_excursion_mm": 0.00082
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.2196,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 3.3631,
+            "peak_ms": 1628,
+            "first_entry_ms": 1424,
+            "settled_ms": 2495,
+            "final_mm": 41.99539,
+            "opposite_excursion_mm": 4.98851
+          },
+          "sts": {
+            "overshoot_mm": 3.3751,
+            "peak_ms": 1640,
+            "first_entry_ms": 1440,
+            "settled_ms": 2520,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 4.97122
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 3.46377,
+            "peak_ms": 1633,
+            "first_entry_ms": 1426,
+            "settled_ms": 2500,
+            "final_mm": 7.98415,
+            "opposite_excursion_mm": 5.0304
+          },
+          "sts": {
+            "overshoot_mm": 3.4665,
+            "peak_ms": 1640,
+            "first_entry_ms": 1440,
+            "settled_ms": 2420,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 5.02287
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 5.44125,
+      "elapsed_ms": 3400
+    },
+    {
+      "profile": "typical",
+      "seed": 3215,
+      "scenario": "reverse",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.19614,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.5823,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.37921,
+            "opposite_excursion_mm": 0.00323
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.0061,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.34288,
+            "peak_ms": 1597,
+            "first_entry_ms": 1423,
+            "settled_ms": 2227,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 5.04192
+          },
+          "sts": {
+            "overshoot_mm": 2.34335,
+            "peak_ms": 1600,
+            "first_entry_ms": 1440,
+            "settled_ms": 2260,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 5.02149
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.8933,
+            "peak_ms": 1590,
+            "first_entry_ms": 1399,
+            "settled_ms": 2296,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 4.87959
+          },
+          "sts": {
+            "overshoot_mm": 2.8973,
+            "peak_ms": 1600,
+            "first_entry_ms": 1420,
+            "settled_ms": 2320,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 4.89219
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 5.4749,
+      "elapsed_ms": 3400
+    },
+    {
+      "profile": "stress",
+      "seed": 24,
+      "scenario": "step",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.744,
+            "peak_ms": 923,
+            "first_entry_ms": 813,
+            "settled_ms": 1164,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.72715,
+            "peak_ms": 920,
+            "first_entry_ms": 840,
+            "settled_ms": 1180,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.03551,
+            "peak_ms": 948,
+            "first_entry_ms": 824,
+            "settled_ms": 1255,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00225
+          },
+          "sts": {
+            "overshoot_mm": 1.02705,
+            "peak_ms": 940,
+            "first_entry_ms": 840,
+            "settled_ms": 1280,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.25438,
+            "peak_ms": 1626,
+            "first_entry_ms": 1492,
+            "settled_ms": 2066,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.2405,
+            "peak_ms": 1620,
+            "first_entry_ms": 1520,
+            "settled_ms": 2100,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.62202,
+            "peak_ms": 1683,
+            "first_entry_ms": 1500,
+            "settled_ms": 2353,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.6127,
+            "peak_ms": 1680,
+            "first_entry_ms": 1520,
+            "settled_ms": 2380,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.3952,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "stress",
+      "seed": 5,
+      "scenario": "step",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.84446,
+            "peak_ms": 928,
+            "first_entry_ms": 812,
+            "settled_ms": 1190,
+            "final_mm": 7.98438,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.83385,
+            "peak_ms": 920,
+            "first_entry_ms": 840,
+            "settled_ms": 1200,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.00586,
+            "peak_ms": 950,
+            "first_entry_ms": 827,
+            "settled_ms": 1251,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.00224
+          },
+          "sts": {
+            "overshoot_mm": 0.99145,
+            "peak_ms": 940,
+            "first_entry_ms": 860,
+            "settled_ms": 1280,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.67388,
+            "peak_ms": 1687,
+            "first_entry_ms": 1502,
+            "settled_ms": 2365,
+            "final_mm": 41.99533,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.66355,
+            "peak_ms": 1680,
+            "first_entry_ms": 1520,
+            "settled_ms": 2400,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.90471,
+            "peak_ms": 1681,
+            "first_entry_ms": 1490,
+            "settled_ms": 2387,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.8973,
+            "peak_ms": 1680,
+            "first_entry_ms": 1960,
+            "settled_ms": 2400,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.35965,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "stress",
+      "seed": 61,
+      "scenario": "step",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.90442,
+            "peak_ms": 933,
+            "first_entry_ms": 815,
+            "settled_ms": 1208,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.905,
+            "peak_ms": 940,
+            "first_entry_ms": 840,
+            "settled_ms": 1220,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.01489,
+            "peak_ms": 947,
+            "first_entry_ms": 823,
+            "settled_ms": 1250,
+            "final_mm": 41.99533,
+            "opposite_excursion_mm": 0.00225
+          },
+          "sts": {
+            "overshoot_mm": 1.02705,
+            "peak_ms": 960,
+            "first_entry_ms": 840,
+            "settled_ms": 1280,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.61054,
+            "peak_ms": 1684,
+            "first_entry_ms": 1501,
+            "settled_ms": 2354,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.628,
+            "peak_ms": 1700,
+            "first_entry_ms": 1520,
+            "settled_ms": 2380,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.48048,
+            "peak_ms": 1668,
+            "first_entry_ms": 1489,
+            "settled_ms": 2320,
+            "final_mm": 7.98438,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.4704,
+            "peak_ms": 1660,
+            "first_entry_ms": 1920,
+            "settled_ms": 2340,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 2e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.39525,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "stress",
+      "seed": 101,
+      "scenario": "step",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.11428,
+            "peak_ms": 944,
+            "first_entry_ms": 816,
+            "settled_ms": 1350,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 1.1185,
+            "peak_ms": 960,
+            "first_entry_ms": 840,
+            "settled_ms": 1280,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.85436,
+            "peak_ms": 937,
+            "first_entry_ms": 821,
+            "settled_ms": 1210,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0001
+          },
+          "sts": {
+            "overshoot_mm": 0.84915,
+            "peak_ms": 940,
+            "first_entry_ms": 840,
+            "settled_ms": 1240,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.62621,
+            "peak_ms": 1681,
+            "first_entry_ms": 1498,
+            "settled_ms": 2354,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.628,
+            "peak_ms": 1680,
+            "first_entry_ms": 1520,
+            "settled_ms": 2380,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.45346,
+            "peak_ms": 1667,
+            "first_entry_ms": 1489,
+            "settled_ms": 2316,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.4704,
+            "peak_ms": 1680,
+            "first_entry_ms": 1920,
+            "settled_ms": 2340,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.39525,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "stress",
+      "seed": 207,
+      "scenario": "step",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.94031,
+            "peak_ms": 942,
+            "first_entry_ms": 822,
+            "settled_ms": 1225,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 2e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.9406,
+            "peak_ms": 940,
+            "first_entry_ms": 840,
+            "settled_ms": 1240,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.15402,
+            "peak_ms": 950,
+            "first_entry_ms": 820,
+            "settled_ms": 1275,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00144
+          },
+          "sts": {
+            "overshoot_mm": 1.16935,
+            "peak_ms": 960,
+            "first_entry_ms": 840,
+            "settled_ms": 1380,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.68481,
+            "peak_ms": 1678,
+            "first_entry_ms": 1493,
+            "settled_ms": 2356,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.69915,
+            "peak_ms": 1700,
+            "first_entry_ms": 1940,
+            "settled_ms": 2380,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.83894,
+            "peak_ms": 1640,
+            "first_entry_ms": 1483,
+            "settled_ms": 2195,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.83,
+            "peak_ms": 1640,
+            "first_entry_ms": 1500,
+            "settled_ms": 2220,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.3952,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "stress",
+      "seed": 3215,
+      "scenario": "step",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.87801,
+            "peak_ms": 932,
+            "first_entry_ms": 815,
+            "settled_ms": 1201,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.86945,
+            "peak_ms": 940,
+            "first_entry_ms": 840,
+            "settled_ms": 1220,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.8822,
+            "peak_ms": 946,
+            "first_entry_ms": 829,
+            "settled_ms": 1225,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00225
+          },
+          "sts": {
+            "overshoot_mm": 0.88475,
+            "peak_ms": 960,
+            "first_entry_ms": 860,
+            "settled_ms": 1240,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.74002,
+            "peak_ms": 1639,
+            "first_entry_ms": 1485,
+            "settled_ms": 2179,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.73855,
+            "peak_ms": 1640,
+            "first_entry_ms": 1500,
+            "settled_ms": 2200,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.17571,
+            "peak_ms": 1614,
+            "first_entry_ms": 1484,
+            "settled_ms": 2040,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.18965,
+            "peak_ms": 1620,
+            "first_entry_ms": 1500,
+            "settled_ms": 2060,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.35965,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "stress",
+      "seed": 24,
+      "scenario": "ramp",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.744,
+            "peak_ms": 923,
+            "first_entry_ms": 813,
+            "settled_ms": 1164,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.72715,
+            "peak_ms": 920,
+            "first_entry_ms": 840,
+            "settled_ms": 1180,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.03551,
+            "peak_ms": 948,
+            "first_entry_ms": 824,
+            "settled_ms": 1255,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00225
+          },
+          "sts": {
+            "overshoot_mm": 1.02705,
+            "peak_ms": 940,
+            "first_entry_ms": 840,
+            "settled_ms": 1280,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.25438,
+            "peak_ms": 1626,
+            "first_entry_ms": 1492,
+            "settled_ms": 2066,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.2405,
+            "peak_ms": 1620,
+            "first_entry_ms": 1520,
+            "settled_ms": 2100,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.62202,
+            "peak_ms": 1683,
+            "first_entry_ms": 1500,
+            "settled_ms": 2353,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.6127,
+            "peak_ms": 1680,
+            "first_entry_ms": 1520,
+            "settled_ms": 2380,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.3952,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "stress",
+      "seed": 5,
+      "scenario": "ramp",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.84446,
+            "peak_ms": 928,
+            "first_entry_ms": 812,
+            "settled_ms": 1190,
+            "final_mm": 7.98438,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.83385,
+            "peak_ms": 920,
+            "first_entry_ms": 840,
+            "settled_ms": 1200,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.00586,
+            "peak_ms": 950,
+            "first_entry_ms": 827,
+            "settled_ms": 1251,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.00224
+          },
+          "sts": {
+            "overshoot_mm": 0.99145,
+            "peak_ms": 940,
+            "first_entry_ms": 860,
+            "settled_ms": 1280,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.67388,
+            "peak_ms": 1687,
+            "first_entry_ms": 1502,
+            "settled_ms": 2365,
+            "final_mm": 41.99533,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.66355,
+            "peak_ms": 1680,
+            "first_entry_ms": 1520,
+            "settled_ms": 2400,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.90471,
+            "peak_ms": 1681,
+            "first_entry_ms": 1490,
+            "settled_ms": 2387,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.8973,
+            "peak_ms": 1680,
+            "first_entry_ms": 1960,
+            "settled_ms": 2400,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.35965,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "stress",
+      "seed": 61,
+      "scenario": "ramp",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.90442,
+            "peak_ms": 933,
+            "first_entry_ms": 815,
+            "settled_ms": 1208,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.905,
+            "peak_ms": 940,
+            "first_entry_ms": 840,
+            "settled_ms": 1220,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.01489,
+            "peak_ms": 947,
+            "first_entry_ms": 823,
+            "settled_ms": 1250,
+            "final_mm": 41.99533,
+            "opposite_excursion_mm": 0.00225
+          },
+          "sts": {
+            "overshoot_mm": 1.02705,
+            "peak_ms": 960,
+            "first_entry_ms": 840,
+            "settled_ms": 1280,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.61054,
+            "peak_ms": 1684,
+            "first_entry_ms": 1501,
+            "settled_ms": 2354,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.628,
+            "peak_ms": 1700,
+            "first_entry_ms": 1520,
+            "settled_ms": 2380,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.48048,
+            "peak_ms": 1668,
+            "first_entry_ms": 1489,
+            "settled_ms": 2320,
+            "final_mm": 7.98438,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.4704,
+            "peak_ms": 1660,
+            "first_entry_ms": 1920,
+            "settled_ms": 2340,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 2e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.39525,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "stress",
+      "seed": 101,
+      "scenario": "ramp",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.11428,
+            "peak_ms": 944,
+            "first_entry_ms": 816,
+            "settled_ms": 1350,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 1.1185,
+            "peak_ms": 960,
+            "first_entry_ms": 840,
+            "settled_ms": 1280,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.85436,
+            "peak_ms": 937,
+            "first_entry_ms": 821,
+            "settled_ms": 1210,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0001
+          },
+          "sts": {
+            "overshoot_mm": 0.84915,
+            "peak_ms": 940,
+            "first_entry_ms": 840,
+            "settled_ms": 1240,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.62621,
+            "peak_ms": 1681,
+            "first_entry_ms": 1498,
+            "settled_ms": 2354,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.628,
+            "peak_ms": 1680,
+            "first_entry_ms": 1520,
+            "settled_ms": 2380,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.45346,
+            "peak_ms": 1667,
+            "first_entry_ms": 1489,
+            "settled_ms": 2316,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.4704,
+            "peak_ms": 1680,
+            "first_entry_ms": 1920,
+            "settled_ms": 2340,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.39525,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "stress",
+      "seed": 207,
+      "scenario": "ramp",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.94031,
+            "peak_ms": 942,
+            "first_entry_ms": 822,
+            "settled_ms": 1225,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 2e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.9406,
+            "peak_ms": 940,
+            "first_entry_ms": 840,
+            "settled_ms": 1240,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.15402,
+            "peak_ms": 950,
+            "first_entry_ms": 820,
+            "settled_ms": 1275,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00144
+          },
+          "sts": {
+            "overshoot_mm": 1.16935,
+            "peak_ms": 960,
+            "first_entry_ms": 840,
+            "settled_ms": 1380,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.68481,
+            "peak_ms": 1678,
+            "first_entry_ms": 1493,
+            "settled_ms": 2356,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 2.69915,
+            "peak_ms": 1700,
+            "first_entry_ms": 1940,
+            "settled_ms": 2380,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.83894,
+            "peak_ms": 1640,
+            "first_entry_ms": 1483,
+            "settled_ms": 2195,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.83,
+            "peak_ms": 1640,
+            "first_entry_ms": 1500,
+            "settled_ms": 2220,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.3952,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "stress",
+      "seed": 3215,
+      "scenario": "ramp",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.87801,
+            "peak_ms": 932,
+            "first_entry_ms": 815,
+            "settled_ms": 1201,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.86945,
+            "peak_ms": 940,
+            "first_entry_ms": 840,
+            "settled_ms": 1220,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 2100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.8822,
+            "peak_ms": 946,
+            "first_entry_ms": 829,
+            "settled_ms": 1225,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.00225
+          },
+          "sts": {
+            "overshoot_mm": 0.88475,
+            "peak_ms": 960,
+            "first_entry_ms": 860,
+            "settled_ms": 1240,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.74002,
+            "peak_ms": 1639,
+            "first_entry_ms": 1485,
+            "settled_ms": 2179,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.73855,
+            "peak_ms": 1640,
+            "first_entry_ms": 1500,
+            "settled_ms": 2200,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 3100,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.17571,
+            "peak_ms": 1614,
+            "first_entry_ms": 1484,
+            "settled_ms": 2040,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.18965,
+            "peak_ms": 1620,
+            "first_entry_ms": 1500,
+            "settled_ms": 2060,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 1e-05
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.35965,
+      "elapsed_ms": 5400
+    },
+    {
+      "profile": "stress",
+      "seed": 24,
+      "scenario": "small",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.814,
+            "peak_ms": 351,
+            "first_entry_ms": 238,
+            "settled_ms": 613,
+            "final_mm": 22.99759,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.82065,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.8337,
+            "peak_ms": 363,
+            "first_entry_ms": 248,
+            "settled_ms": 622,
+            "final_mm": 27.01774,
+            "opposite_excursion_mm": 0.00225
+          },
+          "sts": {
+            "overshoot_mm": 0.83595,
+            "peak_ms": 360,
+            "first_entry_ms": 280,
+            "settled_ms": 640,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.53115,
+            "peak_ms": 503,
+            "first_entry_ms": 357,
+            "settled_ms": null,
+            "final_mm": 27.00342,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5475,
+            "peak_ms": 520,
+            "first_entry_ms": 380,
+            "settled_ms": 1020,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.51582,
+            "peak_ms": 503,
+            "first_entry_ms": 358,
+            "settled_ms": 1000,
+            "final_mm": 23.01191,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5322,
+            "peak_ms": 520,
+            "first_entry_ms": 380,
+            "settled_ms": 1020,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "left",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.82681,
+            "peak_ms": 372,
+            "first_entry_ms": 258,
+            "settled_ms": 633,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01993
+          },
+          "sts": {
+            "overshoot_mm": 0.8284,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 660,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01428
+          }
+        },
+        {
+          "side": "right",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.78626,
+            "peak_ms": 366,
+            "first_entry_ms": 254,
+            "settled_ms": 628,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01993
+          },
+          "sts": {
+            "overshoot_mm": 0.77255,
+            "peak_ms": 360,
+            "first_entry_ms": 280,
+            "settled_ms": 660,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01431
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.23505,
+      "elapsed_ms": 3800
+    },
+    {
+      "profile": "stress",
+      "seed": 5,
+      "scenario": "small",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.81401,
+            "peak_ms": 351,
+            "first_entry_ms": 238,
+            "settled_ms": 613,
+            "final_mm": 22.99758,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.82065,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.8337,
+            "peak_ms": 366,
+            "first_entry_ms": 251,
+            "settled_ms": 625,
+            "final_mm": 27.01775,
+            "opposite_excursion_mm": 0.00224
+          },
+          "sts": {
+            "overshoot_mm": 0.83595,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 640,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.53114,
+            "peak_ms": 505,
+            "first_entry_ms": 359,
+            "settled_ms": null,
+            "final_mm": 27.00452,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5475,
+            "peak_ms": 520,
+            "first_entry_ms": 380,
+            "settled_ms": 1020,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.51581,
+            "peak_ms": 503,
+            "first_entry_ms": 358,
+            "settled_ms": 1000,
+            "final_mm": 23.01192,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5322,
+            "peak_ms": 520,
+            "first_entry_ms": 380,
+            "settled_ms": 1020,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "left",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.82917,
+            "peak_ms": 370,
+            "first_entry_ms": 255,
+            "settled_ms": 632,
+            "final_mm": 24.98988,
+            "opposite_excursion_mm": 0.01882
+          },
+          "sts": {
+            "overshoot_mm": 0.8284,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 660,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01318
+          }
+        },
+        {
+          "side": "right",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.78663,
+            "peak_ms": 374,
+            "first_entry_ms": 262,
+            "settled_ms": 636,
+            "final_mm": 24.9899,
+            "opposite_excursion_mm": 0.01993
+          },
+          "sts": {
+            "overshoot_mm": 0.77255,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 660,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01432
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.2553,
+      "elapsed_ms": 3800
+    },
+    {
+      "profile": "stress",
+      "seed": 61,
+      "scenario": "small",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.81255,
+            "peak_ms": 351,
+            "first_entry_ms": 238,
+            "settled_ms": 612,
+            "final_mm": 22.99759,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.82065,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.83369,
+            "peak_ms": 366,
+            "first_entry_ms": 251,
+            "settled_ms": 625,
+            "final_mm": 27.01773,
+            "opposite_excursion_mm": 0.00225
+          },
+          "sts": {
+            "overshoot_mm": 0.83595,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 640,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.53115,
+            "peak_ms": 504,
+            "first_entry_ms": 358,
+            "settled_ms": null,
+            "final_mm": 27.00393,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5475,
+            "peak_ms": 520,
+            "first_entry_ms": 380,
+            "settled_ms": 1020,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.51582,
+            "peak_ms": 507,
+            "first_entry_ms": 362,
+            "settled_ms": null,
+            "final_mm": 23.00933,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5322,
+            "peak_ms": 520,
+            "first_entry_ms": 380,
+            "settled_ms": 1020,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "left",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.82831,
+            "peak_ms": 372,
+            "first_entry_ms": 257,
+            "settled_ms": 633,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01942
+          },
+          "sts": {
+            "overshoot_mm": 0.8284,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 660,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01377
+          }
+        },
+        {
+          "side": "right",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.78625,
+            "peak_ms": 370,
+            "first_entry_ms": 258,
+            "settled_ms": 632,
+            "final_mm": 24.98988,
+            "opposite_excursion_mm": 0.01735
+          },
+          "sts": {
+            "overshoot_mm": 0.77255,
+            "peak_ms": 360,
+            "first_entry_ms": 280,
+            "settled_ms": 660,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01173
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.2706,
+      "elapsed_ms": 3800
+    },
+    {
+      "profile": "stress",
+      "seed": 101,
+      "scenario": "small",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.81257,
+            "peak_ms": 357,
+            "first_entry_ms": 244,
+            "settled_ms": 618,
+            "final_mm": 22.99759,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.82065,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.82995,
+            "peak_ms": 360,
+            "first_entry_ms": 246,
+            "settled_ms": 619,
+            "final_mm": 27.01774,
+            "opposite_excursion_mm": 0.0001
+          },
+          "sts": {
+            "overshoot_mm": 0.83595,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.53115,
+            "peak_ms": 508,
+            "first_entry_ms": 362,
+            "settled_ms": null,
+            "final_mm": 27.00687,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5475,
+            "peak_ms": 520,
+            "first_entry_ms": 380,
+            "settled_ms": 1020,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.51581,
+            "peak_ms": 506,
+            "first_entry_ms": 361,
+            "settled_ms": null,
+            "final_mm": 23.01012,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5322,
+            "peak_ms": 520,
+            "first_entry_ms": 380,
+            "settled_ms": 1020,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "left",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.82451,
+            "peak_ms": 371,
+            "first_entry_ms": 257,
+            "settled_ms": 632,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01647
+          },
+          "sts": {
+            "overshoot_mm": 0.8284,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 660,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01083
+          }
+        },
+        {
+          "side": "right",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.79338,
+            "peak_ms": 372,
+            "first_entry_ms": 260,
+            "settled_ms": 635,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01813
+          },
+          "sts": {
+            "overshoot_mm": 0.8081,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 660,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01252
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.2909,
+      "elapsed_ms": 3800
+    },
+    {
+      "profile": "stress",
+      "seed": 207,
+      "scenario": "small",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.81257,
+            "peak_ms": 357,
+            "first_entry_ms": 244,
+            "settled_ms": 618,
+            "final_mm": 22.99759,
+            "opposite_excursion_mm": 2e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.82065,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.83229,
+            "peak_ms": 363,
+            "first_entry_ms": 248,
+            "settled_ms": 622,
+            "final_mm": 27.01774,
+            "opposite_excursion_mm": 0.00144
+          },
+          "sts": {
+            "overshoot_mm": 0.83595,
+            "peak_ms": 360,
+            "first_entry_ms": 280,
+            "settled_ms": 640,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.53115,
+            "peak_ms": 503,
+            "first_entry_ms": 357,
+            "settled_ms": null,
+            "final_mm": 27.00342,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5475,
+            "peak_ms": 520,
+            "first_entry_ms": 380,
+            "settled_ms": 1020,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.51581,
+            "peak_ms": 505,
+            "first_entry_ms": 360,
+            "settled_ms": null,
+            "final_mm": 23.01081,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5322,
+            "peak_ms": 520,
+            "first_entry_ms": 380,
+            "settled_ms": 1020,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "left",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.82681,
+            "peak_ms": 372,
+            "first_entry_ms": 258,
+            "settled_ms": 633,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01993
+          },
+          "sts": {
+            "overshoot_mm": 0.8284,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 660,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01428
+          }
+        },
+        {
+          "side": "right",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.78562,
+            "peak_ms": 372,
+            "first_entry_ms": 260,
+            "settled_ms": 634,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01882
+          },
+          "sts": {
+            "overshoot_mm": 0.77255,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 660,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01321
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.2706,
+      "elapsed_ms": 3800
+    },
+    {
+      "profile": "stress",
+      "seed": 3215,
+      "scenario": "small",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.81256,
+            "peak_ms": 353,
+            "first_entry_ms": 240,
+            "settled_ms": 614,
+            "final_mm": 22.99759,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.82065,
+            "peak_ms": 360,
+            "first_entry_ms": 260,
+            "settled_ms": 640,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.83369,
+            "peak_ms": 367,
+            "first_entry_ms": 252,
+            "settled_ms": 626,
+            "final_mm": 27.01774,
+            "opposite_excursion_mm": 0.00225
+          },
+          "sts": {
+            "overshoot_mm": 0.83595,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 640,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 27,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.53114,
+            "peak_ms": 503,
+            "first_entry_ms": 357,
+            "settled_ms": null,
+            "final_mm": 27.00341,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5475,
+            "peak_ms": 520,
+            "first_entry_ms": 380,
+            "settled_ms": 1020,
+            "final_mm": 27.0177,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 23,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.51582,
+            "peak_ms": 504,
+            "first_entry_ms": 359,
+            "settled_ms": 1001,
+            "final_mm": 23.0114,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 1.5322,
+            "peak_ms": 520,
+            "first_entry_ms": 380,
+            "settled_ms": 1020,
+            "final_mm": 22.9976,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "left",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.82,
+            "peak_ms": 377,
+            "first_entry_ms": 263,
+            "settled_ms": 637,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01993
+          },
+          "sts": {
+            "overshoot_mm": 0.8284,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 660,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.01429
+          }
+        },
+        {
+          "side": "right",
+          "leg": 2,
+          "target_mm": 25,
+          "duration_ms": 1200,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.79248,
+            "peak_ms": 373,
+            "first_entry_ms": 260,
+            "settled_ms": 635,
+            "final_mm": 24.98989,
+            "opposite_excursion_mm": 0.01942
+          },
+          "sts": {
+            "overshoot_mm": 0.8081,
+            "peak_ms": 380,
+            "first_entry_ms": 280,
+            "settled_ms": 660,
+            "final_mm": 24.98985,
+            "opposite_excursion_mm": 0.0138
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 3.23505,
+      "elapsed_ms": 3800
+    },
+    {
+      "profile": "stress",
+      "seed": 24,
+      "scenario": "reverse",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.53645,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.938,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.18767,
+            "opposite_excursion_mm": 0.00225
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 29.82825,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.16331,
+            "peak_ms": 1560,
+            "first_entry_ms": 1430,
+            "settled_ms": 1888,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 5.1917
+          },
+          "sts": {
+            "overshoot_mm": 1.16935,
+            "peak_ms": 1560,
+            "first_entry_ms": 1460,
+            "settled_ms": 2000,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 5.1839
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.55378,
+            "peak_ms": 1515,
+            "first_entry_ms": 1416,
+            "settled_ms": 1698,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 4.98913
+          },
+          "sts": {
+            "overshoot_mm": 0.54925,
+            "peak_ms": 1520,
+            "first_entry_ms": 1440,
+            "settled_ms": 1620,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 4.97703
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 5.58355,
+      "elapsed_ms": 3400
+    },
+    {
+      "profile": "stress",
+      "seed": 5,
+      "scenario": "reverse",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.53644,
+            "opposite_excursion_mm": 0.0
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.938,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.10624,
+            "opposite_excursion_mm": 0.00224
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 29.7215,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.59473,
+            "peak_ms": 1538,
+            "first_entry_ms": 1437,
+            "settled_ms": 1752,
+            "final_mm": 41.99533,
+            "opposite_excursion_mm": 5.19169
+          },
+          "sts": {
+            "overshoot_mm": 0.60015,
+            "peak_ms": 1540,
+            "first_entry_ms": 1460,
+            "settled_ms": 1780,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 5.18389
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.75996,
+            "peak_ms": 1590,
+            "first_entry_ms": 1435,
+            "settled_ms": 2133,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 5.11181
+          },
+          "sts": {
+            "overshoot_mm": 1.75885,
+            "peak_ms": 1600,
+            "first_entry_ms": 1460,
+            "settled_ms": 2160,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 5.09401
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 5.58355,
+      "elapsed_ms": 3400
+    },
+    {
+      "profile": "stress",
+      "seed": 61,
+      "scenario": "reverse",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.53505,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.90245,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.10623,
+            "opposite_excursion_mm": 0.00225
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 29.7215,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.98478,
+            "peak_ms": 1576,
+            "first_entry_ms": 1454,
+            "settled_ms": 1874,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 5.18372
+          },
+          "sts": {
+            "overshoot_mm": 0.99145,
+            "peak_ms": 1580,
+            "first_entry_ms": 1480,
+            "settled_ms": 1900,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 5.1825
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.47293,
+            "peak_ms": 1554,
+            "first_entry_ms": 1411,
+            "settled_ms": 2045,
+            "final_mm": 7.98438,
+            "opposite_excursion_mm": 5.11181
+          },
+          "sts": {
+            "overshoot_mm": 1.47425,
+            "peak_ms": 1560,
+            "first_entry_ms": 1440,
+            "settled_ms": 2060,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 5.09402
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 5.58355,
+      "elapsed_ms": 3400
+    },
+    {
+      "profile": "stress",
+      "seed": 101,
+      "scenario": "reverse",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.70114,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 20.08035,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.2438,
+            "opposite_excursion_mm": 0.0001
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 29.8638,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.88913,
+            "peak_ms": 1548,
+            "first_entry_ms": 1430,
+            "settled_ms": 1827,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 5.00332
+          },
+          "sts": {
+            "overshoot_mm": 0.88475,
+            "peak_ms": 1560,
+            "first_entry_ms": 1460,
+            "settled_ms": 1860,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 4.99284
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.02034,
+            "peak_ms": 1564,
+            "first_entry_ms": 1441,
+            "settled_ms": 1860,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 5.14105
+          },
+          "sts": {
+            "overshoot_mm": 1.01175,
+            "peak_ms": 1560,
+            "first_entry_ms": 1460,
+            "settled_ms": 1880,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 5.13435
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 5.5124,
+      "elapsed_ms": 3400
+    },
+    {
+      "profile": "stress",
+      "seed": 207,
+      "scenario": "reverse",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.70114,
+            "opposite_excursion_mm": 2e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 20.08035,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.18824,
+            "opposite_excursion_mm": 0.00144
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 29.82825,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.98096,
+            "peak_ms": 1542,
+            "first_entry_ms": 1421,
+            "settled_ms": 1840,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 5.12782
+          },
+          "sts": {
+            "overshoot_mm": 0.99145,
+            "peak_ms": 1560,
+            "first_entry_ms": 1440,
+            "settled_ms": 1860,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 5.13514
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 1.13308,
+            "peak_ms": 1556,
+            "first_entry_ms": 1427,
+            "settled_ms": 1966,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 4.94782
+          },
+          "sts": {
+            "overshoot_mm": 1.1185,
+            "peak_ms": 1560,
+            "first_entry_ms": 1440,
+            "settled_ms": 1900,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 4.94086
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 5.548,
+      "elapsed_ms": 3400
+    },
+    {
+      "profile": "stress",
+      "seed": 3215,
+      "scenario": "reverse",
+      "segments": [
+        {
+          "side": "left",
+          "leg": 0,
+          "target_mm": 8,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.59066,
+            "opposite_excursion_mm": 1e-05
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 19.9736,
+            "opposite_excursion_mm": 0.0
+          }
+        },
+        {
+          "side": "right",
+          "leg": 0,
+          "target_mm": 42,
+          "duration_ms": 400,
+          "interrupted": true,
+          "rack": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 30.07921,
+            "opposite_excursion_mm": 0.00225
+          },
+          "sts": {
+            "overshoot_mm": 0.0,
+            "peak_ms": null,
+            "first_entry_ms": null,
+            "settled_ms": null,
+            "final_mm": 29.7215,
+            "opposite_excursion_mm": 0.01015
+          }
+        },
+        {
+          "side": "left",
+          "leg": 1,
+          "target_mm": 42,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 0.92421,
+            "peak_ms": 1562,
+            "first_entry_ms": 1443,
+            "settled_ms": 1848,
+            "final_mm": 41.99534,
+            "opposite_excursion_mm": 5.05897
+          },
+          "sts": {
+            "overshoot_mm": 0.9203,
+            "peak_ms": 1560,
+            "first_entry_ms": 1460,
+            "settled_ms": 1880,
+            "final_mm": 41.99535,
+            "opposite_excursion_mm": 5.06026
+          }
+        },
+        {
+          "side": "right",
+          "leg": 1,
+          "target_mm": 8,
+          "duration_ms": 2800,
+          "interrupted": false,
+          "rack": {
+            "overshoot_mm": 2.1055,
+            "peak_ms": 1566,
+            "first_entry_ms": 1400,
+            "settled_ms": 2163,
+            "final_mm": 7.98439,
+            "opposite_excursion_mm": 4.93324
+          },
+          "sts": {
+            "overshoot_mm": 2.1146,
+            "peak_ms": 1580,
+            "first_entry_ms": 1420,
+            "settled_ms": 2180,
+            "final_mm": 7.9844,
+            "opposite_excursion_mm": 4.94319
+          }
+        }
+      ],
+      "stop_confirmation_ms": 200,
+      "state": "STOPPED",
+      "reason": "rack_test_complete",
+      "first_failure": null,
+      "peak_lag_mm": 5.47685,
+      "elapsed_ms": 3400
+    }
+  ],
+  "never_entered": 0,
+  "mean_first_entry_ms": 849.46
+}

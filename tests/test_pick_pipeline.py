@@ -148,7 +148,7 @@ class FakeCompute:
         elif method=='plan':
             output=Path(values['output']);output.mkdir()
             report=output/'report.json';report.write_text('{}')
-            result=dict(bundle=str(output/'bundle'),report=str(report),moveit_starts=1)
+            result=dict(bundle=str(output/'bundle'),report=str(report),moveit_starts=1,compare_lateral=False)
         else:result={}
         future.set_result(result);return future
     def close(self):self.closed=True
@@ -213,7 +213,7 @@ def test_live_execute_rejects_other_request_before_any_dispatch(tmp_path,monkeyp
     runtime=PickCompute({})
     backend._compute=lambda ctx,method,**kwargs:getattr(runtime,method)(**kwargs)
     value=dict(snapshot=str(snapshot),prepared=str(prepared),bundle='bundle')
-    with pytest.raises(ValueError,match='binding mismatch'):backend.execute(NS(check=lambda:None),value)
+    with pytest.raises(ValueError,match='binding mismatch'):backend.execute(NS(service=lambda:None,check=lambda:None),value)
     assert not backend.after_motion
 
 
@@ -261,7 +261,7 @@ def test_graspnet_dispatch_requires_trained_model_for_this_request(tmp_path, mon
     runtime=PickCompute({})
     backend._compute=lambda ctx,method,**kwargs:getattr(runtime,method)(**kwargs)
     value = dict(snapshot=str(snapshot), prepared=str(prepared), bundle='bundle', prompt='eraser')
-    ctx = NS(check=lambda:None)
+    ctx = NS(service=lambda:None,check=lambda:None)
     if wrong:
         with pytest.raises(ValueError, match='GraspNet'):
             backend.execute(ctx, value)
@@ -269,3 +269,61 @@ def test_graspnet_dispatch_requires_trained_model_for_this_request(tmp_path, mon
     else:
         backend.execute(ctx, value)
         assert sent == [program]
+
+
+@pytest.mark.parametrize('case,expected_methods', [
+    ('ready', ['candidates']),
+    ('recovers', ['candidates', 'save', 'detect', 'candidates']),
+    ('persistent', ['candidates', 'save', 'detect', 'candidates']),
+    ('cancelled', ['candidates']),
+    ('replay', ['candidates']),
+    ('fault', ['candidates']),
+    ('ambiguous', ['candidates']),
+])
+def test_candidate_recovery_uses_only_one_new_held_observation(tmp_path, case, expected_methods):
+    from home_robot_tasks.pick_service import Cancelled, Rejected
+
+    backend = PipelineBackend(dict(mode='replay' if case == 'replay' else 'station'))
+    backend.hardware = NS(capture=lambda ctx: (ctx.folder/'rgbd-2', (), {}))
+    methods = []
+    def compute(ctx, method, **kw):
+        methods.append(method)
+        if method == 'save':
+            assert Path(kw['folder']).name == 'rgbd-2'
+            return
+        capture = Path(kw['snapshot']).name
+        assert kw['prompt'] == 'white eraser'
+        if method == 'detect':
+            assert capture == 'rgbd-2'
+            return str(Path(kw['snapshot'])/'detections.json')
+        assert method == 'candidates' and kw['location'] == 'right'
+        assert Path(kw['detections']).parent == Path(kw['snapshot'])
+        if case == 'fault':
+            raise RuntimeError('invalid calibration')
+        if case == 'ambiguous':
+            raise RuntimeError('capture/candidate rejected: AMBIGUOUS_TARGET')
+        Path(kw['output']).write_text(capture)
+        if case == 'ready' or (capture == 'rgbd-2' and case == 'recovers'):
+            return kw['output']
+        return dict(capture_id=capture, reason='uncertain_depth', status='SCENE_REOBSERVE',
+                    next_observation=dict(action='recapture_target_depth', retryable=True, robot_motion_required=False))
+
+    def check():
+        if case == 'cancelled':
+            raise Cancelled('cancelled')
+
+    backend._compute = compute
+    ctx = NS(folder=tmp_path, artifact=lambda *args: None, check=check, note=lambda *args: None)
+    value = dict(snapshot='rgbd-1', detections='rgbd-1/detections.json',
+                 prompt='white eraser', location='right', camera_mode='near')
+    if case in ('ready', 'recovers'):
+        result = backend.candidates(ctx, value)
+        assert Path(result['prepared']).read_text() == Path(result['snapshot']).name
+    else:
+        expected = {'fault': RuntimeError, 'cancelled': Cancelled}.get(case, Rejected)
+        with pytest.raises(expected):
+            backend.candidates(ctx, value)
+    assert methods == expected_methods
+    if len(methods) > 1:
+        assert (tmp_path/'first-observation.json').read_text() == 'rgbd-1'
+        assert (tmp_path/'prepared.json').read_text() == 'rgbd-2'

@@ -1,0 +1,661 @@
+{
+  "mode": "real_slam_recorded_campaign_final_graph",
+  "hardware_commands": 0,
+  "physical_map_verified": false,
+  "floor_scale_qualified": false,
+  "whole_home_coverage_verified": false,
+  "autonomous_navigation_authorized": false,
+  "passed": true,
+  "encoder": {
+    "path_length_m": 48.34525942833209,
+    "final_pose": [
+      -5.818129287861785,
+      0.325074842609932,
+      2.304368534406595
+    ],
+    "source": "lidar_local_submap_only"
+  },
+  "scans_selected": 12039,
+  "capture_window": {
+    "epochs": [
+      {
+        "id": "s4-room-mapping-20261113-01:0",
+        "segment": "s4-room-mapping-20261113-01",
+        "scans": 2843,
+        "source_interval_s": [
+          250.77712622929235,
+          821.0897069531084
+        ],
+        "replay_interval_s": [
+          1.0,
+          571.5126030044979
+        ],
+        "time_offset_s": -249.57710394861047
+      },
+      {
+        "id": "s4-room-mapping-20261113-02:0",
+        "segment": "s4-room-mapping-20261113-02",
+        "scans": 1485,
+        "source_interval_s": [
+          307.6194139448375,
+          605.4309120431159
+        ],
+        "replay_interval_s": [
+          572.5126030044979,
+          870.3241011027762
+        ],
+        "time_offset_s": 264.8931890596604
+      },
+      {
+        "id": "s4-room-mapping-20261113-02b:0",
+        "segment": "s4-room-mapping-20261113-02b",
+        "scans": 1053,
+        "source_interval_s": [
+          866.7106686657507,
+          1077.8312698002198
+        ],
+        "replay_interval_s": [
+          871.3241011027762,
+          1082.4447022372453
+        ],
+        "time_offset_s": 4.613432437025494
+      },
+      {
+        "id": "s4-room-mapping-20261113-02c:0",
+        "segment": "s4-room-mapping-20261113-02c",
+        "scans": 306,
+        "source_interval_s": [
+          1337.852030331328,
+          1399.0540528032163
+        ],
+        "replay_interval_s": [
+          1083.4447022372453,
+          1144.6467247091337
+        ],
+        "time_offset_s": -254.4073280940827
+      },
+      {
+        "id": "s4-room-mapping-20261113-02d:0",
+        "segment": "s4-room-mapping-20261113-02d",
+        "scans": 1590,
+        "source_interval_s": [
+          1669.5719454953833,
+          1988.4495543923024
+        ],
+        "replay_interval_s": [
+          1145.6467247091337,
+          1464.5243336060528
+        ],
+        "time_offset_s": -523.9252207862496
+      },
+      {
+        "id": "s4-room-mapping-20261113-02e:0",
+        "segment": "s4-room-mapping-20261113-02e",
+        "scans": 547,
+        "source_interval_s": [
+          2370.1772321450203,
+          2479.738317696045
+        ],
+        "replay_interval_s": [
+          1465.5243336060528,
+          1575.0854191570777
+        ],
+        "time_offset_s": -904.6528985389675
+      },
+      {
+        "id": "s4-room-mapping-20261113-03:0",
+        "segment": "s4-room-mapping-20261113-03",
+        "scans": 2980,
+        "source_interval_s": [
+          190.62224459702074,
+          788.4534373134799
+        ],
+        "replay_interval_s": [
+          1576.0854191570777,
+          2173.916611873537
+        ],
+        "time_offset_s": 1385.463174560057
+      },
+      {
+        "id": "s4-room-mapping-20261113-03b:0",
+        "segment": "s4-room-mapping-20261113-03b",
+        "scans": 502,
+        "source_interval_s": [
+          1176.0495575531506,
+          1278.5622908590653
+        ],
+        "replay_interval_s": [
+          2174.916611873537,
+          2277.429345179452
+        ],
+        "time_offset_s": 998.8670543203864
+      },
+      {
+        "id": "s4-room-mapping-20261113-03c:0",
+        "segment": "s4-room-mapping-20261113-03c",
+        "scans": 733,
+        "source_interval_s": [
+          1464.4356232379973,
+          1611.3197145271506
+        ],
+        "replay_interval_s": [
+          2278.429345179452,
+          2425.3134364686052
+        ],
+        "time_offset_s": 813.9937219414546
+      }
+    ],
+    "boundaries": [
+      {
+        "index": 2843,
+        "observed_s": 572.5126030044979,
+        "source_segment": "s4-room-mapping-20261113-02",
+        "rmse_m": 0.009594436183137114,
+        "within_10cm_fraction": 0.9878048780487805,
+        "boundary": {
+          "rmse_m": 0.00310506580200555,
+          "overlap_fraction": 0.8475609756097561,
+          "inliers": 139,
+          "within_10cm_fraction": 0.9878787878787879,
+          "p90_m": 0.01156913230986556,
+          "clipped_symmetric_mean_m": 0.007572741296320411,
+          "alternative_gap_m": null,
+          "transform_new_base_into_previous_base": [
+            -4.0965629277778775e-05,
+            -0.0039913723547969895,
+            0.01859646379654627
+          ]
+        },
+        "gap_s": 1.0,
+        "overlap_fraction": 0.8475609756097561,
+        "inliers": 139
+      },
+      {
+        "index": 4328,
+        "observed_s": 871.3241011027762,
+        "source_segment": "s4-room-mapping-20261113-02b",
+        "rmse_m": 0.011452625409302659,
+        "within_10cm_fraction": 0.9959839357429718,
+        "boundary": {
+          "rmse_m": 0.012899310820536029,
+          "overlap_fraction": 0.8473895582329317,
+          "inliers": 211,
+          "within_10cm_fraction": 0.9838056680161943,
+          "p90_m": 0.040095929281617475,
+          "clipped_symmetric_mean_m": 0.018131282130672628,
+          "alternative_gap_m": 0.08063000066645037,
+          "transform_new_base_into_previous_base": [
+            0.0008146056194238376,
+            -0.0018673748121883576,
+            0.017085624411591102
+          ]
+        },
+        "gap_s": 1.0,
+        "overlap_fraction": 0.8473895582329317,
+        "inliers": 211
+      },
+      {
+        "index": 5381,
+        "observed_s": 1083.4447022372453,
+        "source_segment": "s4-room-mapping-20261113-02c",
+        "rmse_m": 0.007895189682338434,
+        "within_10cm_fraction": 0.9644268774703557,
+        "boundary": {
+          "rmse_m": 0.003783757174178659,
+          "overlap_fraction": 0.849802371541502,
+          "inliers": 215,
+          "within_10cm_fraction": 0.9743589743589743,
+          "p90_m": 0.020798303211176303,
+          "clipped_symmetric_mean_m": 0.010206896302470743,
+          "alternative_gap_m": null,
+          "transform_new_base_into_previous_base": [
+            0.001150334353135734,
+            -0.0003556757317091725,
+            0.0002870541082422064
+          ]
+        },
+        "gap_s": 1.0,
+        "overlap_fraction": 0.849802371541502,
+        "inliers": 215
+      },
+      {
+        "index": 5687,
+        "observed_s": 1145.6467247091337,
+        "source_segment": "s4-room-mapping-20261113-02d",
+        "rmse_m": 0.007999295963921902,
+        "within_10cm_fraction": 0.9802371541501976,
+        "boundary": {
+          "rmse_m": 0.0027479536291549686,
+          "overlap_fraction": 0.849802371541502,
+          "inliers": 215,
+          "within_10cm_fraction": 0.9861660079051383,
+          "p90_m": 0.02050749259092382,
+          "clipped_symmetric_mean_m": 0.007419705699653879,
+          "alternative_gap_m": null,
+          "transform_new_base_into_previous_base": [
+            0.00038063248344114323,
+            -0.0020646689514912135,
+            0.017171017308987
+          ]
+        },
+        "gap_s": 1.0,
+        "overlap_fraction": 0.849802371541502,
+        "inliers": 215
+      },
+      {
+        "index": 7277,
+        "observed_s": 1465.5243336060528,
+        "source_segment": "s4-room-mapping-20261113-02e",
+        "rmse_m": 0.01454211400161354,
+        "within_10cm_fraction": 0.965,
+        "boundary": {
+          "rmse_m": 0.0150795528830307,
+          "overlap_fraction": 0.85,
+          "inliers": 170,
+          "within_10cm_fraction": 0.9455445544554455,
+          "p90_m": 0.05416699288204415,
+          "clipped_symmetric_mean_m": 0.025120661753633988,
+          "alternative_gap_m": 0.08036877106531072,
+          "transform_new_base_into_previous_base": [
+            0.01744124062739407,
+            0.00549706255782086,
+            -0.010564707598987002
+          ]
+        },
+        "gap_s": 1.0,
+        "overlap_fraction": 0.85,
+        "inliers": 170
+      },
+      {
+        "index": 7824,
+        "observed_s": 1576.0854191570777,
+        "source_segment": "s4-room-mapping-20261113-03",
+        "rmse_m": 0.00940660635480699,
+        "within_10cm_fraction": 0.9864253393665159,
+        "boundary": {
+          "rmse_m": 0.007858671998027488,
+          "overlap_fraction": 0.8506787330316742,
+          "inliers": 188,
+          "within_10cm_fraction": 0.9210526315789473,
+          "p90_m": 0.04902102608110893,
+          "clipped_symmetric_mean_m": 0.02394566158865216,
+          "alternative_gap_m": null,
+          "transform_new_base_into_previous_base": [
+            -0.0012488150742083915,
+            -0.001210496730325612,
+            0.0015496282660249854
+          ]
+        },
+        "gap_s": 1.0,
+        "overlap_fraction": 0.8506787330316742,
+        "inliers": 188
+      },
+      {
+        "index": 10804,
+        "observed_s": 2174.916611873537,
+        "source_segment": "s4-room-mapping-20261113-03b",
+        "rmse_m": 0.010801450557561083,
+        "within_10cm_fraction": 0.9957627118644068,
+        "boundary": {
+          "rmse_m": 0.009481483412319169,
+          "overlap_fraction": 0.847457627118644,
+          "inliers": 200,
+          "within_10cm_fraction": 0.9915254237288136,
+          "p90_m": 0.029152627083333115,
+          "clipped_symmetric_mean_m": 0.013614899450485399,
+          "alternative_gap_m": 0.06542134671699212,
+          "transform_new_base_into_previous_base": [
+            0.002625802294378834,
+            0.0025127482465276667,
+            -0.017834657435847855
+          ]
+        },
+        "gap_s": 1.0,
+        "overlap_fraction": 0.847457627118644,
+        "inliers": 200
+      },
+      {
+        "index": 10805,
+        "observed_s": 2176.314410795341,
+        "source_segment": "s4-room-mapping-20261113-03b",
+        "rmse_m": 0.010516435903130584,
+        "within_10cm_fraction": 0.9957446808510638,
+        "boundary": {
+          "rmse_m": 0.00775867540592239,
+          "overlap_fraction": 0.8468085106382979,
+          "inliers": 199,
+          "within_10cm_fraction": 0.9936305732484076,
+          "p90_m": 0.025727444366524965,
+          "clipped_symmetric_mean_m": 0.011218285320336623,
+          "alternative_gap_m": 0.06715011704932458,
+          "transform_new_base_into_previous_base": [
+            4.3068159959222614e-05,
+            0.000405776785680288,
+            0.0005512715825801833
+          ]
+        },
+        "gap_s": 1.3977989218037692,
+        "overlap_fraction": 0.8468085106382979,
+        "inliers": 199
+      },
+      {
+        "index": 10807,
+        "observed_s": 2177.1141739131544,
+        "source_segment": "s4-room-mapping-20261113-03b",
+        "rmse_m": 0.010513017578064712,
+        "within_10cm_fraction": 1.0,
+        "boundary": {
+          "rmse_m": 0.006718446918432527,
+          "overlap_fraction": 0.8468085106382979,
+          "inliers": 199,
+          "within_10cm_fraction": 0.9978540772532188,
+          "p90_m": 0.021961002949893414,
+          "clipped_symmetric_mean_m": 0.009843572422770579,
+          "alternative_gap_m": 0.06833645406212016,
+          "transform_new_base_into_previous_base": [
+            -0.00019622957049353343,
+            0.0001664770455566956,
+            -0.00016085289775944178
+          ]
+        },
+        "gap_s": 0.599639788157674,
+        "overlap_fraction": 0.8468085106382979,
+        "inliers": 199
+      },
+      {
+        "index": 10808,
+        "observed_s": 2177.714391977389,
+        "source_segment": "s4-room-mapping-20261113-03b",
+        "rmse_m": 0.010368921535686033,
+        "within_10cm_fraction": 1.0,
+        "boundary": {
+          "rmse_m": 0.005131867741303936,
+          "overlap_fraction": 0.8468085106382979,
+          "inliers": 199,
+          "within_10cm_fraction": 0.9936170212765958,
+          "p90_m": 0.0195986268594073,
+          "clipped_symmetric_mean_m": 0.008346012965697884,
+          "alternative_gap_m": 0.07965505393379797,
+          "transform_new_base_into_previous_base": [
+            0.0004198776906751322,
+            0.00036512513612267,
+            3.509124533075885e-07
+          ]
+        },
+        "gap_s": 0.6002180642344683,
+        "overlap_fraction": 0.8468085106382979,
+        "inliers": 199
+      },
+      {
+        "index": 11306,
+        "observed_s": 2278.429345179452,
+        "source_segment": "s4-room-mapping-20261113-03c",
+        "rmse_m": 0.010236683539716046,
+        "within_10cm_fraction": 0.9957627118644068,
+        "boundary": {
+          "rmse_m": 0.00816812421559906,
+          "overlap_fraction": 0.847457627118644,
+          "inliers": 200,
+          "within_10cm_fraction": 0.9915254237288136,
+          "p90_m": 0.024455708509302218,
+          "clipped_symmetric_mean_m": 0.011178832687501536,
+          "alternative_gap_m": 0.06830802262476268,
+          "transform_new_base_into_previous_base": [
+            0.0073458363055149386,
+            -0.0037063393647371818,
+            0.014146102846846994
+          ]
+        },
+        "gap_s": 1.0,
+        "overlap_fraction": 0.847457627118644,
+        "inliers": 200
+      }
+    ]
+  },
+  "export_envelope_scope": "placeholder needed by map document schema; not measured robot clearance",
+  "source_sha256": {
+    "output/s4-room-mapping-20261113-lidar-only-v1/trajectories.npz": "5b7cc81a48b30684f699e113f2279fe5df691def4f769f47fefa40ae4cbd0cb5",
+    "output/s4-room-mapping-20261113-lidar-only-v1/scans.json": "168069dcad1db5620b3d4911c87dc14f39143f0a4bff0e874e75a870ac6dabf6",
+    "output/s4-room-mapping-20261113-lidar-only-v1/report.json": "37bc6d604613f67a54ac013aeb03b12699b865eb436fe86adb5e66f2c8e799cd",
+    "/home/an-hyeonseo/Documents/GitHub/SO101-Can-Towel-Manipulation/workspaces/home-assistant/config/home_assistant/s4_base.nominal.json": "4fa49114f728311efabeca52cc88b99af376f5c44b05eb156c76f50a6ed81d7d",
+    "/home/an-hyeonseo/Documents/GitHub/SO101-Can-Towel-Manipulation/workspaces/home-assistant/config/home_assistant/lidar_mount.review.json": "3f55f03cf85fdfa5f09f856f32c0c4310e10fa31af9d80c6de34e1e3e6ce1e0e",
+    "/home/an-hyeonseo/Documents/GitHub/SO101-Can-Towel-Manipulation/workspaces/home-assistant/ros2_ws/src/home_robot_tasks/config/slam.replay.yaml": "69969bd16ef1affa848279ff7366e5c247d4132d8723d9c173b3d368348cfec8"
+  },
+  "odometry_prior": "lidar_local_submap_only",
+  "lidar_only": true,
+  "wheel_feedback_used": false,
+  "rgbd_used": false,
+  "semantic_used": false,
+  "visibility": {
+    "mode": "offline_lidar_visibility_mask",
+    "frame": "lidar_a",
+    "geometry": "360 rays, angle_min=0, increment=1 degree",
+    "mount_reference": "config/home_assistant/lidar_mount.review.json",
+    "model_report": "output/s4-lidar-fix/mount-review.json",
+    "model_report_sha256": "7bd8107810e7b9e42a411da2a3ef593f14f4eefa61fbc1ab22c2c84544c5ab65",
+    "base_from_lidar_translation_m": [
+      0.1509994064836799,
+      -0.0017101033546046448,
+      0.09120244318550648
+    ],
+    "yaw_rad": 3.141592653589793,
+    "model_blocked_ray_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359
+    ],
+    "edge_margin_degrees": 2,
+    "masked_ray_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359
+    ],
+    "basis": "Original Mini 1 base and lowest-lift STL ray intersections from reviewed front-wheel mount; operator confirms rear body occlusion. Two degrees of edge allowance, not a measured extrinsic calibration.",
+    "invalid_ray_policy": "unknown: no endpoint and no free-space ray",
+    "use_scope": "offline captured lowest-lift campaign; changing mount or robot structure requires review"
+  },
+  "rotation_scan_selection_enabled": true,
+  "process_exit_codes": [
+    0,
+    0
+  ],
+  "scans_published": 12039,
+  "map_shape": [
+    136,
+    189
+  ],
+  "known_cells": 11718,
+  "occupied_cells": 2734,
+  "known_area_m2": 29.295000873059042,
+  "graph_restored_from_checkpoint": true,
+  "map_cells_identical_after_restart": true,
+  "slam_pose_messages": 1096,
+  "graph_sha256": {
+    "posegraph.data": "5fae38c864abfad1c8f7064581c025fc309c0bdecb8579dae2609fcbd33a9965",
+    "posegraph.posegraph": "5c507c5c3f420375d01b555b06e5314dbbd6f0f78b9ad15976d5aa2c79e3c61f"
+  },
+  "replay_clock_offset_s": 1794524980.019851,
+  "limitations": [
+    "Coverage is limited to recorded space; no surveyed absolute accuracy.",
+    "Final optimized graph poses replace historical online estimates for RGB-D projection.",
+    "Offline graph reload and joins do not qualify live power-cycle localization."
+  ],
+  "replay_rate": 4.0,
+  "pose_stamp_basis": "source-time scaled stamp; actual ROS time retained as replay_stamp",
+  "final_graph_poses": true,
+  "pose_source": "saved Karto Mapper GetAllProcessedScans/GetCorrectedPose",
+  "online_pose_source": "output/s4-room-mapping-20261113-lidar-map-v1/slam-poses.json",
+  "graph_pose_exporter_sha256": "8aa782d7b06bac26a563013c506ae60e98dc5160f69e76b5b3c27f12885eac7b"
+}

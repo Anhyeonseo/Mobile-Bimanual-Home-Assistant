@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "controller": "STM32G474RE",
+  "host": "Jetson Orin Nano",
+  "host_uart": "LPUART1",
+  "host_baud": 921600,
+  "servo_model": "STS3215",
+  "model_raw": 777,
+  "servo_baud": 1000000,
+  "raw_units_per_turn": 4096,
+  "buses": {
+    "0": {"name": "left_shared", "uart": "USART1"},
+    "1": {"name": "right", "uart": "UART4"}
+  },
+  "calibrated": false,
+  "motion_enabled": false,
+  "axes": [
+    {"name": "left_shoulder_pan",    "bus": 0, "motor_id": 1,  "mode": 0},
+    {"name": "left_shoulder_lift",   "bus": 0, "motor_id": 2,  "mode": 0},
+    {"name": "left_elbow",           "bus": 0, "motor_id": 3,  "mode": 0},
+    {"name": "left_elbow_roll",      "bus": 0, "motor_id": 11, "mode": 0},
+    {"name": "left_wrist_pitch",     "bus": 0, "motor_id": 4,  "mode": 0},
+    {"name": "left_wrist_roll",      "bus": 0, "motor_id": 5,  "mode": 0},
+    {"name": "left_gripper",         "bus": 0, "motor_id": 6,  "mode": 0},
+    {"name": "right_shoulder_pan",   "bus": 1, "motor_id": 1,  "mode": 0},
+    {"name": "right_shoulder_lift",  "bus": 1, "motor_id": 2,  "mode": 0},
+    {"name": "right_elbow",          "bus": 1, "motor_id": 3,  "mode": 0},
+    {"name": "right_elbow_roll",     "bus": 1, "motor_id": 11, "mode": 0},
+    {"name": "right_wrist_pitch",    "bus": 1, "motor_id": 4,  "mode": 0},
+    {"name": "right_wrist_roll",     "bus": 1, "motor_id": 5,  "mode": 0},
+    {"name": "right_gripper",        "bus": 1, "motor_id": 6,  "mode": 0},
+    {"name": "wheel_0",              "bus": 0, "motor_id": 7,  "mode": 1},
+    {"name": "wheel_1",              "bus": 0, "motor_id": 8,  "mode": 1},
+    {"name": "wheel_2",              "bus": 0, "motor_id": 9,  "mode": 1},
+    {"name": "lift",                 "bus": 0, "motor_id": 10, "mode": 1}
+  ]
+}
