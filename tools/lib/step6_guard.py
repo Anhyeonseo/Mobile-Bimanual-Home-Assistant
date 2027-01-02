@@ -6,8 +6,8 @@ The reference plane and the two-arm geometry are expressed in base_link.
 """
 from __future__ import annotations
 
-from copy import deepcopy
 import math
+import time
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -81,14 +81,14 @@ class MeasuredCollision(KinematicSweep):
     In the absence of observed obstacles only self and floor are checked.
     """
 
-    def __init__(self, scene_path, *, base_pose=(0., 0., 0.), boxes=()):
+    def __init__(self, scene_path, *, base_pose=(0., 0., 0.), boxes=(), box_capacity=None):
         self.odometry = Odometry(base_pose)
         self._measurement = None
         self._profile = load_profile(ROOT/"config/robot/g474_orin.json")
         cal = load_calibration()
         self._ground = cal["ground_z_m"]
         path = Path(scene_path).resolve()
-        self._robot = root = ET.parse(path).getroot()
+        root = ET.parse(path).getroot()
         root.find("compiler").set("meshdir", str(path.parent))
         world = root.find("worldbody")
         body = world.find("body[@name='base']")
@@ -98,25 +98,79 @@ class MeasuredCollision(KinematicSweep):
         # from the benchmark can affect the measured guard.
         world[:] = [body]
         ET.SubElement(world, "geom", name="floor", type="plane", size="0 0 .02")
+        # Precompile the largest survey expected in this mission before arming.
+        # The common two-level cabinet first has one conservative volume, then
+        # two measured surfaces. Disabling a slot must not disable its siblings.
+        boxes = tuple(boxes)
+        capacity = (max(2, len(boxes)) if box_capacity is None else
+                    _integer(box_capacity, "box capacity", max(1, len(boxes))))
+        for i in range(capacity):
+            ET.SubElement(world, "geom", name=f"obstacle_{i}", type="box",
+                          pos=f"0 0 {-1-i}", size=".01 .01 .01")
+        model = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
+        arms = {i: a.name for i, a in enumerate(self._profile.axes[:14]) if i not in (6, 13)}
+        super().__init__(model, arms, slow_lift=True)
+        indices = np.array([model.geom(f"obstacle_{i}").id for i in range(capacity)])
+        self._slots = indices
+        self._masks = model.geom_contype[indices].copy(), model.geom_conaffinity[indices].copy()
+        # World geoms have identity orientation. Children indices are local
+        # to the body's BVH. Refit just the world tree, not the robot's meshes.
+        first, count = int(model.body_bvhadr[0]), int(model.body_bvhnum[0])
+        self._nodes = slice(first, first+count)
+        leaves = model.bvh_nodeid[self._nodes]
+        self._leaves = [int(np.flatnonzero(leaves == i).item()) for i in indices]
+        self._branches = [(i, *model.bvh_child[first+i]) for i in reversed(range(count))
+                          if leaves[i] < 0]
+        self.update_ms = []
         self.set_boxes(boxes)
+        self.update_ms.clear()
 
     def set_boxes(self, boxes):
-        """Replace the survey at a stationary scene transition, retaining odometry."""
-        root = deepcopy(self._robot)
-        world = root.find("worldbody")
-        for i, box in enumerate(boxes):
+        """Single-writer, bounded-time replacement with no XML/model compilation.
+
+        Validate the complete map before installation. The next preflight rebuilds
+        the swept path using the same fresh motor/odometry stream. Reject overflow
+        rather than dropping obstacles or rebuilding a model during control.
+        """
+        before = time.perf_counter_ns()
+        slots, model = self._slots, self._model
+        # Inactive slots stay below the floor, with both collision masks zero.
+        pos = np.zeros((len(slots), 3))
+        pos[:, 2] = -1.
+        half = np.full_like(pos, .01)
+        count = 0
+        for count, box in enumerate(boxes, 1):
+            if count > len(slots):
+                raise ValueError("obstacle map exceeds prepared capacity")
             a = np.asarray(box)
             if (a.shape != (2, 3) or a.dtype.kind not in "iuf" or not np.isfinite(a).all()
                     or not np.all(a[1] > a[0])):
                 raise ValueError("invalid world obstacle")
             lo, hi = a.astype(float)
-            pos, half = (lo+hi)/2, (hi-lo)/2
-            pos[2] -= self._ground
-            ET.SubElement(world, "geom", name=f"obstacle_{i}", type="box",
-                          pos=" ".join(map(str, pos)), size=" ".join(map(str, half)))
-        model = mj.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
-        arms = {i: a.name for i, a in enumerate(self._profile.axes[:14]) if i not in (6, 13)}
-        super().__init__(model, arms, slow_lift=True)
+            pos[count-1] = lo/2 + hi/2
+            pos[count-1, 2] -= self._ground
+            half[count-1] = hi/2 - lo/2
+        radii = np.linalg.norm(half, axis=1)
+        if not np.isfinite(radii).all() or not np.all(half > 0):
+            raise ValueError("invalid world obstacle")
+        bounds = model.bvh_aabb[self._nodes].copy()
+        bounds[self._leaves, :3] = pos
+        bounds[self._leaves, 3:] = half
+        for i, left, right in self._branches:
+            a, b = bounds[left], bounds[right]
+            lo = np.minimum(a[:3]-a[3:], b[:3]-b[3:])
+            hi = np.maximum(a[:3]+a[3:], b[:3]+b[3:])
+            bounds[i, :3], bounds[i, 3:] = lo/2+hi/2, hi/2-lo/2
+        if not np.isfinite(bounds).all():
+            raise ValueError("invalid world obstacle")
+        active = np.arange(len(slots)) < count
+        model.geom_pos[slots] = self._data.geom_xpos[slots] = pos
+        model.geom_size[slots] = model.geom_aabb[slots, 3:] = half
+        model.geom_rbound[slots] = radii
+        model.geom_contype[slots] = self._masks[0]*active
+        model.geom_conaffinity[slots] = self._masks[1]*active
+        model.bvh_aabb[self._nodes] = bounds
+        self.update_ms.append((time.perf_counter_ns()-before)/1e6)
 
     def observe(self, obs):
         self._measurement = None
@@ -128,6 +182,25 @@ class MeasuredCollision(KinematicSweep):
         pose = self.odometry.update(obs)
         self._measurement = (obs.ticket.observed_ms, np.r_[pose, joints], np.array(twist))
         return pose
+
+    def _inspect(self, stamp):
+        """Evaluate the same contacts at every sweep sample without solving dynamics.
+
+        Both compliant grippers use articulated collision geoms. MuJoCo's
+        kinematics pass updates their world frames (including passive links).
+        No accelerations, mass matrix, or constraint Jacobians are consumed
+        here. A scene with true flex elements or plugins keeps the full pass.
+        """
+        model, data = self._model, self._data
+        if model.nflex or model.nplugin:
+            return super()._inspect(stamp)
+        mj.mj_kinematics(model, data)
+        mj.mj_collision(model, data)
+        for contact in data.contact:
+            if not self._permitted(contact):
+                a, b = contact.geom1, contact.geom2
+                raise ValueError(f"collision at {stamp:.1f} ms: {self._names[a]} / "
+                                 f"{self._names[b]} ({1000*contact.dist:.2f} mm)")
 
     def _initial_twist(self, now_ms):
         if self._measurement is None or not 0 <= now_ms-self._measurement[0] <= MOTOR_MAX_AGE_MS:

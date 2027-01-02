@@ -2,7 +2,9 @@
 
 **STM32G474RE · Jetson Orin Nano 전신 제어 개발 브랜치**
 
-[STEP 6 · 전신 통합 동작과 정책 호환성](docs/STEP6_VALIDATION.md) · [수납부터 이송·복귀까지](data/g474-orin-sim/step6/transfer.mp4) · [양팔 공동 운반](data/g474-orin-sim/step6/tray/transfer.mp4) · [정책 응답과 위치 오차](data/g474-orin-sim/step6/summary.png) · [시험 기록](data/g474-orin-sim/step6/results.json). 합성 정책 시험 16건을 통과했다. 이동 이송 12건, 양팔 이송 3건을 완료했다. 별도 고장 5건은 예상한 단계에서 중단했다. 실물 구동은 비활성 상태다.
+[수납장 접근부터 이송과 복귀까지](docs/CABINET_TRANSFER.md) · [전신 동작 영상](data/g474-orin-sim/cabinet-transfer/transfer.mp4) · [시험별 기록](data/g474-orin-sim/cabinet-transfer/results.json). 정면 접근과 주차, 하중 감시, D415 위치 재확인, 정지 중 지도 갱신을 한 시뮬레이션에 연결했다. 실물 구동은 비활성 상태다.
+
+[기존 STEP 6 · 전신 통합 동작과 정책 호환성](docs/STEP6_VALIDATION.md) · [수납부터 이송·복귀까지](data/g474-orin-sim/step6/transfer.mp4) · [양팔 공동 운반](data/g474-orin-sim/step6/tray/transfer.mp4) · [정책 응답과 위치 오차](data/g474-orin-sim/step6/summary.png) · [시험 기록](data/g474-orin-sim/step6/results.json). 합성 정책 시험 16건을 통과했다. 이동 이송 12건, 양팔 이송 3건을 완료했다. 별도 고장 5건은 예상한 단계에서 중단했다. 실물 구동은 비활성 상태다.
 
 [기존 지우개 작업을 새 손으로 집어 50 mm 옮기기](docs/ERASER_PICK.md) · [눕힌 지우개와 세운 지우개 비교 영상](data/g474-orin-sim/eraser/transfer.mp4) · [기본 검증](data/g474-orin-sim/eraser/results.json) · [무작위 위치 검증](data/g474-orin-sim/eraser/randomized.json). 시뮬레이션에서 이송 64건을 완료했다. 최종 수평 오차는 중앙값 1.15 mm, 최대 3.67 mm였다. 별도 고장 4건은 완료 처리하지 않고 정지를 확인했다.
 

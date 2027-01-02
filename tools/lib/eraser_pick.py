@@ -6,6 +6,7 @@ import numpy as np
 
 from so101_arm_bridge.motion_limits import _JOINT_MAX
 from so101_arm_bridge.parity_drive import ParityDrive
+from so101_arm_bridge.surface_contact import PITCH
 from .eraser_target import eraser_target
 from .fingertip_calibration import load_fingertips
 from .surface_vision import PartialDepth, register_tip
@@ -154,8 +155,10 @@ def transport(chain, plan, start):
 
 class EraserPick:
     """Single observation/action owner. A failed guard permanently ends the request."""
-    def __init__(self, plan, refs):
+    def __init__(self, plan, refs, *, monitor=None):
         self.plan, self.refs = plan, refs
+        self.worker = None
+        self.source_registration = None
         self.chain = Chain(load_fingertips(), "left")
         self.phase = "view"
         self.capture = False
@@ -164,6 +167,7 @@ class EraserPick:
         self.fits = []
         self.foot = None
         self.jaw_samples = []
+        self.monitor = monitor
         self.placement = None
         self._last = None
         self._steps = self._program()
@@ -188,6 +192,11 @@ class EraserPick:
             if not abs(obs.measured[6]-self.plan.closed) <= .0015:
                 raise ValueError("gripper tracking lost")
             self.jaw_samples.append(obs.motors[6].current)
+        if self.monitor is not None:
+            if self.phase in ("inspect", "descend"):
+                self.monitor.tare(obs)
+            elif self.phase in ("hold", "transfer"):
+                self.monitor.observe(obs)
 
     def _guard(self, obs):
         self._feedback(obs, 35000)
@@ -212,22 +221,26 @@ class EraserPick:
             self.capture = False
         return None
 
+    def stationary(self, obs):
+        return obs.at_rest
+
     def _hold(self, count, stationary=False):
         for _ in range(count):
-            if stationary and not self.obs.at_rest:
+            if stationary and not self.stationary(self.obs):
                 raise ValueError("movement after observation")
             self.obs = yield self.obs.anchor[:7]
 
-    def _burst(self, phase):
+    def _burst(self, phase, *, width=None):
         self.phase = phase
-        if not self.obs.at_rest or abs(self.obs.measured[6]-self.plan.width[0]) > .001:
+        width = self.plan.width[0] if width is None else width
+        if not self.obs.at_rest or abs(self.obs.measured[6]-width) > .001:
             raise ValueError("unsettled camera pose")
         start = self.obs.now_ms
         self.capture = True
         frames = []
         while len(frames) < 3:
             self.obs = yield self.obs.anchor[:7]
-            if self.obs.now_ms-start > 900 or not self.obs.at_rest:
+            if self.obs.now_ms-start > 900 or not self.stationary(self.obs):
                 raise ValueError("no fresh stationary camera burst")
             f = self.obs.sensors.get("rgbd")
             if f and f.captured_ms >= start and (not frames or f.captured_ms > frames[-1].captured_ms):
@@ -271,23 +284,32 @@ class EraserPick:
         self.obs = yield (*q, self.obs.anchor[6])
         yield from self._hold(14)
 
+    def _compute(self, func, *args, **kwargs):
+        if self.worker is not None:
+            return (yield from self.worker.compute(self, func, *args, **kwargs))
+        # The original stationary benchmark replays its synchronous reference.
+        value = func(*args, **kwargs)
+        yield from self._hold(15, stationary=True)
+        return value
+
+    def _target(self, frames, now_ms):
+        return eraser_target(frames, now_ms, self.plan.centre, self.plan.size, self.plan.yaw), None
+
     def _inspect(self, index):
         frames = yield from self._burst("inspect")
         ref = self.refs[index]
-        tip, fit = register_tip(frames, self.obs.now_ms, ref, near_clipping=True)
+        tip, fit = yield from self._compute(register_tip, frames, self.obs.now_ms, ref, near_clipping=True)
         offset = relative(ref, self.foot, tip)
         self.fits.append(dict(**fit, stage=index, stamp_ms=frames[-1].captured_ms,
                               offset_mm=(offset*1000).round(4).tolist()))
-        yield from self._hold(15, stationary=True)
         return offset
 
     def _approach(self):
         plan = self.plan
         yield from self._hold(18)
         frames = yield from self._burst("view")
-        self.foot = eraser_target(frames, self.obs.now_ms, plan.centre, plan.size, plan.yaw)
+        self.foot, self.source_registration = yield from self._compute(self._target, frames, self.obs.now_ms)
         self.target_stamp = frames[-1].captured_ms
-        yield from self._hold(15, stationary=True)
         entry = plan.entry(self.chain)
         yield from self._move("stage", [self.obs.anchor[:6], entry.q[0]], plan.width[0], 45)
         if entry is not plan:
@@ -335,6 +357,9 @@ class EraserPick:
         plan = self.plan
         if self.obs.now_ms-self.target_stamp > 15000:
             raise ValueError("expired eraser position")
+        if self.monitor is not None:
+            linear = self.chain.forward(lift[-1:], plan.lift)[2][0]
+            self.monitor.begin(linear[list(PITCH), 2])
         yield from self._jaw("close", plan.closed)
         yield from self._hold(16)
         if not abs(self.obs.measured[6]-plan.closed) <= .0015:
@@ -342,9 +367,22 @@ class EraserPick:
         yield from self._move("lift", lift, self.obs.anchor[6], 62)
         self.phase = "hold"
         yield from self._hold(28)
+        if self.monitor is not None:
+            self.monitor.confirm(self.obs)
 
     def _place(self, lower, retreat, withdraw):
         plan = self.plan
+        if self.monitor is not None:
+            # Let even a loss at the end of the drive reach the observer
+            # before changing arm geometry for the intentional set-down.
+            yield from self._hold(self.monitor.WINDOW+3, stationary=True)
+            for _ in range(90):
+                if self.obs.at_rest:
+                    break
+                yield from self._hold(1, stationary=True)
+            if not self.obs.at_rest:
+                raise ValueError("unsettled loaded arm")
+            self.monitor.before_lowering()
         yield from self._move("lower", lower, self.obs.anchor[6], 62)
         yield from self._hold(18)
         yield from self._jaw("open", plan.width[0])

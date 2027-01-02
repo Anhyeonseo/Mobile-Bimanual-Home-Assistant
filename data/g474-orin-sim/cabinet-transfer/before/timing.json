@@ -1,0 +1,22 @@
+{
+  "task": 36,
+  "seed": 36,
+  "description": "Local PC observation of MeasuredCollision.set_boxes wall clock only, replaying the saved surfaces. No Orin measurements or physical actuation.",
+  "period_ms": 20,
+  "motor_max_age_ms": 40,
+  "values_ms": [
+    65.129,
+    52.11,
+    47.7,
+    50.964,
+    48.515,
+    49.819,
+    49.349,
+    50.22,
+    51.999,
+    49.475
+  ],
+  "median_ms": 50.0195,
+  "min_ms": 47.7,
+  "max_ms": 65.129
+}

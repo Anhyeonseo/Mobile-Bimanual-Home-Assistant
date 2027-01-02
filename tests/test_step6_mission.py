@@ -124,3 +124,17 @@ def test_fault_stop_with_a_dropped_load_is_not_a_pass():
     assert mission_score(row, trace)["expected"]
     a[-1, 6] = 0.
     assert not mission_score(row, trace)["expected"]
+
+
+def test_late_quiet_period_cannot_hide_motion_during_stop_recheck():
+    row, trace = _motion()
+    row["stop_observed_ms"] = 3200
+    trace["stop_body"] = np.zeros((3200, 16))
+    assert mission_score(row, trace)["success"]
+    # Both endpoints and the whole final second are identical.
+    trace["stop_body"][880, 4] = .0021
+    score = mission_score(row, trace)
+    assert not score["success"] and "not_at_rest" in score["issues"]
+    trace["stop_body"] = trace["stop_body"][1:]
+    with pytest.raises(ValueError, match="post-brake"):
+        mission_score(row, trace)

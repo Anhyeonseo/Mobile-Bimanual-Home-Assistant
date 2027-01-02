@@ -36,6 +36,14 @@ STAGES = (("survey", "높이 측정"), ("dock", "주행 · 상승"), ("unfold", 
           ("return", "복귀"), ("stop", "정지 확인"))
 
 
+CABINET_STAGES = (("localize", "위치 확인"), ("approach_front", "접근"), ("park", "주차"),
+                  ("survey", "측정"), ("dock", "상승"), ("unfold", "팔 펼침"),
+                  ("view", "정렬"), ("close", "파지"), ("lift", "들기"),
+                  ("transfer", "이송"), ("lower", "내리기"), ("open", "놓기"),
+                  ("verify", "재확인"), ("stow", "접기"), ("return", "복귀"),
+                  ("back_out", "후진"), ("stop", "정지"))
+
+
 class Replay:
     def __init__(self, folder, label):
         report = json.loads((folder/"results.json").read_text())
@@ -47,11 +55,12 @@ class Replay:
         self.q, self.s, self.b = (data[k] for k in ("qpos", "samples", "body"))
         self.start, self.goal = data["initial"], data["goal"]
         self.events = r["events_ms"]
+        self.stages = CABINET_STAGES if r.get("approach") else STAGES
         physical = score(plan, r, data)
         route = mission_score(dict(r, **physical), data)
         if not route["success"] or any(r[k] != v for k, v in {**physical, **route}.items()):
             raise ValueError("mission report differs from recorded motion")
-        self.m = m = fixture(folder, plan, r["shift"], r["drop"])
+        self.m = m = fixture(folder if (folder/"scene.xml").exists() else OUT, plan, r["shift"], r["drop"])
         self.d = mj.MjData(m)
         mj.mj_forward(m, self.d)
         a = m.joint("block_free").qposadr[0]
@@ -98,6 +107,13 @@ class Replay:
 
 
 def _header(draw, clip):
+    if clip.row.get("approach"):
+        gap = clip.row["approach_gap_m"]*1000
+        park = clip.row["physical_park_gap_mm"]
+        _text(draw, 36, 44, "수납장 접근부터 지우개 이송과 복귀까지", 32, FG, "bold")
+        _text(draw, W-36, 44, f"NavFn    /    출발 간격 {gap:.0f} mm  ·  주차 간격 {park:.1f} mm  ·  180 mm 이송",
+              21, SUB, "regular", "rm")
+        return
     _text(draw, 36, 44, "수납 자세에서 출발해 지우개를 옮기고 복귀하기", 32, FG, "bold")
     _text(draw, W-36, 44, f"STEP 6    /    {clip.row['number']}번  ·  180 mm 이송  ·  상판 단차 {clip.row['drop']:.1f} mm",
           21, SUB, "regular", "rm")
@@ -113,6 +129,9 @@ def preview(clip, path):
              ("물체를 들고 주행", e["transfer"]+7600, False),
              ("낮은 상판에 놓기", e["verify"], False),
              ("팔을 접고 복귀", len(clip.s)-1, True)]
+    if clip.row.get("approach"):
+        steps[1] = ("주차 후 높이 측정", e["survey"], True)
+        steps[-1] = ("출발 위치로 후진 후 정지", len(clip.s)-1, True)
     with mj.Renderer(clip.m, 318, 500) as renderer:
         for j, (title, stamp, wide) in enumerate(steps):
             x, y = 36+(j%3)*514, 110+391*(j//3)
@@ -131,9 +150,9 @@ def canvas(clip, k, renderer):
     img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img)
     _header(draw, clip)
-    stage = max(j for j, (key, _) in enumerate(STAGES) if stamp >= clip.events[key])
-    step = (W-72)//len(STAGES)
-    for j, (_, title) in enumerate(STAGES):
+    stage = max(j for j, (key, _) in enumerate(clip.stages) if stamp >= clip.events[key])
+    step = (W-72)//len(clip.stages)
+    for j, (_, title) in enumerate(clip.stages):
         x = 36+j*step
         draw.line((x, 82, x+step-8, 82), fill=GREEN if j <= stage else GRID, width=4)
         _text(draw, x+(step-8)//2, 110, title, 18, GREEN if j == stage else FG if j < stage else SUB,

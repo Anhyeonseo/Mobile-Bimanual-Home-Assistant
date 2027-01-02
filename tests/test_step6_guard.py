@@ -260,3 +260,154 @@ def test_invalid_preflight_feedback_stops_prior_queue(scene, binary):
         assert not robot.is_running() and robot._lab.read().queued == 0 and not robot.remaining
         with pytest.raises(ProtocolError):
             robot.get_observation()
+
+
+def test_dynamic_bounds_reuse_compiled_model_and_replace_full_map(scene):
+    guard = MeasuredCollision(scene, box_capacity=3)
+    model, data = guard._model, guard._data
+    obs = observation()
+    guard.observe(obs)
+    command = motion(obs)
+    # A body-width box that extends into the chassis from far outside the
+    # previous slot's position. Both inflation and hierarchy bounds must change.
+    small = ((1.1, .5, .1), (1.101, .501, .101))
+    broad = ((-.001, .035, -.02), (1.4, .7, .08))
+    for index in (2, 0, 1):
+        guard.set_boxes([small]*3)
+        guard(obs.measured, command, now_ms=20)
+        guard.set_boxes([small]*index+[broad])
+        with pytest.raises(ValueError, match=f"obstacle_{index}.*chassis"):
+            guard(obs.measured, command, now_ms=20)
+        # Overflow and an invalid second obstacle must leave the old map live.
+        for invalid in ([small]*4, [small, [[1]*3, [0]*3]]):
+            with pytest.raises(ValueError):
+                guard.set_boxes(invalid)
+            with pytest.raises(ValueError, match=f"obstacle_{index}.*chassis"):
+                guard(obs.measured, command, now_ms=20)
+        guard.set_boxes([])
+        guard(obs.measured, command, now_ms=20)
+        assert guard._model is model and guard._data is data
+    assert len(guard.update_ms) == 9 and min(guard.update_ms) >= 0
+
+
+def test_refit_matches_independently_compiled_world_across_poses(scene):
+    """Compare actual MuJoCo contact identities and distances, not just pass/fail."""
+    from tools.lib.sim_collision import KinematicSweep
+
+    boxes = [TABLE, [[-.18, -.19, -.015], [-.16, .16, .055]]]
+    xml = ET.parse(scene).getroot()
+    xml.find("compiler").set("meshdir", str(scene.parent))
+    world = xml.find("worldbody")
+    world[:] = [world.find("body[@name='base']")]
+    ET.SubElement(world, "geom", name="floor", type="plane", size="0 0 .02")
+    guard = MeasuredCollision(scene)
+    for index, (lo, hi) in enumerate(np.asarray(boxes)):
+        centre = (lo+hi)/2
+        centre[2] -= guard._ground
+        ET.SubElement(world, "geom", name=f"obstacle_{index}", type="box",
+                      pos=" ".join(map(str, centre)), size=" ".join(map(str, (hi-lo)/2)))
+    compiled = mj.MjModel.from_xml_string(ET.tostring(xml, encoding="unicode"))
+    arms = {i: a.name for i, a in enumerate(PROFILE_DATA.axes[:14]) if i not in (6, 13)}
+    reference = KinematicSweep(compiled, arms, slow_lift=True)
+
+    def pairs(sweep, q):
+        model, data = sweep._model, sweep._data
+        data.qpos[sweep._indices] = q
+        mj.mj_fwdPosition(model, data)
+        contacts = {}
+        for c in data.contact:
+            names = tuple(sorted((sweep._names[c.geom1], sweep._names[c.geom2])))
+            if any(n.startswith("obstacle_") for n in names):
+                contacts[names] = min(c.dist, contacts.get(names, math.inf))
+        return contacts
+
+    guard.set_boxes(boxes)
+    seen = set()
+    for x in (-.08, 0., .08):
+        for z in np.linspace(.10, .26, 9):
+            joints, _ = guard._endpoint(observation().measured)
+            joints[0] = z
+            pose = np.r_[x, 0., 0., joints]
+            expected = pairs(reference, pose)
+            assert pairs(guard, pose) == pytest.approx(expected, abs=1e-9)
+            seen.update(n for pair in expected for n in pair)
+    assert {"obstacle_0", "obstacle_1"} <= seen
+
+
+def test_fast_sweep_matches_full_position_contacts_and_decisions(scene):
+    """Compare every contact, including permitted fin contacts and passive motion."""
+    from tools.lib.sim_collision import KinematicSweep
+
+    guard = MeasuredCollision(scene, boxes=[TABLE])
+    model, fast = guard._model, guard._data
+    assert model.nflex == model.nplugin == 0
+    reference = mj.MjData(model)
+    rng = np.random.default_rng(4242)
+    outcomes = set()
+    seen = set()
+    # Exercise new, removed and moving obstacles without resetting MuJoCo
+    # state. Randomize all arm, rack and passive Fin Ray joints independently.
+    for i in range(180):
+        if i % 60 == 0:
+            guard.set_boxes(([], [TABLE], [TABLE, [[-.15, -.1, .02], [.08, .1, .18]]])[i//60])
+        q = model.qpos0.copy()
+        q[guard._indices[:4]] = rng.uniform([-.3, -.35, -3, .01], [.15, .35, 3, .6])
+        if i == 120:
+            q[guard._indices[:3]] = 0.  # Centre the chassis over the new obstacle.
+        moving = (model.jnt_limited != 0) & (model.jnt_qposadr > guard._indices[3])
+        q[model.jnt_qposadr[moving]] = rng.uniform(*model.jnt_range[moving].T)
+        fast.qpos[:] = reference.qpos[:] = q
+        guard._data = reference
+        try:
+            KinematicSweep._inspect(guard, i)
+        except ValueError as exc:
+            expected = str(exc)
+        else:
+            expected = None
+        finally:
+            guard._data = fast
+        try:
+            guard._inspect(i)
+        except ValueError as exc:
+            actual = str(exc)
+        else:
+            actual = None
+        assert actual == expected
+        outcomes.add(actual is None)
+        np.testing.assert_array_equal(fast.geom_xpos, reference.geom_xpos)
+        np.testing.assert_array_equal(fast.geom_xmat, reference.geom_xmat)
+        for field in ("geom", "dist", "pos", "frame"):
+            np.testing.assert_array_equal(getattr(fast.contact, field), getattr(reference.contact, field))
+        seen.update(guard._names[j] for j in fast.contact.geom.ravel())
+    assert outcomes == {True, False}
+    assert "obstacle_1" in seen and any("_fin_" in name for name in seen)
+
+
+def test_fast_sweep_visits_identical_times_and_full_paths(scene):
+    """Include the already committed leg and both actual and commanded lift heights."""
+    from tools.lib.sim_collision import KinematicSweep
+
+    guard = MeasuredCollision(scene, boxes=[TABLE])
+    obs = observation()
+    guard.observe(obs)
+    for request in (dict(q0=.05, q17=.225), dict(q17=.11), dict(q0=-.35, q7=.35)):
+        cases = []
+        for inspect in (KinematicSweep._inspect, MeasuredCollision._inspect):
+            samples = []
+
+            def record(stamp):
+                samples.append((stamp, guard._data.qpos.copy()))
+                inspect(guard, stamp)
+
+            guard._inspect = record
+            error = None
+            try:
+                guard(motion(obs, q0=.015)[0].target, motion(obs, **request), now_ms=20, anchor_ms=40)
+            except ValueError as exc:
+                error = str(exc)
+            cases.append((samples, error))
+        (full, expected), (fast, actual) = cases
+        assert expected == actual and len(full) == len(fast) > 1
+        for (time_a, pose_a), (time_b, pose_b) in zip(full, fast, strict=True):
+            assert time_a == time_b
+            np.testing.assert_array_equal(pose_a, pose_b)
